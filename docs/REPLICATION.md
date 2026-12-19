@@ -1,0 +1,7 @@
+# Second-instrument plan · 2026-12-19 UTC
+
+The BTC analysis suggested that moving from 1% to 5% outages reverses the ranking. Freeze this separate test before acquiring ETH quotes. Use the same first-of-month, same-venue Deribit ETH-PERPETUAL **collector** data. The asset is new, but date and venue effects can be shared, so this is not an independent sample of market regimes.
+
+Refit the unchanged five classifiers on the 12 days in 2022 and both blends on the 12 days in 2023. Compare two robust blends trained to different counts (432 or 2,160 stalls/day) and the same average-loss blend. Test January 2024 to August 2026 (32 days). Apply the original threshold of 160,000 good decisions and 10 moves each way. Omit failures from the test comparison with a logged reason, no replacements. Stop if fewer than 24 test days pass. For training require at least 36,000 complete anchors per day and report coverage issues.
+
+Primary question: on 5% stress schedules, is it better to train at 5% than to reuse the 1% blend? Use the same three-comparator worst regret per missed decision and three-month circular interval as in BTC. Define support as a lower 95% endpoint above 0.001. Also show the opposite transfer direction, comparisons with mean optimization and all daily values. No change in loss, sample weights, horizon, cost discretization, capacity, seeds or solver. Counts reflect simulated missing publications.

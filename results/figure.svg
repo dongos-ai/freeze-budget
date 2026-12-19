@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="536" viewBox="0 0 1080 536" role="img">
+<title>Effect of a fallback calibrated for one percent missed updates</title>
+<rect width="1080" height="536" fill="#f8fbfa"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="42" y="40" fill="#006d64" font-size="15" font-weight="700" text-anchor="start">01   /   DERIBIT BTC-PERPETUAL     +     SIMULATED PUBLICATION STALLS</text>
+<text x="42" y="86" fill="#122b36" font-size="34" font-weight="700" text-anchor="start">A fallback trained for 1% misses loses its edge at 5%</text>
+<text x="42" y="119" fill="#476273" font-size="20" font-weight="400" text-anchor="start">Reduction in worst regret per missed decision. Positive values favor the robust blend.</text>
+<text x="42" y="167" fill="#476273" font-size="16" font-weight="700" text-anchor="start">Miss rate</text>
+<text x="882" y="167" fill="#476273" font-size="16" font-weight="700" text-anchor="start">Mean difference</text>
+<text x="216.0" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">-0.01</text>
+<path d="M216.0 181 L216.0 335" stroke="#d5e1df" stroke-width="1"/>
+<text x="300" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<path d="M300 181 L300 335" stroke="#476273" stroke-width="2"/>
+<text x="384.0" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">0.01</text>
+<path d="M384.0 181 L384.0 335" stroke="#d5e1df" stroke-width="1"/>
+<text x="468.0" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">0.02</text>
+<path d="M468.0 181 L468.0 335" stroke="#d5e1df" stroke-width="1"/>
+<text x="552.0" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">0.03</text>
+<path d="M552.0 181 L552.0 335" stroke="#d5e1df" stroke-width="1"/>
+<text x="636.0" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">0.04</text>
+<path d="M636.0 181 L636.0 335" stroke="#d5e1df" stroke-width="1"/>
+<text x="720.0" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">0.05</text>
+<path d="M720.0 181 L720.0 335" stroke="#d5e1df" stroke-width="1"/>
+<text x="804.0" y="168" fill="#476273" font-size="15" font-weight="400" text-anchor="middle">0.06</text>
+<path d="M804.0 181 L804.0 335" stroke="#d5e1df" stroke-width="1"/>
+<text x="42" y="212" fill="#122b36" font-size="23" font-weight="700" text-anchor="start">0.1%</text>
+<path d="M676.4325257038274 205 L771.7451426438699 205" stroke="#006d64" stroke-width="4"/>
+<path d="M676.4325257038274 198 L676.4325257038274 212" stroke="#006d64" stroke-width="2"/>
+<path d="M771.7451426438699 198 L771.7451426438699 212" stroke="#006d64" stroke-width="2"/>
+<circle cx="728.0597399196952" cy="205" r="8" fill="#006d64"/>
+<text x="883" y="213" fill="#006d64" font-size="23" font-weight="700" text-anchor="start">+0.05096</text>
+<text x="42" y="265" fill="#122b36" font-size="23" font-weight="700" text-anchor="start">1.0%</text>
+<path d="M378.75592166623665 258 L460.2808206666315 258" stroke="#006d64" stroke-width="4"/>
+<path d="M378.75592166623665 251 L378.75592166623665 265" stroke="#006d64" stroke-width="2"/>
+<path d="M460.2808206666315 251 L460.2808206666315 265" stroke="#006d64" stroke-width="2"/>
+<circle cx="418.8205525147923" cy="258" r="8" fill="#006d64"/>
+<text x="883" y="266" fill="#006d64" font-size="23" font-weight="700" text-anchor="start">+0.01415</text>
+<text x="42" y="318" fill="#122b36" font-size="23" font-weight="700" text-anchor="start">5.0%</text>
+<path d="M253.46909009203623 311 L286.30506482473396 311" stroke="#af3c18" stroke-width="4"/>
+<path d="M253.46909009203623 304 L253.46909009203623 318" stroke="#af3c18" stroke-width="2"/>
+<path d="M286.30506482473396 304 L286.30506482473396 318" stroke="#af3c18" stroke-width="2"/>
+<circle cx="269.62169106958004" cy="311" r="8" fill="#af3c18"/>
+<text x="883" y="319" fill="#af3c18" font-size="23" font-weight="700" text-anchor="start">-0.00362</text>
+<path d="M42 356 L1038 356" stroke="#d5e1df" stroke-width="1"/>
+<text x="42" y="392" fill="#122b36" font-size="19" font-weight="700" text-anchor="start">At 1% on each date</text>
+<text x="42" y="418" fill="#476273" font-size="17" font-weight="400" text-anchor="start">26 of 32 improved</text>
+<path d="M290 429 L1030 429" stroke="#476273" stroke-width="1"/>
+<path d="M290 429 L290 385.0249366035078" stroke="#006d64" stroke-width="13"/>
+<path d="M313 429 L313 392.05355613076085" stroke="#006d64" stroke-width="13"/>
+<path d="M336 429 L336 376.27249858915127" stroke="#006d64" stroke-width="13"/>
+<path d="M359 429 L359 429.25093973404245" stroke="#af3c18" stroke-width="13"/>
+<path d="M382 429 L382 384.6371625988712" stroke="#006d64" stroke-width="13"/>
+<path d="M405 429 L405 450.8650228737841" stroke="#af3c18" stroke-width="13"/>
+<path d="M428 429 L428 431.47856774978897" stroke="#af3c18" stroke-width="13"/>
+<path d="M451 429 L451 404.5405309722978" stroke="#006d64" stroke-width="13"/>
+<path d="M474 429 L474 416.7064573751297" stroke="#006d64" stroke-width="13"/>
+<path d="M497 429 L497 397.1912992178259" stroke="#006d64" stroke-width="13"/>
+<path d="M520 429 L520 425.38603307480867" stroke="#006d64" stroke-width="13"/>
+<path d="M543 429 L543 422.58140519752175" stroke="#006d64" stroke-width="13"/>
+<path d="M566 429 L566 421.67940109240334" stroke="#006d64" stroke-width="13"/>
+<path d="M589 429 L589 386.4994560579712" stroke="#006d64" stroke-width="13"/>
+<path d="M612 429 L612 376.1437661675767" stroke="#006d64" stroke-width="13"/>
+<path d="M635 429 L635 407.935519171853" stroke="#006d64" stroke-width="13"/>
+<path d="M658 429 L658 427.3241811111514" stroke="#006d64" stroke-width="13"/>
+<path d="M681 429 L681 410.29952858793104" stroke="#006d64" stroke-width="13"/>
+<path d="M704 429 L704 422.9958503869358" stroke="#006d64" stroke-width="13"/>
+<path d="M727 429 L727 377.42219011001544" stroke="#006d64" stroke-width="13"/>
+<path d="M750 429 L750 380.17652398030924" stroke="#006d64" stroke-width="13"/>
+<path d="M773 429 L773 383.81589263687334" stroke="#006d64" stroke-width="13"/>
+<path d="M796 429 L796 439.54894344124136" stroke="#af3c18" stroke-width="13"/>
+<path d="M819 429 L819 396.77926710857355" stroke="#006d64" stroke-width="13"/>
+<path d="M842 429 L842 446.6650484575293" stroke="#af3c18" stroke-width="13"/>
+<path d="M865 429 L865 392.8652949967212" stroke="#006d64" stroke-width="13"/>
+<path d="M888 429 L888 404.74921312795493" stroke="#006d64" stroke-width="13"/>
+<path d="M911 429 L911 386.1762491761726" stroke="#006d64" stroke-width="13"/>
+<path d="M934 429 L934 384.85772222457035" stroke="#006d64" stroke-width="13"/>
+<path d="M957 429 L957 387.5549934962068" stroke="#006d64" stroke-width="13"/>
+<path d="M980 429 L980 421.25792212677874" stroke="#006d64" stroke-width="13"/>
+<path d="M1003 429 L1003 442.0780627156571" stroke="#af3c18" stroke-width="13"/>
+<text x="280" y="467" fill="#476273" font-size="14" font-weight="400" text-anchor="start">Jan 2024</text>
+<text x="1027" y="467" fill="#476273" font-size="14" font-weight="400" text-anchor="end">Aug 2026</text>
+<text x="42" y="508" fill="#476273" font-size="16" font-weight="400" text-anchor="start">95% moving-block intervals  /  32 first-of-month dates  /  Rate sensitivity is exploratory  /  Data via Tardis.dev</text>
+</g></svg>

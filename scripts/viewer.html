@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · Forecast stress test</title>
+<style>
+:root{--paper:#f5f5ee;--card:#fffefa;--ink:#102e30;--muted:#4b6362;--line:#cdd7cf;--teal:#007268;--rust:#b34021;--lime:#ccf781;--serif:Georgia,'Times New Roman',serif;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1216px,92%);margin:auto}button,select{cursor:pointer;color:inherit;font:inherit}button{border:0;background:transparent}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2481db;outline-offset:3px}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}b{font-weight:650}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:21px 0}header a{font-size:14px;text-decoration:none}nav{display:flex;gap:24px}nav a:hover{text-decoration:underline}
+.brand,.tiny{font:600 12px var(--mono);letter-spacing:1.25px;text-transform:uppercase}.brand{display:flex;align-items:center;gap:12px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:48px;padding:42px 0 34px}
+h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(40px,4.7vw,68px)/1.02 var(--serif);letter-spacing:-.045em}h1 em{color:var(--teal);font-weight:400}
+h2{font-size:clamp(32px,3.25vw,46px)}.intro{max-width:455px;font-size:17px;color:var(--muted)}.overline{color:var(--teal);margin-bottom:18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:19px}.choices{display:flex;gap:21px;flex-wrap:wrap;align-items:center}.choices>div{display:flex;align-items:center;gap:10px}.switch{border:1px solid #acbfb9;border-radius:7px;padding:3px;display:flex;gap:2px}.switch button{font:600 14px var(--mono);padding:8px 15px;border-radius:4px}.switch button:hover{background:#deebe5}.switch button[aria-pressed=true]{color:white;background:var(--ink)}button:disabled{cursor:default;opacity:.34}
+#count{font:14px var(--mono);color:var(--muted)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr) 338px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chartbox{padding:28px 30px 22px;min-width:0}.statline{display:flex;gap:24px;align-items:center}.big{font:400 clamp(42px,5vw,68px)/1 var(--serif);letter-spacing:-.045em;color:var(--teal)}
+#headline{font-size:20px;line-height:1.24;font-weight:600}.small{font-size:13.5px;line-height:1.5;color:var(--muted)}#interval{margin-top:7px;font-family:var(--mono);font-size:13px}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;font-size:14px;margin-top:27px;padding-top:16px;border-top:1px solid var(--line)}.key{display:flex;gap:16px;font-size:12px}.sw:before{display:inline-block;content:"";width:9px;height:9px;margin-right:5px;background:var(--teal)}.sw:last-child:before{background:var(--rust)}
+#plot{position:relative;display:flex;margin:17px 0 0 48px;height:208px}.grid{position:absolute;left:0;right:0;border-top:1px solid #d8e2de;pointer-events:none}.grid span{position:absolute;right:calc(100% + 8px);top:-10px;font:12px var(--mono);color:var(--muted)}.grid.zero{border-color:var(--ink)}
+.stick{flex:1;min-width:0;position:relative;padding:0;border-radius:4px}.stick:hover,.stick[aria-pressed=true]{background:#163f3b10}.stick i{position:absolute;left:15%;right:15%;background:var(--teal);border-radius:1.5px}.stick i.neg{background:var(--rust)}.stick[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:1px}
+.xaxis{display:flex;justify-content:space-between;color:var(--muted);font:12px var(--mono);margin:10px 0 20px 48px}
+.inspect{background:var(--ink);color:#fff;padding:29px 26px;display:flex;flex-direction:column;gap:18px}
+.inspect .tiny{color:var(--lime)}.inspect .small{color:#c0d4ce}.datepick{display:flex;align-items:center;gap:7px}
+select{width:100%;background:#193f40;color:#fff;border:1px solid #577975;border-radius:5px;padding:8px 9px}.datepick button{color:white;border:1px solid #577975;border-radius:5px;font-size:20px;padding:4px 12px}.inspect .values{display:flex;justify-content:space-between;color:#f2f7ef;font-size:14px;margin:0 0 6px}.track{height:8px;background:#365755;border-radius:2px}.track i{display:block;background:#accac6;height:100%;border-radius:2px}.track:nth-of-type(2) i{background:var(--lime)}#who{font-size:15px;font-weight:600;line-height:1.5}#selectedNote{border-top:1px solid #55716d;padding-top:17px}.resultnote{display:flex;padding:14px 0 28px;gap:20px;justify-content:space-between}.resultnote p{max-width:820px}.link{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:0;white-space:nowrap}
+.section{padding:42px 0 32px;border-top:1px solid var(--ink)}.section .intro{max-width:750px;margin:14px 0 26px}
+.lab{background:var(--card);border:1px solid var(--line);padding:25px 28px;border-radius:12px}
+#slots{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin:19px 0}.tile{text-align:center;padding:14px 0 10px;border:1px solid #9bb3aa;border-radius:7px;font:600 23px var(--mono)}.tile small{display:block;margin-top:8px;font-size:11px;color:var(--muted)}.tile[aria-pressed=true]{background:var(--teal);color:white}.tile[aria-pressed=true] small{color:white}.tile:hover:not(:disabled){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.button{padding:9px 16px;background:var(--ink);color:white;font-weight:600;font-size:14px;border-radius:5px}.button.alt{background:#dbeae5;color:var(--ink)}#proof{margin-top:18px;color:var(--muted)}#score{margin-right:auto}
+.cols{display:grid;gap:36px;grid-template-columns:repeat(3,1fr);margin:24px 0}.cols p{color:var(--muted);margin-top:9px}.cols h3{font-size:18px}footer{padding:18px 0 32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:945px){.dashboard{grid-template-columns:minmax(0,1fr) 290px}.chartbox{padding:20px}.inspect{padding:21px}.legend{flex-direction:column}.statline{display:block}.big{display:inline-block;margin-bottom:10px}.hero{gap:24px}.cols{gap:20px}}
+@media(max-width:790px){.hero,.dashboard,.cols{grid-template-columns:1fr}.hero{padding:32px 0 24px;gap:16px}.intro{max-width:none;font-size:16px}.statline{display:flex}.inspect{gap:15px}.choices{gap:12px}.resultnote{flex-direction:column;gap:8px;align-items:start}.bar{gap:12px}#count{font-size:13px}.link{white-space:normal}#slots{grid-template-columns:repeat(6,1fr)}.cols{gap:24px}nav{gap:14px}}
+@media(max-width:540px){.brand{font-size:12px;gap:7px;letter-spacing:1px}header a{font-size:12px}header{padding:14px 0}nav a:last-child{display:none}nav{gap:11px}.hero{padding-top:24px}.statline{display:block}.chartbox,.lab{padding:18px 14px}#plot{margin-left:40px;height:185px}.grid span,.xaxis{font-size:10px}.xaxis{margin-left:40px}.key{flex-wrap:wrap;gap:8px}.small{font-size:13px}.switch button{padding:8px 12px}.tile{font-size:19px}#slots{gap:5px}#score{width:100%}.section{padding:26px 0}.choices .tiny{min-width:80px}.overline{font-size:11px}#interval{font-size:12px}.stick[aria-pressed=true] i{outline:1px solid var(--ink)}}
+#abar{background:#accac6}.xaxis{height:1.5em;position:relative}.xaxis span{position:absolute;top:0}.xaxis span:nth-child(2){left:39.0625%;transform:translateX(-50%)}.xaxis span:nth-child(3){left:76.5625%;transform:translateX(-50%)}.xaxis span:last-child{right:0}
+@media(max-width:450px){.xaxis span:nth-child(3){display:none}}
+.clocklab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:32px;align-items:center;margin-top:25px}
+.timing{padding:23px 26px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.timing .tiny{margin-bottom:8px}.timing svg{display:block;width:100%;height:auto}
+.service{font:inherit}.costrow{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);line-height:1.35}
+.costrow span:not(:first-child),.costrow b{text-align:right}.costrow b{font-size:18px}
+#limitAt{font-size:25px;color:var(--teal);text-transform:none}#deadline{width:100%;accent-color:var(--teal);cursor:pointer;margin:13px 0}
+#clocknote{font-size:15px;color:var(--muted);min-height:50px;margin-top:8px}
+@media(max-width:850px){.clocklab{grid-template-columns:1fr;gap:16px}.timing{padding:15px 12px}.costrow{font-size:14px;gap:6px}.costrow b{font-size:15px}}
+@media(max-width:540px){nav a[href="#method"],nav a[href="#clock"]{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div><nav><a href="#results">Results</a><a href="#solve">Try the solver</a><a href="#clock">Deadlines</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero"><div><div class="tiny overline">Market microstructure &nbsp; / &nbsp; Offline experiment</div><h1>What should replace<br>a <em>stale forecast?</em></h1></div><p class="intro">Every half second, a service predicts whether the next midpoint will rise, fall or stay flat. When updates stop for two seconds, how much does the timing of those stalls matter?</p></section>
+<div class="bar" id="results"><div class="choices"><div><span class="tiny">Market</span><div class="switch" id="asset" aria-label="Market"><button>BTC</button><button>ETH</button></div></div><div><span class="tiny">Miss rate</span><div class="switch" id="budget" aria-label="Missed updates"><button data-k="43">0.1%</button><button data-k="432">1%</button><button data-k="2160">5%</button></div></div></div><span id="count"></span></div>
+<section class="dashboard" aria-label="Worst regret comparison">
+<div class="chartbox"><div class="statline"><div class="big" id="effect"></div><div><h2 id="headline" style="font-family:inherit;letter-spacing:0"></h2><p class="small" id="interval"></p></div></div>
+<div class="legend"><b id="wins"></b><div class="key"><span class="sw">Robust fit wins</span><span class="sw">Average fit wins</span></div></div>
+<div id="plot" aria-label="Daily reduction in worst regret. Select a date."></div><div class="xaxis"><span>Jan ’24</span><span>Jan ’25</span><span>Jan ’26</span><span>Aug ’26</span></div>
+<p class="small">Each bar shows average-fit regret minus robust-fit regret on a single date. Intervals resample three-month blocks. Select a bar to inspect that date.</p></div>
+<aside class="inspect"><div class="tiny">Inspect a date &nbsp; / &nbsp; UTC</div><div class="datepick"><button id="prev" aria-label="Previous date">‹</button><select id="date" aria-label="Date"></select><button id="next" aria-label="Next date">›</button></div>
+<div><div class="values"><span>Average-loss fit</span><b id="av"></b></div><div class="track"><i id="abar"></i></div></div>
+<div><div class="values"><span>Robust fit</span><b id="rv"></b></div><div class="track"><i id="rbar" style="background:var(--lime)"></i></div></div>
+<div id="who" aria-live="polite"></div><p id="selectedNote" class="small">Both fits see the same past quotes. Each faces its own worst legal stall placement. Lower regret is better.</p>
+</aside></section>
+<div class="resultnote"><p id="note" class="small"></p><button id="worst" class="link">Inspect the biggest loss →</button></div>
+<section class="section" id="solve">
+<div class="tiny overline">Hands-on &nbsp; / &nbsp; Synthetic example</div><h2>Place three stalls on a short tape</h2>
+<p class="intro">Pick three starts to maximize total damage. Each stall lasts two steps and needs a healthy refresh before the next one, so leave two positions between starts. The numbers below are invented costs.</p>
+<div class="lab"><div class="tiny">Cost if a stall starts here</div><div id="slots"></div><div class="controls"><b id="score" aria-live="polite"></b><button class="button alt" id="greedy">Try greedy</button><button class="button" id="solvebest">Find the maximum</button><button class="link" id="reset">Reset</button></div><p id="proof"></p></div></section>
+<section class="section" id="clock">
+<div class="tiny overline">CPU experiment &nbsp; / &nbsp; Measured compute · simulated deadlines</div>
+<h2>What arrives by the deadline?</h2>
+<p class="intro">A separate experiment timed the same five forecasts on 2,072,136 decisions across 12 BTC dates in 2025. The service can wait for the whole bundle, reveal the current forecast first, or also show intermediate results. The trailing rates fill in until a forecast is ready.</p>
+<div class="clocklab">
+<div class="timing"><div class="tiny">Half-Brier loss · lower is better</div>
+<svg id="timetrace" role="img" aria-label="Loss versus simulated deadlines, with the selected time marked." viewBox="0 0 560 258"></svg>
+<p class="small">Deadlines in microseconds, equally spaced by setting. The dashed line shows the completed model without a deadline.</p></div>
+<div class="service">
+<label for="deadline" class="tiny">Deadline &nbsp; <b id="limitAt"></b></label>
+<input type="range" min="0" max="11" value="2" id="deadline" step="1">
+<div class="costrow small"><span>Serving mode</span><span>Loss</span><span>Fallback</span></div>
+<div id="clockrows" aria-live="polite"></div><p id="clocknote"></p>
+</div></div>
+<p class="small">The clock starts with precomputed features and ends with an in-memory probability. These timings exclude data ingestion and network transit. This experiment reuses the 2025 sample and does not change the stall comparison above.</p></section>
+<section class="section" id="method"><div class="tiny overline">Reading the evidence</div><h2>What the stress test measures</h2>
+<div class="cols"><div><h3>Recorded prices</h3><p>Deribit perpetual quotes via Tardis.dev, sampled on the first of each month. Models use collector receipt time. A long data gap excluded September 2026 from the BTC comparison.</p></div>
+<div><h3>Simulated interruptions</h3><p>Each stall hides four publications. The client blends the last forecast, trailing frequencies and a previously computed forecast for that horizon. The chosen weights differ by age.</p></div>
+<div><h3>A hindsight comparison</h3><p>Regret is excess half-Brier loss per missed prediction against the best single fallback on that schedule. Lower regret can still mean higher worst raw error. These results measure no trading profit.</p></div></div></section>
+</main><footer class="small"><span>Freeze Budget · Recorded quotes and simulated stalls</span><span>32 dates per instrument · January 2024 – August 2026</span></footer>
+<script>
+const studies=__TABLES__;
+const $=id=>document.getElementById(id),all=sel=>[...document.querySelectorAll(sel)];
+let market='BTC',budget=432,idx=5,data;
+const sign=(x,d=4)=>(x>0?'+':'')+x.toFixed(d).replace('-','−'),delta=r=>r[1]-r[2];
+const dateFmt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function showDay(i){
+ idx=(i+data.rows.length)%data.rows.length;
+ const r=data.rows[idx],top=Math.max(r[1],r[2]);
+ $('date').value=idx;$('av').textContent=r[1].toFixed(5);$('rv').textContent=r[2].toFixed(5);
+ $('abar').style.width=(100*r[1]/top)+'%';$('rbar').style.width=(100*r[2]/top)+'%';
+ $('who').textContent='Robust fit had '+Math.abs(delta(r)).toFixed(5)+(delta(r)>0?' less':' more')+' worst-case regret on this date.';
+ all('.stick').forEach((b,j)=>b.setAttribute('aria-pressed',j===idx));
+}
+function draw(){
+ data=studies.find(t=>t.asset===market&&t.k===budget);
+ const s=data.stat,rows=data.rows,ds=rows.map(delta),base=rows.reduce((a,r)=>a+r[1],0)/rows.length;
+ all('#asset button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===market));
+ all('#budget button').forEach(b=>{b.disabled=market==='ETH'&&b.dataset.k==='43';b.setAttribute('aria-pressed',+b.dataset.k===budget)});
+ $('count').textContent=budget.toLocaleString('en-US')+' stalls per day  ·  2 sec each';
+ $('effect').textContent=Math.abs(s.mean/base*100).toFixed(1)+'%';$('effect').style.color=s.mean>0?'var(--teal)':'var(--rust)';
+ $('headline').textContent=(s.mean>0?'Lower':'Higher')+' worst regret with the robust fit';
+ $('interval').textContent='Reduction '+sign(s.mean)+'   ·   95% interval ['+sign(s.lo)+', '+sign(s.hi)+']';
+ $('wins').textContent='Lower robust regret on '+s.positive+' of '+rows.length+' dates';
+ $('note').textContent=market==='BTC'?(budget===432?'The robust blend was fitted for this 1% budget. The comparison passed the amended decision rule.':budget===2160?'At 5% misses the ranking reverses. The BTC robust blend is still trained at 1%. This comparison is exploratory.':'The BTC policy was trained at 1%. Here the same weights face fewer stalls, concentrated on more extreme moments. This comparison is exploratory.'):'ETH uses independently refitted models. The robust blend here is trained for the selected budget. Dates and venue overlap with BTC.';
+ const upper=Math.max(...ds,0),lower=Math.min(...ds,0),unit=(upper-lower)>0.064?.02:(upper-lower)>.032?.01:.005;
+ const high=Math.max(1,Math.ceil(upper/unit))*unit,low=Math.min(-1,Math.floor(lower/unit))*unit,pos=v=>100*(high-v)/(high-low);
+ $('plot').replaceChildren();$('date').replaceChildren();
+ for(let v=low;v<=high+1e-9;v+=unit){
+  const g=document.createElement('div'),z=Math.abs(v)<1e-9;g.className='grid'+(z?' zero':'');g.style.top=pos(v)+'%';
+  const t=document.createElement('span');t.textContent=z?'0':sign(v,unit<.01?3:2);g.append(t);$('plot').append(g);
+ }
+ rows.forEach((r,i)=>{
+  const v=ds[i],b=document.createElement('button'),col=document.createElement('i');
+  b.type='button';b.className='stick';b.title=dateFmt(r[0])+' · '+sign(v,5);b.setAttribute('aria-label',b.title);
+  col.className=v<0?'neg':'';col.style.top=Math.min(pos(v),pos(0))+'%';col.style.height=Math.max(.7,Math.abs(pos(v)-pos(0)))+'%';
+  b.append(col);b.onclick=()=>showDay(i);b.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showDay(i+(e.key==='ArrowRight'?1:-1));all('.stick')[idx].focus()}};
+  $('plot').append(b);$('date').add(new Option(dateFmt(r[0]),i));
+ });
+ showDay(idx);
+}
+all('#asset button').forEach(b=>b.onclick=()=>{market=b.textContent;if(market==='ETH'&&budget===43)budget=432;draw()});
+all('#budget button').forEach(b=>b.onclick=()=>{budget=+b.dataset.k;draw()});
+$('date').onchange=()=>showDay(+$('date').value);$('prev').onclick=()=>showDay(idx-1);$('next').onclick=()=>showDay(idx+1);
+$('worst').onclick=()=>{const d=data.rows.map(delta);showDay(d.indexOf(Math.min(...d)))};
+draw();
+const w=[8,1,10,3,8,4,0,3,9,4,2,3],gap=3,k=3;
+let chosen=[];
+function total(s){return s.reduce((a,i)=>a+w[i],0)}
+function legal(a,i){return a.every(j=>Math.abs(i-j)>=gap)}
+function maxPath(n,c){
+ if(!c)return [];
+ if(n<=0)return null;
+ const a=maxPath(n-1,c),prev=maxPath(n-gap,c-1),b=prev&&[...prev,n-1];
+ if(!a)return b;if(!b)return a;return total(a)>=total(b)?a:b;
+}
+const optimum=maxPath(w.length,k);
+function solveProof(){
+ for(let p=-20;p<=20;p++){
+  const v=[0];w.forEach((x,i)=>v.push(Math.max(v[i],x-p+v[Math.max(0,i+1-gap)])));
+  if(v[w.length]+p*k===total(optimum))return [p,v[w.length]];
+ }
+}
+function paint(){
+ all('.tile').forEach((b,i)=>{b.setAttribute('aria-pressed',chosen.includes(i));b.disabled=!chosen.includes(i)&&(chosen.length>=k||!legal(chosen,i))});
+ $('score').textContent=chosen.length+' / 3 starts   ·   '+total(chosen)+' damage';
+ $('proof').textContent=chosen.length<3?'Tap a selected start again to remove it. The greedy button picks the largest remaining cost first.':total(chosen)<total(optimum)?'This placement leaves '+(total(optimum)-total(chosen))+' points on the table. A high-cost start can block two smaller ones.':(()=>{const [p,v]=solveProof();return 'Optimal. Subtract '+p+' per stall and allow any number of stalls. The best adjusted total is '+v+', so no legal triple beats '+v+' + 3 × '+p+' = '+total(optimum)+'. Your placement reaches that bound.'})();
+}
+w.forEach((v,i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML=v+'<small>t'+(i+1)+'</small>';b.onclick=()=>{chosen=chosen.includes(i)?chosen.filter(x=>x!==i):[...chosen,i];paint()};$('slots').append(b)});
+$('greedy').onclick=()=>{chosen=[];[...w.keys()].sort((a,b)=>w[b]-w[a]).forEach(i=>{if(chosen.length<k&&legal(chosen,i))chosen.push(i)});paint()};
+$('solvebest').onclick=()=>{chosen=[...optimum];paint()};$('reset').onclick=()=>{chosen=[];paint()};paint();
+const timing=__CLOCK__, curvestyle=[['atomic','Wait for bundle','#b34021'],['current_first','Current first','#3b56a1'],['progressive','Progressive','#007268']];
+function deadlinePlot(){
+ const i=+$('deadline').value, deadlines=timing.modes.atomic.map(r=>r[0]), vals=Object.values(timing.modes).flat().map(v=>v[1]);
+ const lo=Math.floor(Math.min(timing.limit,...vals)*1000)/1000,hi=Math.ceil(Math.max(timing.limit,...vals)*1000)/1000;
+ const x=k=>70+k*(462/11), y=v=>217-190*(v-lo)/(hi-lo);
+ let html='<g font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#476460">';
+ for(let k=0;k<=4;k++){
+   const v=lo+k*(hi-lo)/4;
+   html+='<path d="M70 '+y(v)+' H532" stroke="#d3dfdc"/><text x="60" y="'+(y(v)+5)+'" text-anchor="end">'+v.toFixed(3)+'</text>';
+ }
+ html+='<path d="M70 '+y(timing.limit)+' H532" stroke="#4b6362" stroke-dasharray="4 4"/>';
+ html+='<path d="M'+x(i)+' 16 V224" stroke="#102e30" stroke-width="1.6"/>';
+ deadlines.forEach((d,k)=>{html+='<text x="'+x(k)+'" y="244" text-anchor="middle" font-weight="'+(i===k?700:400)+'">'+d+'</text>'});
+ $('clockrows').replaceChildren();
+ for(const [name,title,color] of curvestyle){
+   const values=timing.modes[name],r=values[i];
+   html+='<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+values.map((a,k)=>x(k)+','+y(a[1])).join(' ')+'"/>';
+   html+='<circle cx="'+x(i)+'" cy="'+y(r[1])+'" r="6" fill="'+color+'" stroke="white" stroke-width="1.6"/>';
+   let div=document.createElement('div');div.className='costrow';
+   div.innerHTML='<span style="color:'+color+';font-weight:600">'+title+'</span><b>'+r[1].toFixed(6)+'</b><span>'+(100*r[2]).toFixed(2)+'%</span>';$('clockrows').append(div);
+ }
+ $('timetrace').innerHTML=html+'</g>';
+ $('limitAt').textContent=deadlines[i]+' µs';$('deadline').setAttribute('aria-valuetext',deadlines[i]+' microseconds');
+ const [,loss,rate,full]=timing.modes.progressive[i];
+ $('clocknote').textContent='Progressive served a provisional forecast on '+(100*Math.max(0,1-full-rate)).toFixed(1)+'% of rows. Its loss was '+Math.abs(loss-timing.limit).toFixed(6)+(loss>=timing.limit?' above':' below')+' the no-deadline mean.';
+}
+$('deadline').oninput=deadlinePlot;deadlinePlot();
+</script></body></html>

@@ -1,0 +1,40 @@
+{
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "affinity_count": 16,
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "sklearn": "1.6.1",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "flags": "-std=c++20 -O3 -DNDEBUG",
+  "seed": 156,
+  "day": "2025-01-01",
+  "reps": 121,
+  "eligible_starts": 172675,
+  "k": 432,
+  "warmups": 4,
+  "weights_sha256": "c32a9360da86d8dea6b8cb3525e9373ea3f08b45a4207faa9761fa4dd730488d",
+  "dp": {
+    "p50_ms": 47.947606,
+    "p99_ms": 65.9475756,
+    "jobs_per_sec": 20.128130160495964,
+    "starts_per_sec": 3475624.8754636403
+  },
+  "price": {
+    "p50_ms": 4.17439,
+    "p99_ms": 8.115327999999998,
+    "jobs_per_sec": 221.73002635765295,
+    "starts_per_sec": 38287232.30130772
+  },
+  "paired_median_ratio": 11.370292675529496,
+  "median_ratio_interval": [
+    11.13296529552821,
+    11.498636235152151
+  ],
+  "dp_cells": 74595600,
+  "price_cells": 4316875,
+  "principal_dp_workspace_bytes": 2762816,
+  "principal_price_workspace_bytes": 2762896,
+  "whole_process_peak_rss_kib": 250184
+}

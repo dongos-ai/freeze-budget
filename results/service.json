@@ -1,0 +1,45 @@
+{
+  "days": 12,
+  "rows_per_mode": 2072136,
+  "provisional_examples": 12288,
+  "max_probability_error": 4.440892098500626e-16,
+  "unlimited_loss": 0.0533202966209099,
+  "nodes": 32625,
+  "trees": 1125,
+  "chunk": 2048,
+  "seed": 1651,
+  "mode_summary": {
+    "atomic": {
+      "initial_p50_ns": 7835.5,
+      "initial_p99_ns": 26837.035000000047,
+      "current_p50_ns": 7835.5,
+      "current_p99_ns": 26837.035000000047,
+      "complete_p50_ns": 7835.5,
+      "complete_p99_ns": 26837.035000000047,
+      "bundles_per_timed_second": 97969.84888163906
+    },
+    "current_first": {
+      "initial_p50_ns": 1963.5,
+      "initial_p99_ns": 5688.5,
+      "current_p50_ns": 1963.5,
+      "current_p99_ns": 5688.5,
+      "complete_p50_ns": 8010.0,
+      "complete_p99_ns": 26639.535000000047,
+      "bundles_per_timed_second": 97240.61497771827
+    },
+    "progressive": {
+      "initial_p50_ns": 202.5,
+      "initial_p99_ns": 913.0,
+      "current_p50_ns": 2190.0,
+      "current_p99_ns": 5983.0,
+      "complete_p50_ns": 8684.0,
+      "complete_p99_ns": 30450.300000000105,
+      "bundles_per_timed_second": 90485.38552503019
+    }
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpu": "AMD Ryzen 7 9800X3D 8-Core Processor",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "process_peak_rss_kib": 498140,
+  "elapsed_s": 87.91155774399999
+}

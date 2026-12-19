@@ -1,0 +1,35 @@
+{
+  "run_utc": "2026-12-19T17:35:00+00:00",
+  "platform": "Ubuntu 24.04 under WSL2, CPython 3.12.3",
+  "command": "bash reproduce.sh",
+  "setup": "Fresh isolated environment from pinned requirements, verified public input cache, no fitted artifacts.",
+  "full_wall_clock": "7:53.21",
+  "peak_process_rss_kib": 952872,
+  "tests": 15,
+  "exit": 0,
+  "comparison": "SHA-256 of text normalized to LF after decompressing gzip. Timings excluded.",
+  "matched_files": {
+    "quality.csv": "20d3ada4c2f2d45e8b4123eaea6fe6d19d650127420202c981e22dc261c078cf",
+    "cuts.csv": "d22c71ababb8d90b35b7b1deffadd2184a037744ac794e3150e94cee3a7a08c5",
+    "daily.csv": "57e3ff13f27da3b61ce3461fdb08b493eccdf34574eebc72fa6a917cc7511784",
+    "fresh.csv": "ce9de1d95fe58133bfa0ab871c9fe1bb6642a827d5a250619df676de93189056",
+    "summary.json": "567ab6c4c33bce48ec5b520d232ebb0e399ce3073af6b3992ee43397755fb662",
+    "including_gap.json": "bc3d8e1b6315a7e310d898c12f3ebc96b176c262090f1243f7633a33c8f5f78b",
+    "figure.svg": "9f390cb42a14eadfef62e469d7ade8352c3802689bffc3ac228dbb542a9cedf1",
+    "stages.csv": "513df89708820f198d290a7640ba2376dde876a6ad8f9ef05c6a56bf28b875b1",
+    "stages.json": "dfc1c307880b582901868a4e58a0d525ec3c1237a97ce45ca601f887d6ac0e1a",
+    "eth/daily.csv": "c0a1c206c9d3fd08585298e99a639e8dd7f68113251146d68e3b38954029a5c9",
+    "eth/cuts_432.csv": "ffc29f8c689077441cb0abe7e578edf43785026966f6a094c4dcb467dc2d7726",
+    "eth/cuts_2160.csv": "16ace9abc0ccdf5a7e2baa9468870a12ee0dc60790829487b9241e2159a5a689",
+    "eth/quality.csv": "5b3349d6cc6e585ee3659e7fd3b7526b2ad14fa6488100a5f6732bef40f496ce",
+    "eth/summary.json": "7d5c8148e7cdad6f919c04975dff5a836348bcb2d045e3f8a467ef3f095d424d"
+  },
+  "timing_scope": "Independent replay with new CPU timings. Deadline assignment depends on hardware and load.",
+  "rerun_speedup": 11.449072753634258,
+  "rerun_max_probability_error": 4.440892098500626e-16,
+  "rerun_current_p50_ns": {
+    "atomic": 7704.5,
+    "current_first": 1920.5,
+    "progressive": 2126.5
+  }
+}

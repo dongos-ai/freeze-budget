@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · Forecast stress test</title>
+<style>
+:root{--paper:#f5f5ee;--card:#fffefa;--ink:#102e30;--muted:#4b6362;--line:#cdd7cf;--teal:#007268;--rust:#b34021;--lime:#ccf781;--serif:Georgia,'Times New Roman',serif;--mono:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1216px,92%);margin:auto}button,select{cursor:pointer;color:inherit;font:inherit}button{border:0;background:transparent}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #2481db;outline-offset:3px}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}b{font-weight:650}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:21px 0}header a{font-size:14px;text-decoration:none}nav{display:flex;gap:24px}nav a:hover{text-decoration:underline}
+.brand,.tiny{font:600 12px var(--mono);letter-spacing:1.25px;text-transform:uppercase}.brand{display:flex;align-items:center;gap:12px;font-size:14px}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:48px;padding:42px 0 34px}
+h1,h2,h3,p{margin:0}h1,h2{font:400 clamp(40px,4.7vw,68px)/1.02 var(--serif);letter-spacing:-.045em}h1 em{color:var(--teal);font-weight:400}
+h2{font-size:clamp(32px,3.25vw,46px)}.intro{max-width:455px;font-size:17px;color:var(--muted)}.overline{color:var(--teal);margin-bottom:18px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:19px}.choices{display:flex;gap:21px;flex-wrap:wrap;align-items:center}.choices>div{display:flex;align-items:center;gap:10px}.switch{border:1px solid #acbfb9;border-radius:7px;padding:3px;display:flex;gap:2px}.switch button{font:600 14px var(--mono);padding:8px 15px;border-radius:4px}.switch button:hover{background:#deebe5}.switch button[aria-pressed=true]{color:white;background:var(--ink)}button:disabled{cursor:default;opacity:.34}
+#count{font:14px var(--mono);color:var(--muted)}
+.dashboard{display:grid;grid-template-columns:minmax(0,1fr) 338px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.chartbox{padding:28px 30px 22px;min-width:0}.statline{display:flex;gap:24px;align-items:center}.big{font:400 clamp(42px,5vw,68px)/1 var(--serif);letter-spacing:-.045em;color:var(--teal)}
+#headline{font-size:20px;line-height:1.24;font-weight:600}.small{font-size:13.5px;line-height:1.5;color:var(--muted)}#interval{margin-top:7px;font-family:var(--mono);font-size:13px}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;font-size:14px;margin-top:27px;padding-top:16px;border-top:1px solid var(--line)}.key{display:flex;gap:16px;font-size:12px}.sw:before{display:inline-block;content:"";width:9px;height:9px;margin-right:5px;background:var(--teal)}.sw:last-child:before{background:var(--rust)}
+#plot{position:relative;display:flex;margin:17px 0 0 48px;height:208px}.grid{position:absolute;left:0;right:0;border-top:1px solid #d8e2de;pointer-events:none}.grid span{position:absolute;right:calc(100% + 8px);top:-10px;font:12px var(--mono);color:var(--muted)}.grid.zero{border-color:var(--ink)}
+.stick{flex:1;min-width:0;position:relative;padding:0;border-radius:4px}.stick:hover,.stick[aria-pressed=true]{background:#163f3b10}.stick i{position:absolute;left:15%;right:15%;background:var(--teal);border-radius:1.5px}.stick i.neg{background:var(--rust)}.stick[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:1px}
+.xaxis{display:flex;justify-content:space-between;color:var(--muted);font:12px var(--mono);margin:10px 0 20px 48px}
+.inspect{background:var(--ink);color:#fff;padding:29px 26px;display:flex;flex-direction:column;gap:18px}
+.inspect .tiny{color:var(--lime)}.inspect .small{color:#c0d4ce}.datepick{display:flex;align-items:center;gap:7px}
+select{width:100%;background:#193f40;color:#fff;border:1px solid #577975;border-radius:5px;padding:8px 9px}.datepick button{color:white;border:1px solid #577975;border-radius:5px;font-size:20px;padding:4px 12px}.inspect .values{display:flex;justify-content:space-between;color:#f2f7ef;font-size:14px;margin:0 0 6px}.track{height:8px;background:#365755;border-radius:2px}.track i{display:block;background:#accac6;height:100%;border-radius:2px}.track:nth-of-type(2) i{background:var(--lime)}#who{font-size:15px;font-weight:600;line-height:1.5}#selectedNote{border-top:1px solid #55716d;padding-top:17px}.resultnote{display:flex;padding:14px 0 28px;gap:20px;justify-content:space-between}.resultnote p{max-width:820px}.link{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-size:14px;padding:0;white-space:nowrap}
+.section{padding:42px 0 32px;border-top:1px solid var(--ink)}.section .intro{max-width:750px;margin:14px 0 26px}
+.lab{background:var(--card);border:1px solid var(--line);padding:25px 28px;border-radius:12px}
+#slots{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin:19px 0}.tile{text-align:center;padding:14px 0 10px;border:1px solid #9bb3aa;border-radius:7px;font:600 23px var(--mono)}.tile small{display:block;margin-top:8px;font-size:11px;color:var(--muted)}.tile[aria-pressed=true]{background:var(--teal);color:white}.tile[aria-pressed=true] small{color:white}.tile:hover:not(:disabled){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.button{padding:9px 16px;background:var(--ink);color:white;font-weight:600;font-size:14px;border-radius:5px}.button.alt{background:#dbeae5;color:var(--ink)}#proof{margin-top:18px;color:var(--muted)}#score{margin-right:auto}
+.cols{display:grid;gap:36px;grid-template-columns:repeat(3,1fr);margin:24px 0}.cols p{color:var(--muted);margin-top:9px}.cols h3{font-size:18px}footer{padding:18px 0 32px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:945px){.dashboard{grid-template-columns:minmax(0,1fr) 290px}.chartbox{padding:20px}.inspect{padding:21px}.legend{flex-direction:column}.statline{display:block}.big{display:inline-block;margin-bottom:10px}.hero{gap:24px}.cols{gap:20px}}
+@media(max-width:790px){.hero,.dashboard,.cols{grid-template-columns:1fr}.hero{padding:32px 0 24px;gap:16px}.intro{max-width:none;font-size:16px}.statline{display:flex}.inspect{gap:15px}.choices{gap:12px}.resultnote{flex-direction:column;gap:8px;align-items:start}.bar{gap:12px}#count{font-size:13px}.link{white-space:normal}#slots{grid-template-columns:repeat(6,1fr)}.cols{gap:24px}nav{gap:14px}}
+@media(max-width:540px){.brand{font-size:12px;gap:7px;letter-spacing:1px}header a{font-size:12px}header{padding:14px 0}nav a:last-child{display:none}nav{gap:11px}.hero{padding-top:24px}.statline{display:block}.chartbox,.lab{padding:18px 14px}#plot{margin-left:40px;height:185px}.grid span,.xaxis{font-size:10px}.xaxis{margin-left:40px}.key{flex-wrap:wrap;gap:8px}.small{font-size:13px}.switch button{padding:8px 12px}.tile{font-size:19px}#slots{gap:5px}#score{width:100%}.section{padding:26px 0}.choices .tiny{min-width:80px}.overline{font-size:11px}#interval{font-size:12px}.stick[aria-pressed=true] i{outline:1px solid var(--ink)}}
+#abar{background:#accac6}.xaxis{height:1.5em;position:relative}.xaxis span{position:absolute;top:0}.xaxis span:nth-child(2){left:39.0625%;transform:translateX(-50%)}.xaxis span:nth-child(3){left:76.5625%;transform:translateX(-50%)}.xaxis span:last-child{right:0}
+@media(max-width:450px){.xaxis span:nth-child(3){display:none}}
+.clocklab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr);gap:32px;align-items:center;margin-top:25px}
+.timing{padding:23px 26px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.timing .tiny{margin-bottom:8px}.timing svg{display:block;width:100%;height:auto}
+.service{font:inherit}.costrow{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);line-height:1.35}
+.costrow span:not(:first-child),.costrow b{text-align:right}.costrow b{font-size:18px}
+#limitAt{font-size:25px;color:var(--teal);text-transform:none}#deadline{width:100%;accent-color:var(--teal);cursor:pointer;margin:13px 0}
+#clocknote{font-size:15px;color:var(--muted);min-height:50px;margin-top:8px}
+@media(max-width:850px){.clocklab{grid-template-columns:1fr;gap:16px}.timing{padding:15px 12px}.costrow{font-size:14px;gap:6px}.costrow b{font-size:15px}}
+@media(max-width:540px){nav a[href="#method"],nav a[href="#clock"]{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div><nav><a href="#results">Results</a><a href="#solve">Try the solver</a><a href="#clock">Deadlines</a><a href="#method">Method</a></nav></header>
+<main>
+<section class="hero"><div><div class="tiny overline">Market microstructure &nbsp; / &nbsp; Offline experiment</div><h1>What should replace<br>a <em>stale forecast?</em></h1></div><p class="intro">Every half second, a service predicts whether the next midpoint will rise, fall or stay flat. When updates stop for two seconds, how much does the timing of those stalls matter?</p></section>
+<div class="bar" id="results"><div class="choices"><div><span class="tiny">Market</span><div class="switch" id="asset" aria-label="Market"><button>BTC</button><button>ETH</button></div></div><div><span class="tiny">Miss rate</span><div class="switch" id="budget" aria-label="Missed updates"><button data-k="43">0.1%</button><button data-k="432">1%</button><button data-k="2160">5%</button></div></div></div><span id="count"></span></div>
+<section class="dashboard" aria-label="Worst regret comparison">
+<div class="chartbox"><div class="statline"><div class="big" id="effect"></div><div><h2 id="headline" style="font-family:inherit;letter-spacing:0"></h2><p class="small" id="interval"></p></div></div>
+<div class="legend"><b id="wins"></b><div class="key"><span class="sw">Robust fit wins</span><span class="sw">Average fit wins</span></div></div>
+<div id="plot" aria-label="Daily reduction in worst regret. Select a date."></div><div class="xaxis"><span>Jan ’24</span><span>Jan ’25</span><span>Jan ’26</span><span>Aug ’26</span></div>
+<p class="small">Each bar shows average-fit regret minus robust-fit regret on a single date. Intervals resample three-month blocks. Select a bar to inspect that date.</p></div>
+<aside class="inspect"><div class="tiny">Inspect a date &nbsp; / &nbsp; UTC</div><div class="datepick"><button id="prev" aria-label="Previous date">‹</button><select id="date" aria-label="Date"></select><button id="next" aria-label="Next date">›</button></div>
+<div><div class="values"><span>Average-loss fit</span><b id="av"></b></div><div class="track"><i id="abar"></i></div></div>
+<div><div class="values"><span>Robust fit</span><b id="rv"></b></div><div class="track"><i id="rbar" style="background:var(--lime)"></i></div></div>
+<div id="who" aria-live="polite"></div><p id="selectedNote" class="small">Both fits see the same past quotes. Each faces its own worst legal stall placement. Lower regret is better.</p>
+</aside></section>
+<div class="resultnote"><p id="note" class="small"></p><button id="worst" class="link">Inspect the biggest loss →</button></div>
+<section class="section" id="solve">
+<div class="tiny overline">Hands-on &nbsp; / &nbsp; Synthetic example</div><h2>Place three stalls on a short tape</h2>
+<p class="intro">Pick three starts to maximize total damage. Each stall lasts two steps and needs a healthy refresh before the next one, so leave two positions between starts. The numbers below are invented costs.</p>
+<div class="lab"><div class="tiny">Cost if a stall starts here</div><div id="slots"></div><div class="controls"><b id="score" aria-live="polite"></b><button class="button alt" id="greedy">Try greedy</button><button class="button" id="solvebest">Find the maximum</button><button class="link" id="reset">Reset</button></div><p id="proof"></p></div></section>
+<section class="section" id="clock">
+<div class="tiny overline">CPU experiment &nbsp; / &nbsp; Measured compute · simulated deadlines</div>
+<h2>What arrives by the deadline?</h2>
+<p class="intro">A separate experiment timed the same five forecasts on 2,072,136 decisions across 12 BTC dates in 2025. The service can wait for the whole bundle, reveal the current forecast first, or also show intermediate results. The trailing rates fill in until a forecast is ready.</p>
+<div class="clocklab">
+<div class="timing"><div class="tiny">Half-Brier loss · lower is better</div>
+<svg id="timetrace" role="img" aria-label="Loss versus simulated deadlines, with the selected time marked." viewBox="0 0 560 258"></svg>
+<p class="small">Deadlines in microseconds, equally spaced by setting. The dashed line shows the completed model without a deadline.</p></div>
+<div class="service">
+<label for="deadline" class="tiny">Deadline &nbsp; <b id="limitAt"></b></label>
+<input type="range" min="0" max="11" value="2" id="deadline" step="1">
+<div class="costrow small"><span>Serving mode</span><span>Loss</span><span>Fallback</span></div>
+<div id="clockrows" aria-live="polite"></div><p id="clocknote"></p>
+</div></div>
+<p class="small">The clock starts with precomputed features and ends with an in-memory probability. These timings exclude data ingestion and network transit. This experiment reuses the 2025 sample and does not change the stall comparison above.</p></section>
+<section class="section" id="method"><div class="tiny overline">Reading the evidence</div><h2>What the stress test measures</h2>
+<div class="cols"><div><h3>Recorded prices</h3><p>Deribit perpetual quotes via Tardis.dev, sampled on the first of each month. Models use collector receipt time. A long data gap excluded September 2026 from the BTC comparison.</p></div>
+<div><h3>Simulated interruptions</h3><p>Each stall hides four publications. The client blends the last forecast, trailing frequencies and a previously computed forecast for that horizon. The chosen weights differ by age.</p></div>
+<div><h3>A hindsight comparison</h3><p>Regret is excess half-Brier loss per missed prediction against the best single fallback on that schedule. Lower regret can still mean higher worst raw error. These results measure no trading profit.</p></div></div></section>
+</main><footer class="small"><span>Freeze Budget · Recorded quotes and simulated stalls</span><span>32 dates per instrument · January 2024 – August 2026</span></footer>
+<script>
+const studies=[{"asset":"BTC","k":43,"stat":{"mean":0.05095949284758275,"lo":0.04481339591712231,"hi":0.05616013602903213,"loo_min":0.050227265110897854,"loo_max":0.05306701977882284,"positive":31,"days":32,"block":3},"rows":[["2024-01-01",0.3243270178527254,0.26261142396945375],["2024-02-01",0.3176913024437903,0.2577519224616883],["2024-03-01",0.34907470972892585,0.2855754023029092],["2024-04-01",0.29970226055485044,0.2472232259831723],["2024-05-01",0.3622932317054626,0.288634679020648],["2024-06-01",0.11700493574608273,0.13137877776694273],["2024-07-01",0.27490834042227186,0.2259841624034551],["2024-08-01",0.2967739784782594,0.24363626858914983],["2024-09-01",0.2842660164876562,0.23479054761613954],["2024-10-01",0.30329897728895644,0.24747834798563567],["2024-11-01",0.3214848458085205,0.26079972826935016],["2024-12-01",0.26927739162587444,0.22254176466848405],["2025-01-01",0.25789886985206006,0.21300629378459585],["2025-02-01",0.35665861289634776,0.29009441335218733],["2025-03-01",0.3748474097450369,0.31070879646157334],["2025-04-01",0.32329310822492624,0.26155194042555663],["2025-05-01",0.27553666841636654,0.2210198587666275],["2025-06-01",0.27649964312683817,0.22169928037186976],["2025-07-01",0.27116652563575483,0.21955882953014372],["2025-08-01",0.3312872428951058,0.2738570247458364],["2025-09-01",0.30800926362517,0.2456075987269217],["2025-10-01",0.32054185286853154,0.25780674593370534],["2025-11-01",0.2104461377749954,0.1707366134377788],["2025-12-01",0.3015441148876469,0.2510168373691977],["2026-01-01",0.1374053598514185,0.13448019886284848],["2026-02-01",0.3129642671095381,0.26452555097479374],["2026-03-01",0.28981772925819776,0.24726366335308003],["2026-04-01",0.3224715697907453,0.2676532929062659],["2026-05-01",0.3082481652174867,0.25207788645620954],["2026-06-01",0.32011883489686715,0.2653067751111744],["2026-07-01",0.3162210062853934,0.2607230644657513],["2026-08-01",0.17872545508032403,0.14600015838633315]]},{"asset":"BTC","k":432,"stat":{"mean":0.01414530387080861,"lo":0.009375704960266264,"hi":0.019081050079360888,"loo_min":0.013522464881087383,"loo_max":0.015048011159286799,"positive":26,"days":32,"block":3},"rows":[["2024-01-01",0.15318414631906935,0.12535182771369455],["2024-02-01",0.14636775821017223,0.12298393297647657],["2024-03-01",0.19967668086034532,0.16630484452436511],["2024-04-01",0.15481523849608647,0.15497406111256903],["2024-05-01",0.22169577455735748,0.19361802936676964],["2024-06-01",0.04099038213897571,0.05482900421099096],["2024-07-01",0.13368317404736987,0.1352518878130591],["2024-08-01",0.19068960859189812,0.1752089319920866],["2024-09-01",0.15164421170858888,0.1438634885282912],["2024-10-01",0.18802652224443164,0.16789443314178978],["2024-11-01",0.17748919277199196,0.17520187193326325],["2024-12-01",0.12163644815254618,0.11757404637882575],["2025-01-01",0.10857830553965275,0.10394501509180676],["2025-02-01",0.15553017757626014,0.1286310991319381],["2025-03-01",0.2035462236722951,0.17009291112012845],["2025-04-01",0.1718770922584838,0.15854514236725153],["2025-05-01",0.13178760146358476,0.13072695659722489],["2025-06-01",0.11041329099513444,0.09857754959509078],["2025-07-01",0.10573792358952581,0.10193782889771302],["2025-08-01",0.19266822584360146,0.1600240423689277],["2025-09-01",0.153599234216515,0.12269830002683729],["2025-10-01",0.15417530005445002,0.12557776374867366],["2025-11-01",0.06558742385026681,0.07226397033206515],["2025-12-01",0.21555495213478557,0.19516208321616121],["2026-01-01",0.0571222496485346,0.06830266006469236],["2026-02-01",0.22066513888446201,0.19779507242669064],["2026-03-01",0.20236112355342667,0.18701252426732218],["2026-04-01",0.17218808967441038,0.14508444991249428],["2026-05-01",0.15997897882577736,0.13204082833499908],["2026-06-01",0.16741750803039246,0.1411864912558398],["2026-07-01",0.1753703093634105,0.1704702600765616],["2026-08-01",0.05845511750847857,0.06673237239180586]]},{"asset":"BTC","k":2160,"stat":{"mean":-0.003616465348859522,"lo":-0.005539394036662355,"hi":-0.0016303494256269073,"loo_min":-0.004038456404461485,"loo_max":-0.0033826541714302477,"positive":6,"days":32,"block":3},"rows":[["2024-01-01",0.05438600976044115,0.055674801658634164],["2024-02-01",0.05786482221719969,0.06576452538703959],["2024-03-01",0.09882058522772852,0.09518442925298785],["2024-04-01",0.08441994279294307,0.08940683257129468],["2024-05-01",0.13561741185424178,0.13805975985818847],["2024-06-01",0.015779396347058907,0.02013337405130708],["2024-07-01",0.06068143758516903,0.06978556142743726],["2024-08-01",0.11059790364922033,0.1107291799164362],["2024-09-01",0.07242173064320448,0.07839334404889989],["2024-10-01",0.10465217846803321,0.10290471290803653],["2024-11-01",0.10488728175649456,0.10628337928312216],["2024-12-01",0.054209406520080994,0.06166078105431261],["2025-01-01",0.050746604072573955,0.05843549165903624],["2025-02-01",0.054057331700054154,0.05885634226362824],["2025-03-01",0.09030429761762838,0.08621380208448573],["2025-04-01",0.09597681397864578,0.09882849601106496],["2025-05-01",0.0696950768371014,0.0770040980378101],["2025-06-01",0.04343571724926123,0.05379685733873899],["2025-07-01",0.04606467634086182,0.056057448203458836],["2025-08-01",0.10157176194153744,0.10505655738668944],["2025-09-01",0.06498689013920121,0.07585150198836824],["2025-10-01",0.059212225689087856,0.06928511244174539],["2025-11-01",0.028728960626821638,0.03397184911055967],["2025-12-01",0.14110905161596585,0.1339262659214011],["2026-01-01",0.024403611671920695,0.02876231472621536],["2026-02-01",0.14449425567901653,0.1350289983042152],["2026-03-01",0.12560902629219095,0.12119474270653326],["2026-04-01",0.08425608142589185,0.08885695659414325],["2026-05-01",0.06419379708565129,0.07071997235889677],["2026-06-01",0.07767149555235284,0.08384838573452716],["2026-07-01",0.09874544096733057,0.10207384664886329],["2026-08-01",0.022621246997415558,0.026199640527753705]]},{"asset":"ETH","k":432,"stat":{"mean":0.008715281750819228,"lo":0.003486676939169529,"hi":0.013439481832125191,"loo_min":0.008147162982191765,"loo_max":0.009443897774863682,"positive":24,"days":32,"block":3},"rows":[["2024-01-01",0.09324702230025131,0.09768787370654819],["2024-02-01",0.1323527879491317,0.11387763775706178],["2024-03-01",0.16210549798635898,0.14960953217976095],["2024-04-01",0.1527993001003953,0.13635952658749506],["2024-05-01",0.1831175769894073,0.1605548551604445],["2024-06-01",0.09728093835802998,0.10545259953651416],["2024-07-01",0.16643863406890833,0.14812655729169646],["2024-08-01",0.2075157098888266,0.18118874631055604],["2024-09-01",0.18809113901303234,0.16755082206607985],["2024-10-01",0.1632241772781646,0.15418967034383915],["2024-11-01",0.17924037665881642,0.15949424161478282],["2024-12-01",0.1929819798524875,0.1730996090710056],["2025-01-01",0.18083106219593656,0.16031707805189155],["2025-02-01",0.17232209713178445,0.16069855103439534],["2025-03-01",0.17370252400255629,0.15363013697393524],["2025-04-01",0.15042525940016502,0.14300936796963717],["2025-05-01",0.12847402731268348,0.12823098275567488],["2025-06-01",0.12047069570459853,0.10934084264496387],["2025-07-01",0.11882826488873591,0.11328063978109375],["2025-08-01",0.20348544890714987,0.1913046375077824],["2025-09-01",0.16668665450129375,0.15028651830630177],["2025-10-01",0.13472173723615663,0.12450494896810455],["2025-11-01",0.07966619257319933,0.08251929534358977],["2025-12-01",0.20941237664756962,0.19208010574117257],["2026-01-01",0.058523721739252695,0.05956131667422433],["2026-02-01",0.18798125781126865,0.17773196572455865],["2026-03-01",0.15852254723977996,0.15445686459736158],["2026-04-01",0.1313801143667573,0.1296700010799945],["2026-05-01",0.10622938779817448,0.11199169774253065],["2026-06-01",0.13216187326456974,0.14603368825912857],["2026-07-01",0.15417524656723294,0.16196540283351346],["2026-08-01",0.09439048956264502,0.10409138965346613]]},{"asset":"ETH","k":2160,"stat":{"mean":0.0010314762983914191,"lo":-0.0010966678063715613,"hi":0.0030698904372498783,"loo_min":0.0006574390429284053,"loo_max":0.0013437384886602953,"positive":13,"days":32,"block":3},"rows":[["2024-01-01",0.039748742739085685,0.04085545676182353],["2024-02-01",0.0563706897061352,0.0519396558725816],["2024-03-01",0.09085127805558312,0.0886110549568184],["2024-04-01",0.07893221566491536,0.07288386959968413],["2024-05-01",0.12024249989845148,0.11069300985408635],["2024-06-01",0.043134442220458986,0.04314157469021682],["2024-07-01",0.0900401234458385,0.08626699079145451],["2024-08-01",0.12895105265614681,0.11922908273724081],["2024-09-01",0.1210782467646672,0.1137349383554611],["2024-10-01",0.1029507768397654,0.10008783753130988],["2024-11-01",0.11153559919908701,0.11019117969523781],["2024-12-01",0.11869718606053081,0.11840851242019312],["2025-01-01",0.0989905740314183,0.1009905756049793],["2025-02-01",0.10136086597753231,0.0974355729142103],["2025-03-01",0.0953003735173958,0.0888354116674155],["2025-04-01",0.07749270464862679,0.07368138067445511],["2025-05-01",0.06606257677233116,0.06231156276058439],["2025-06-01",0.055103668282806745,0.05269073775187916],["2025-07-01",0.054321723297147115,0.05329908287217975],["2025-08-01",0.13851344982666422,0.1249377429169303],["2025-09-01",0.09751622766519359,0.08950079327007343],["2025-10-01",0.07246040158246164,0.06856965470606938],["2025-11-01",0.040229654043989656,0.04024223020997032],["2025-12-01",0.13920941091086841,0.12086195587350358],["2026-01-01",0.02589349639215211,0.02442267234904016],["2026-02-01",0.1274414551188309,0.11301510573824482],["2026-03-01",0.09839502125720058,0.08866799912796487],["2026-04-01",0.07690581727432294,0.0707243274396079],["2026-05-01",0.0527341516016358,0.05045246139470073],["2026-06-01",0.07799898459455723,0.07639775343032214],["2026-07-01",0.1005344584327628,0.09965133711827232],["2026-08-01",0.040537137468594865,0.03937434648384915]]}];
+const $=id=>document.getElementById(id),all=sel=>[...document.querySelectorAll(sel)];
+let market='BTC',budget=432,idx=5,data;
+const sign=(x,d=4)=>(x>0?'+':'')+x.toFixed(d).replace('-','−'),delta=r=>r[1]-r[2];
+const dateFmt=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function showDay(i){
+ idx=(i+data.rows.length)%data.rows.length;
+ const r=data.rows[idx],top=Math.max(r[1],r[2]);
+ $('date').value=idx;$('av').textContent=r[1].toFixed(5);$('rv').textContent=r[2].toFixed(5);
+ $('abar').style.width=(100*r[1]/top)+'%';$('rbar').style.width=(100*r[2]/top)+'%';
+ $('who').textContent='Robust fit had '+Math.abs(delta(r)).toFixed(5)+(delta(r)>0?' less':' more')+' worst-case regret on this date.';
+ all('.stick').forEach((b,j)=>b.setAttribute('aria-pressed',j===idx));
+}
+function draw(){
+ data=studies.find(t=>t.asset===market&&t.k===budget);
+ const s=data.stat,rows=data.rows,ds=rows.map(delta),base=rows.reduce((a,r)=>a+r[1],0)/rows.length;
+ all('#asset button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===market));
+ all('#budget button').forEach(b=>{b.disabled=market==='ETH'&&b.dataset.k==='43';b.setAttribute('aria-pressed',+b.dataset.k===budget)});
+ $('count').textContent=budget.toLocaleString('en-US')+' stalls per day  ·  2 sec each';
+ $('effect').textContent=Math.abs(s.mean/base*100).toFixed(1)+'%';$('effect').style.color=s.mean>0?'var(--teal)':'var(--rust)';
+ $('headline').textContent=(s.mean>0?'Lower':'Higher')+' worst regret with the robust fit';
+ $('interval').textContent='Reduction '+sign(s.mean)+'   ·   95% interval ['+sign(s.lo)+', '+sign(s.hi)+']';
+ $('wins').textContent='Lower robust regret on '+s.positive+' of '+rows.length+' dates';
+ $('note').textContent=market==='BTC'?(budget===432?'The robust blend was fitted for this 1% budget. The comparison passed the amended decision rule.':budget===2160?'At 5% misses the ranking reverses. The BTC robust blend is still trained at 1%. This comparison is exploratory.':'The BTC policy was trained at 1%. Here the same weights face fewer stalls, concentrated on more extreme moments. This comparison is exploratory.'):'ETH uses independently refitted models. The robust blend here is trained for the selected budget. Dates and venue overlap with BTC.';
+ const upper=Math.max(...ds,0),lower=Math.min(...ds,0),unit=(upper-lower)>0.064?.02:(upper-lower)>.032?.01:.005;
+ const high=Math.max(1,Math.ceil(upper/unit))*unit,low=Math.min(-1,Math.floor(lower/unit))*unit,pos=v=>100*(high-v)/(high-low);
+ $('plot').replaceChildren();$('date').replaceChildren();
+ for(let v=low;v<=high+1e-9;v+=unit){
+  const g=document.createElement('div'),z=Math.abs(v)<1e-9;g.className='grid'+(z?' zero':'');g.style.top=pos(v)+'%';
+  const t=document.createElement('span');t.textContent=z?'0':sign(v,unit<.01?3:2);g.append(t);$('plot').append(g);
+ }
+ rows.forEach((r,i)=>{
+  const v=ds[i],b=document.createElement('button'),col=document.createElement('i');
+  b.type='button';b.className='stick';b.title=dateFmt(r[0])+' · '+sign(v,5);b.setAttribute('aria-label',b.title);
+  col.className=v<0?'neg':'';col.style.top=Math.min(pos(v),pos(0))+'%';col.style.height=Math.max(.7,Math.abs(pos(v)-pos(0)))+'%';
+  b.append(col);b.onclick=()=>showDay(i);b.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();showDay(i+(e.key==='ArrowRight'?1:-1));all('.stick')[idx].focus()}};
+  $('plot').append(b);$('date').add(new Option(dateFmt(r[0]),i));
+ });
+ showDay(idx);
+}
+all('#asset button').forEach(b=>b.onclick=()=>{market=b.textContent;if(market==='ETH'&&budget===43)budget=432;draw()});
+all('#budget button').forEach(b=>b.onclick=()=>{budget=+b.dataset.k;draw()});
+$('date').onchange=()=>showDay(+$('date').value);$('prev').onclick=()=>showDay(idx-1);$('next').onclick=()=>showDay(idx+1);
+$('worst').onclick=()=>{const d=data.rows.map(delta);showDay(d.indexOf(Math.min(...d)))};
+draw();
+const w=[8,1,10,3,8,4,0,3,9,4,2,3],gap=3,k=3;
+let chosen=[];
+function total(s){return s.reduce((a,i)=>a+w[i],0)}
+function legal(a,i){return a.every(j=>Math.abs(i-j)>=gap)}
+function maxPath(n,c){
+ if(!c)return [];
+ if(n<=0)return null;
+ const a=maxPath(n-1,c),prev=maxPath(n-gap,c-1),b=prev&&[...prev,n-1];
+ if(!a)return b;if(!b)return a;return total(a)>=total(b)?a:b;
+}
+const optimum=maxPath(w.length,k);
+function solveProof(){
+ for(let p=-20;p<=20;p++){
+  const v=[0];w.forEach((x,i)=>v.push(Math.max(v[i],x-p+v[Math.max(0,i+1-gap)])));
+  if(v[w.length]+p*k===total(optimum))return [p,v[w.length]];
+ }
+}
+function paint(){
+ all('.tile').forEach((b,i)=>{b.setAttribute('aria-pressed',chosen.includes(i));b.disabled=!chosen.includes(i)&&(chosen.length>=k||!legal(chosen,i))});
+ $('score').textContent=chosen.length+' / 3 starts   ·   '+total(chosen)+' damage';
+ $('proof').textContent=chosen.length<3?'Tap a selected start again to remove it. The greedy button picks the largest remaining cost first.':total(chosen)<total(optimum)?'This placement leaves '+(total(optimum)-total(chosen))+' points on the table. A high-cost start can block two smaller ones.':(()=>{const [p,v]=solveProof();return 'Optimal. Subtract '+p+' per stall and allow any number of stalls. The best adjusted total is '+v+', so no legal triple beats '+v+' + 3 × '+p+' = '+total(optimum)+'. Your placement reaches that bound.'})();
+}
+w.forEach((v,i)=>{const b=document.createElement('button');b.className='tile';b.innerHTML=v+'<small>t'+(i+1)+'</small>';b.onclick=()=>{chosen=chosen.includes(i)?chosen.filter(x=>x!==i):[...chosen,i];paint()};$('slots').append(b)});
+$('greedy').onclick=()=>{chosen=[];[...w.keys()].sort((a,b)=>w[b]-w[a]).forEach(i=>{if(chosen.length<k&&legal(chosen,i))chosen.push(i)});paint()};
+$('solvebest').onclick=()=>{chosen=[...optimum];paint()};$('reset').onclick=()=>{chosen=[];paint()};paint();
+const timing={"modes":{"atomic":[[0.0,0.05473574320317398,1.0,0.0],[0.5,0.05473574320317398,1.0,0.0],[1.0,0.05473574320317398,1.0,0.0],[2.0,0.05473574320317398,1.0,0.0],[3.0,0.05473574320317398,1.0,0.0],[5.0,0.054668314477502734,0.8046899431311458,0.19531005686885416],[8.0,0.05440735112618455,0.5177068493573781,0.48229315064262185],[12.0,0.05413072298652962,0.30336570572587895,0.696634294274121],[20.0,0.05391453514910958,0.06523365261739576,0.9347663473826043],[40.0,0.05334328765300084,0.0034191771196485175,0.9965808228803513],[80.0,0.05333328243819536,0.001812139743723385,0.9981878602562766],[500.0,0.05332042738681902,8.686688518514229e-06,0.9999913133114816]],"current_first":[[0.0,0.05473574320317398,1.0,0.0],[0.5,0.05473574320317398,1.0,0.0],[1.0,0.05470907258557384,0.8870165857839445,0.1129834142160553],[2.0,0.054387208423064826,0.512428238300961,0.487571761699039],[3.0,0.05408810142980199,0.2958946710061502,0.7041053289938498],[5.0,0.05394180161391992,0.03614338055031137,0.9638566194496887],[8.0,0.05332909613691586,0.004931626109483161,0.9950683738905169],[12.0,0.05332739421658211,0.003332310234463375,0.9966676897655365],[20.0,0.05332230578296431,0.0010491589355138854,0.9989508410644862],[40.0,0.05332319804021527,0.0005294054058227838,0.9994705945941774],[80.0,0.05332165237276679,0.00039669210901214987,0.9996033078909878],[500.0,0.05332029659998035,4.825938065841238e-07,0.9999995174061934]],"progressive":[[0.0,0.05473574320317398,1.0,0.0],[0.5,0.05399515058431559,0.22202934556419077,0.0],[1.0,0.051318168104334615,0.00279807889057475,0.017358416629024348],[2.0,0.051468227378078296,0.000787110498538706,0.42931014180536414],[3.0,0.051861050533809884,0.0007002436133535637,0.6544845512070637],[5.0,0.05315295192628928,0.0006143419157815896,0.9397988355976633],[8.0,0.05330943316195331,0.0005158927792384284,0.9944834701969367],[12.0,0.053313662334017964,0.00022730168290112233,0.9959597246512778],[20.0,0.05331925132543187,0.00012161363925919921,0.9987505646347535],[40.0,0.053320362642778285,6.852832053494557e-05,0.9993996533046093],[80.0,0.05332083942040881,5.115494349791712e-05,0.9995651829802675],[500.0,0.053320286079265776,0.0,0.9999985522185803]]},"limit":0.0533202966209099}, curvestyle=[['atomic','Wait for bundle','#b34021'],['current_first','Current first','#3b56a1'],['progressive','Progressive','#007268']];
+function deadlinePlot(){
+ const i=+$('deadline').value, deadlines=timing.modes.atomic.map(r=>r[0]), vals=Object.values(timing.modes).flat().map(v=>v[1]);
+ const lo=Math.floor(Math.min(timing.limit,...vals)*1000)/1000,hi=Math.ceil(Math.max(timing.limit,...vals)*1000)/1000;
+ const x=k=>70+k*(462/11), y=v=>217-190*(v-lo)/(hi-lo);
+ let html='<g font-family="Segoe UI,Arial,sans-serif" font-size="15" fill="#476460">';
+ for(let k=0;k<=4;k++){
+   const v=lo+k*(hi-lo)/4;
+   html+='<path d="M70 '+y(v)+' H532" stroke="#d3dfdc"/><text x="60" y="'+(y(v)+5)+'" text-anchor="end">'+v.toFixed(3)+'</text>';
+ }
+ html+='<path d="M70 '+y(timing.limit)+' H532" stroke="#4b6362" stroke-dasharray="4 4"/>';
+ html+='<path d="M'+x(i)+' 16 V224" stroke="#102e30" stroke-width="1.6"/>';
+ deadlines.forEach((d,k)=>{html+='<text x="'+x(k)+'" y="244" text-anchor="middle" font-weight="'+(i===k?700:400)+'">'+d+'</text>'});
+ $('clockrows').replaceChildren();
+ for(const [name,title,color] of curvestyle){
+   const values=timing.modes[name],r=values[i];
+   html+='<polyline fill="none" stroke="'+color+'" stroke-width="3" points="'+values.map((a,k)=>x(k)+','+y(a[1])).join(' ')+'"/>';
+   html+='<circle cx="'+x(i)+'" cy="'+y(r[1])+'" r="6" fill="'+color+'" stroke="white" stroke-width="1.6"/>';
+   let div=document.createElement('div');div.className='costrow';
+   div.innerHTML='<span style="color:'+color+';font-weight:600">'+title+'</span><b>'+r[1].toFixed(6)+'</b><span>'+(100*r[2]).toFixed(2)+'%</span>';$('clockrows').append(div);
+ }
+ $('timetrace').innerHTML=html+'</g>';
+ $('limitAt').textContent=deadlines[i]+' µs';$('deadline').setAttribute('aria-valuetext',deadlines[i]+' microseconds');
+ const [,loss,rate,full]=timing.modes.progressive[i];
+ $('clocknote').textContent='Progressive served a provisional forecast on '+(100*Math.max(0,1-full-rate)).toFixed(1)+'% of rows. Its loss was '+Math.abs(loss-timing.limit).toFixed(6)+(loss>=timing.limit?' above':' below')+' the no-deadline mean.';
+}
+$('deadline').oninput=deadlinePlot;deadlinePlot();
+</script></body></html>

@@ -1,0 +1,15 @@
+build/
+.venv/
+.env
+__pycache__/
+*.pyc
+cache/
+*.gz
+*.npy
+*.npz
+*.pkl
+*.joblib
+.ruff_cache/
+.pytest_cache/
+rerun/
+.DS_Store
