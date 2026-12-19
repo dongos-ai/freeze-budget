@@ -41,12 +41,12 @@ class Side:
         return self.heap[0]*self.sign, self.levels[self.heap[0]]
 
 
-def deltas(rows, *, check=False):
+def deltas(rows, *, check=False,depth=500):
     last=None
     for raw in rows:
         rec=json.loads(raw)
         d=rec["data"]
-        if d["s"]!="BTCUSDT" or rec["topic"]!="orderbook.500.BTCUSDT":
+        if d["s"]!="BTCUSDT" or rec["topic"]!=f"orderbook.{depth}.BTCUSDT":
             raise BadSession("identity")
         if rec["type"]=="snapshot":
             bid, ask = Side(-1), Side(1)
@@ -60,10 +60,10 @@ def deltas(rows, *, check=False):
         yield rec["ts"],aq,a,b,bq,int(rec["type"]=="snapshot")
 
 
-def decode(venue,path,check=False):
+def decode(venue,path,check=False,depth=500):
     if venue=="bybit":
         with gzip.open(path,"rb") as f:
-            data=np.array(list(deltas(f,check=check)),dtype=np.float64)
+            data=np.array(list(deltas(f,check=check,depth=depth)),dtype=np.float64)
         return data[:,0],data[:,1:5],dict(snapshots=int(data[:,5].sum()),id_reversals=0)
     if venue!="binance":
         raise ValueError("unknown archive")
@@ -110,7 +110,7 @@ def build(times,book,day,bins=BINS):
 
 
 def prepare(venue,day,path):
-    times,book,meta=decode(venue,path)
+    times,book,meta=decode(venue,path,depth=200 if day>="2025-08-21" else 500)
     grid,marks,info=build(times,book,day)
     valid=features(grid)[-1]
     counts=Counter((valid[121:-1]).tolist())

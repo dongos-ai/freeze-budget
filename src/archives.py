@@ -23,6 +23,8 @@ SPLITS = {
     "fit": ("2023-07-01", "2023-07-31"),
     "joint": ("2023-08-01", "2024-03-31"),
     "forward": ("2024-04-01", "2025-03-31"),
+    "pilot": ("2025-09-01", "2025-09-10"),
+    "reserve": ("2025-10-01", "2026-09-30"),
 }
 
 
@@ -30,7 +32,7 @@ def dates(split):
     start, end = map(dt.date.fromisoformat, SPLITS[split])
     for j in range((end - start).days + 1):
         day = (start + dt.timedelta(days=j)).isoformat()
-        for venue in VENUES[split == "forward" :]:
+        for venue in (VENUES if split in ("train","fit","joint") else ("bybit",)):
             yield venue, day
 
 
@@ -47,7 +49,8 @@ def source(venue, day):
             f"BTCUSDT-bookTicker-{day}.csv",
         )
     if venue == "bybit":
-        name = f"{day}_BTCUSDT_ob500.data"
+        depth=200 if day>="2025-08-21" else 500
+        name = f"{day}_BTCUSDT_ob{depth}.data"
         return f"https://quote-saver.bycsi.com/orderbook/linear/BTCUSDT/{name}.zip", name
     raise ValueError(venue)
 

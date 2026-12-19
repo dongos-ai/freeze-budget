@@ -7,6 +7,8 @@ cache/
 *.gz
 *.npy
 *.npz
+!results/venues/channel.npz
+!results/venues/wall.npz
 *.pkl
 *.joblib
 .ruff_cache/
