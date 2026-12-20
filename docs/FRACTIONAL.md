@@ -1,0 +1,7 @@
+# What do fractional ticket weights change?
+
+The [equal-ticket analysis](BREACH-RESULTS.md) and the 76 price certificates are known. In that study every date had a proved optimum for an equal lottery on 3,270 tickets. Eight proofs left a gap for arbitrary probability distributions. This exploratory follow-up addresses all eight. It reuses the same losses, [support rule](BREACH.md), decimal threshold and five-position spacing. No decision, date split or earlier result changes.
+
+Can we strictly improve on the equal-ticket minimum by changing the weights? First check if the earlier fractional lower bounds can be sharp, accounting for exact binary64 sums. Consider prices on the high and low tails, the number of times a start can appear on a breach and which expensive starts can fit on a single ticket. Try to construct matching laws or narrow the bounds. Allow compressed certificates with integer multiplicities and a common denominator, possibly different on each date. Require the same start marginals and exact event counting.
+
+Report every date addressed, including unsuccessful searches, along with the resulting interval for the minimum equal-date breach probability. Count a strict improvement only with a feasible law. Count an exact minimum over general laws only with matching bounds. An open endpoint with a strict inequality is still an unresolved minimum. Evaluate severity of any new example separately. Preserve the price and equal-ticket witnesses. Any refinement is conditional on the observed tape.
