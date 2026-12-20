@@ -1,0 +1,11 @@
+# Can the lower endpoint travel beyond the example?
+
+The [existing calculation](DEPENDENCE-RESULTS.md) proved a sharp upper bound in 780 cells and matched a lower bound on one tape. This exploratory extension checks how often a lower certificate can be found across **all 76 forward Tilted dates**. The dates, losses, upper endpoints and example are already known. There is no new holdout, intervention or deployment test. This local record precedes the panel search.
+
+Freeze the nine-stall budget, the gap of five indices, the historical loss vector and the support of the 3,270 highest Tilted excesses on each date, breaking ties in chronological order. Each retained start must have probability $9/3270$ and all others zero. Keep the exact decimal limit $1/10000$ and the exact binary64 input values. The target is the expected positive part of the nine-start average excess over this limit. It is not the probability of breaching.
+
+Compute a universal lower bound for each date using the companion argument in [the proof](DEPENDENCE-RESULTS.md#a-lower-bound-with-an-exact-certificate). A valid refinement may use separation or other necessary constraints, with a separate derivation and independent check. Attempt to find a finite lottery achieving the bound exactly. Begin with 3,270 equiprobable tickets per date, each with nine retained starts and every retained start on nine tickets. No floating-point tolerance can certify an endpoint.
+
+Publish the lower bound, feasible value and upper endpoint **on every date**, and the fraction of dates with equality. If a search fails, report a feasible witness such as the chronological construction and the remaining gap. Failure to find a match does not show that the bound is unattainable. For each certified date, deposit the actual schedules and independently verify membership, spacing, multiplicities and equality. Report date means in millionths of half-Brier per miss and keep the different supports across dates explicit. The lower bound concerns these fixed start probabilities. A different support could have a different minimum.
+
+The search may be improved on the same tapes. A candidate algorithm can be judged on this data set by its verifiable certificates, without a claim of reliable performance on unseen inputs. The earlier transfer and deployment decisions stay fixed.
