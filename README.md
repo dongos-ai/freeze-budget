@@ -72,6 +72,6 @@ For the [native tests](tests/test_ticket_native.cpp), use Linux, Make, GCC or Cl
 
 ## Evidence and authorship
 
-The repository includes derived forecasts, labels, schedules and selected price pairs. See the [Bybit and Binance study](docs/VENUES.md), [integer-price audit](docs/MIDPOINT-RESULTS.md) and [earlier Deribit samples from Tardis](docs/DATA.md) for source scope. Raw feeds stay outside the repository. The outages are constructed stress tests on historical quotes. No trading returns or live latency advantage are established.
+The [data inventory](docs/DATA.md) separates the early Deribit study from the Binance and Bybit work. You can replay the results from forecasts, direction labels and schedules. Fourteen selected bid–ask pairs let you check the [rounding failures](docs/MIDPOINT-RESULTS.md) by hand. Raw feeds stay outside the repository. The outages are constructed stress tests on historical quotes. No trading returns or live latency advantage are established.
 
 Codex generated the implementation, experiments and analysis at the owner’s request. Design records are local. There is no independent registration timestamp or external peer review. The owner exercise remains open.
