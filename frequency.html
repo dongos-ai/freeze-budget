@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · Can fewer breaches cost more?</title>
+<style>
+:root{--paper:#f7f7f0;--sheet:#fffefa;--ink:#102e30;--sub:#496463;--line:#cbd8d1;--jade:#006d60;--rust:#a33d24;--mint:#b5f0cf;--mono:Consolas,"Liberation Mono","Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1140px,100% - clamp(30px,8vw,150px));margin:auto}
+header,footer,nav,.logo,.row,.links,.legend,.track{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+header,footer,.row,.track{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:18px 0}
+.logo,.tag{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1px}
+.logo{font-size:15px;gap:12px;letter-spacing:1.5px}
+.tag{color:var(--sub)}
+nav a{color:inherit;text-decoration:none;font-size:14px}
+a{color:var(--jade);text-underline-offset:4px}
+a:hover{color:var(--jade);text-decoration:underline}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,.metric,.selected{font:400 clamp(43px,5.5vw,75px)/1.05 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(30px,3.2vw,45px)}
+h3{font-size:17px;line-height:1.3}
+em,.good{color:var(--jade)}
+.bad{color:var(--rust)}
+.hero{padding:30px 0 23px}
+.hero .tag{color:var(--jade);margin-bottom:10px}
+.lead{font-size:clamp(16px,1.45vw,19px);max-width:970px;margin-top:12px}
+.help,footer,.legend,.links{font-size:14px;color:var(--sub)}
+.help{max-width:1010px;margin-top:10px}
+section,footer{border-top:1px solid var(--ink);padding:26px 0}
+footer{padding:18px 0 34px}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{font-size:14px;background:var(--sheet);border:1px solid #9bb1a8;border-radius:5px;min-height:36px;padding:6px 11px;font-weight:600}
+button:hover{background:#e0eee4}
+button[aria-pressed=true]{color:var(--sheet);background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #276acc;outline-offset:3px;z-index:2}
+input[type=range]{accent-color:var(--jade);width:100%;margin:0;height:34px;display:block}
+input#mix{accent-color:var(--rust)}
+.controls,.proof,.readout{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.controls{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.controls .row{gap:6px 12px;min-height:32px}
+.selected{font-size:28px;letter-spacing:-.035em}
+.controls .row label{font-size:13px}
+#weight{font:700 17px/1.5 var(--mono);color:var(--rust)}
+.links,.track{gap:5px}
+.links button,.track button{font-size:13px;flex-grow:1;padding:5px 7px}
+#compare{padding-top:20px}
+.readout{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);align-items:start;margin-top:24px}
+.legend{font-size:13px;gap:5px 15px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:12px;display:inline-block;border:1.7px solid var(--jade);background:#c8e8d8}
+.legend .second{background:transparent;border:1.7px dashed var(--ink)}
+.legend .active{background:#ecc1a7;border-color:var(--rust)}
+#chart{display:block;width:100%;height:258px;overflow:visible;margin:10px 0 4px}
+#chart text{font:12px var(--mono);fill:var(--sub)}
+#chart .axis{font:600 13px "Segoe UI",Arial,sans-serif}
+#chart .empty{font:normal 22px var(--serif);fill:var(--ink)}
+figcaption{font-size:14px;color:var(--sub);max-width:78ch}
+figcaption strong{color:var(--ink)}
+.metrics{border-top:1px solid var(--ink)}
+.metrics>div{position:relative;padding:10px 0 12px 33px;border-bottom:1px solid var(--line)}
+.metrics>div:last-child{border-top:1px solid var(--ink);border-bottom:none}
+.metrics>div:before{position:absolute;left:2px;top:32px;color:var(--sub);font:26px/1 var(--serif)}
+.metrics>div:nth-child(2):before{content:"×"}
+.metrics>div:last-child:before{content:"="}
+.metrics.undefined>div:before{content:none}
+.metrics dt{font-weight:600;font-size:15px}
+.metric{font-size:clamp(32px,3.3vw,41px);line-height:1.15;display:block;color:var(--rust)}
+.metrics small{font:13px/1.45 var(--mono);display:block;color:var(--sub);margin-top:4px}
+#finding{background:var(--ink);color:var(--sheet);padding:14px 20px;margin-top:18px;font-size:clamp(16px,1.5vw,19px);border-radius:6px}
+#finding b{color:var(--mint)}
+#ledger{margin-top:20px;width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;padding:0 0 9px;font-weight:600}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:middle}
+thead{font-size:13px;color:var(--sub)}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tbody td{font-family:var(--mono)}
+tbody th span{display:inline-block;min-width:1.4em}
+.proof{margin-top:20px}
+.proof article{border-top:2px solid var(--jade);padding-top:12px}
+.proof .metric{color:var(--ink);font-size:clamp(27px,3vw,36px);margin:6px 0 10px}
+.proof .open{border-color:var(--rust)}
+.proof .open .metric{color:var(--rust)}
+#bounds .tag{margin-bottom:10px}
+#bounds .row{align-items:baseline}
+#bounds details{margin-top:20px}
+#updates{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:13px 18px}
+#updates summary{line-height:1.5}
+#updates .row{align-items:center;justify-content:flex-start;margin-top:14px}
+#latestDate{max-width:100%;font:inherit;color:var(--ink);background:var(--sheet);border:1px solid #90a9a2;border-radius:4px;padding:6px}
+#latestDay{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px 28px;margin-top:15px}
+#latestDay[hidden]{display:none}
+#latestDay p{margin:0}
+#latestDay .selected{line-height:1.25;margin-top:3px;font-size:clamp(22px,2.3vw,28px);letter-spacing:-.025em}
+#latestDay .help{margin-top:7px}
+#latestDay .receipt{font:13px/1.5 var(--mono);margin-top:5px;overflow-wrap:anywhere}
+#latestDay>div{border-top:2px solid var(--jade);padding-top:10px}
+summary{color:var(--jade);font-weight:600;cursor:pointer}
+details p{max-width:93ch;margin-top:9px}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;padding:0;width:1px;height:1px}
+@media(max-width:980px){
+ .readout{grid-template-columns:1.2fr 1fr;gap:20px}
+ .controls{gap:18px;padding:14px}
+ .track button,.links button{padding-inline:6px}
+ .metrics>div{padding-left:26px}
+ th,td{padding-inline:8px}
+}
+@media(max-width:785px){
+ .controls,.proof,.readout,#latestDay{grid-template-columns:1fr}
+ .controls{gap:14px}
+ .controls>div+div{border-top:1px solid var(--line);padding-top:12px}
+ .metrics{display:grid;grid-template-columns:repeat(3,1fr)}
+ .metrics>div{padding:12px 10px 0 20px;border:none}
+ .metrics>div:first-child{padding-left:0}
+ .metrics>div:last-child{border:none;padding-right:0}
+ .metrics>div:before{font-size:19px;left:0;top:57px}
+ .metrics dt{font-size:14px;min-height:3em}
+ .metric{font-size:29px}
+ .metrics small{font:12px/1.4 "Segoe UI",Arial,sans-serif}
+ #ledger{font-size:14px}
+ thead{font-size:12px}
+ .legend{gap:5px 12px}
+}
+@media(max-width:590px){
+ header,footer,nav{gap:10px 14px}
+ .hero{padding:20px 0}
+ .help{font-size:13px}
+ .controls{padding:11px 12px}
+ #updates{padding:11px 12px}
+ #latestDay .selected{font-size:23px}
+ .controls .row label{font-size:12px}
+ .selected{font-size:25px}
+ .links button,.track button{font-size:12px;padding-inline:4px}
+ .track{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
+ #chart{height:222px}
+ .metrics{display:block}
+ .metrics>div,.metrics>div:first-child,.metrics>div:last-child{display:grid;align-items:baseline;grid-template-columns:1fr auto;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+ .metrics>div:before{display:none}
+ .metrics dt{min-height:0;line-height:1.25}
+ .metrics dd{display:contents}
+ .metrics small{grid-column:1/-1;font-size:13px;margin:0}
+ .metric{font-size:28px}
+ #finding{padding:13px 15px}
+ #ledger{display:block}
+ #ledger caption{display:block}
+ #ledger thead{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+ #ledger tbody{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+ #ledger th,#ledger td{display:block;text-align:left;padding:7px 0}
+ #ledger th{min-height:4em;line-height:1.35;border-top:2px solid var(--ink)}
+ #ledger td:before{display:block;content:attr(data-label);color:var(--sub);font:13px/1.4 "Segoe UI",Arial,sans-serif;margin-bottom:3px}
+ #ledger td{font-size:14px}
+}
+@media(max-width:410px){
+ .links button{flex-basis:28%}
+ .track button{font-size:12px}
+ .legend{font-size:12px;gap:6px 8px}
+}
+@media print{
+ *{print-color-adjust:exact}
+ input,button,nav{display:none!important}
+ .controls,.readout,table,.proof{break-inside:avoid}
+}
+
+#weights h2{margin:5px 0 14px}
+#weights h3{margin:14px 0 4px}
+#weights .row{margin:16px 0}
+.toy-note{margin:10px 0 14px;max-width:85ch}
+#toyCompare{margin:18px 0}
+#toyCompare h3{margin:0 0 12px}
+#toyCompare ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#toyCompare li{border:1px solid var(--line);border-top:3px solid var(--jade);padding:9px 4px;text-align:center;border-radius:4px;background:var(--sheet)}
+#toyCompare li.out{border-top-color:var(--rust);background:#fff4ec}
+#toyCompare small{display:block;font:600 13px/1.4 var(--mono);color:var(--jade);margin-top:6px}
+#toyCompare li.out small{color:var(--rust)}
+#toyCompare b{font:600 17px/1.6 var(--mono);display:inline-block;padding:0 5px}
+#toyCompare b.found{background:var(--ink);color:white;border-radius:2px}
+#weightedDays,#pickStart{gap:6px}
+#pickStart button{min-width:35px}
+#weights button[aria-pressed="true"]{color:var(--sheet);background:var(--ink)}
+@media(max-width:500px){#toyCompare ol{grid-template-columns:1fr 1fr}}
+
+#frontier h2{margin:6px 0 12px}
+#frontier .controls{margin-top:18px}
+#frontDate{display:block;margin:8px 0 12px;width:100%;padding:5px 9px;background:var(--sheet);color:var(--ink);border:1px solid #90a9a2;border-radius:4px;font:17px "Segoe UI",Arial,sans-serif}
+#frontMatch:disabled{opacity:.55;cursor:default;background:var(--sheet)}
+#frontPlot{display:block;width:100%;height:272px;margin:8px 0}
+#frontPlot text{font:12px var(--mono);fill:var(--sub)}
+#frontPlot .axis{font:600 13px "Segoe UI",Arial,sans-serif}
+#frontier i.edge,#frontier i.chord{height:0;width:22px;border:0;border-top:3px solid var(--jade);background:none}
+#frontier i.chord{border-top:2px dashed var(--rust)}
+#frontBill>div:nth-child(2):before{content:"−"}
+#frontBill>div:last-child:before{content:"="}
+#newBill,#savingBill{color:var(--jade)}
+#frontText{font-size:16px;color:var(--ink);max-width:90ch}
+@media(max-width:590px){#frontPlot{height:234px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div>
+ <nav aria-label="Research navigation"><a href="dependence.html#calendar">Overrun calendar</a><a href="#frontier">Best trade-off</a><a href="#bounds">Proof by date</a><a href="#weights">Six-start puzzle</a><a href="docs/BREACH-RESULTS.md">Full results</a><a href="paper/manuscript.pdf">Paper</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div class="tag">Bybit BTCUSDT &nbsp; / &nbsp; Tilted at 1.10× &nbsp; / &nbsp; 76 dates</div>
+  <h1>Can fewer breaches <em>cost more?</em></h1>
+  <p class="lead">On 8 November, regrouping the same two-second stalls cuts breaches from <strong>99 to 18</strong> in 3,270 tickets. Yet average overrun rises from <strong>16.25 to 19.42</strong>. Each ticket still has nine stalls in half an hour. Each start keeps exactly the same chance of inclusion.</p>
+  <p class="help">A ticket breaches when its mean increase in loss over Average exceeds 100. Only the part above 100 counts as overrun. Scores are millionths of half-Brier loss per missed forecast. These hypothetical schedules use each date’s known losses.</p>
+ </div>
+ <noscript>Enable JavaScript for the interactive comparison or read the <a href="docs/BREACH-RESULTS.md">results</a>.</noscript>
+ <section id="compare" aria-label="Compare two lotteries and their mixtures">
+  <div class="controls">
+   <div>
+    <div class="row"><label for="date" class="tag">Loss date</label><output for="date" id="dateText" class="selected"></output></div>
+    <input id="date" type="range" min="0" max="75" value="38" step="1">
+    <div class="links" role="group" aria-label="Example dates at the fewest-breaches endpoint">
+     <button type="button" id="november" data-day="2026-11-08">8 Nov · Example</button>
+     <button type="button" id="october" data-day="2026-10-02">2 Oct · Open bound</button>
+     <button type="button" id="clear" data-day="2026-11-23">23 Nov · Zero</button>
+    </div>
+   </div>
+   <div>
+    <div class="row"><label for="mix" class="tag">Lottery mix</label><output for="mix" id="weight"></output></div>
+    <input id="mix" type="range" min="0" max="100" value="100" step="1" aria-describedby="mixGuide">
+    <div class="track" role="group" aria-label="Lottery presets">
+     <button type="button" data-mix="0">A · Least overrun</button>
+     <button type="button" data-mix="50">Half each</button>
+     <button type="button" data-mix="100">B · Fewest breaches</button>
+    </div>
+   </div>
+  </div>
+  <p id="mixGuide" class="help">This first study uses 3,270 equally likely tickets per lottery. The slider sets the chance of drawing from B, which minimizes breaches at that list size. <a href="#bounds">Compare later results with unrestricted weights.</a></p>
+  <div class="readout">
+   <figure>
+    <div class="legend" aria-hidden="true">
+     <span><i></i>A · Least overrun</span><span><i class="second"></i>B · Fewest breaches</span><span class="bad"><i class="active"></i>Current mix</span>
+    </div>
+    <svg id="chart" role="img" aria-labelledby="chartTitle chartDesc"></svg>
+    <figcaption><strong>Width × height = expected overrun.</strong> Width shows how often a breach occurs. Height shows the average amount over the limit when it does. The dotted curve connects the mixtures when the two lotteries differ. The axes stay fixed as you mix.</figcaption>
+   </figure>
+   <dl class="metrics" id="metrics" aria-label="Selected lottery mix">
+    <div><dt>Breach probability</dt><dd><span class="metric" id="probability"></span><small id="tickets"></small></dd></div>
+    <div><dt>Mean overrun on a breach</dt><dd><span class="metric" id="severity"></span><small id="severityNote"></small></dd></div>
+    <div><dt>Expected overrun</dt><dd><span class="metric" id="expected"></span><small id="meanNote"></small></dd></div>
+   </dl>
+  </div>
+  <p id="finding"></p>
+  <p role="status" id="announcement" class="sr"></p>
+  <table id="ledger">
+   <caption id="caption"></caption>
+   <thead><tr><th scope="col">Lottery</th><th scope="col">Breaching tickets</th><th scope="col">Breach chance</th><th scope="col">On a breach</th><th scope="col">Expected overrun</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  <p class="help"><strong id="panelResult"></strong> Expected overrun averages over every ticket, including zeroes. The conditional average uses only breaches. Mixing these two lotteries may miss better tradeoffs. Other lotteries with the same minimum breach count may have different costs.</p>
+ </section>
+ <section id="frontier" aria-labelledby="frontTitle">
+  <div class="tag">Exact trade-offs · 20 selected dates</div>
+  <h2 id="frontTitle">Can another lottery beat that mix?</h2>
+  <p class="lead">Hold the chance of a breach fixed. The dashed line mixes A and B above. The solid curve gives the smallest possible expected overrun at the same probability. Each bend comes with a schedule distribution and a proof that no other one can do better.</p>
+  <div class="controls">
+   <div>
+    <label class="tag" for="frontDate">Loss date</label>
+    <select id="frontDate"></select>
+    <div class="links">
+     <button type="button" id="frontMatch">Use mix above</button>
+     <button type="button" id="frontMax">Largest gap on this date</button>
+    </div>
+   </div>
+   <div>
+    <div class="row"><label for="frontCap" class="tag">Breach probability</label><output for="frontCap" id="frontValue" class="selected"></output></div>
+    <input id="frontCap" type="range" min="0" max="1000" step="1" value="500" aria-describedby="frontNote">
+    <div class="track"><button type="button" data-cap="0">Rarest</button><button type="button" data-cap="500">Half each</button><button type="button" data-cap="1000">Least overrun</button></div>
+   </div>
+  </div>
+  <div class="readout">
+   <figure>
+    <div class="legend" aria-hidden="true"><span><i class="edge"></i>Optimal</span><span><i class="chord"></i>Mix A and B</span></div>
+    <svg id="frontPlot" role="img" aria-labelledby="frontSvgTitle frontDesc"></svg>
+    <figcaption id="frontNote">The horizontal axis counts expected breaches per 3,270 draws. Fractional counts use unequal weights. Between two adjacent bends, mixing those two solutions is optimal.</figcaption>
+   </figure>
+   <dl class="metrics" id="frontBill" aria-live="polite" aria-atomic="true">
+    <div><dt>Mix A and B</dt><dd><span class="metric" id="oldBill"></span><small id="frontParts"></small></dd></div>
+    <div><dt>Smallest attainable overrun</dt><dd><span class="metric" id="newBill"></span><small id="frontPart"></small></dd></div>
+    <div><dt>Overrun avoided</dt><dd><span class="metric" id="savingBill"></span><small>Millionths of half-Brier per miss</small></dd></div>
+   </dl>
+  </div>
+  <p class="help" id="frontText"></p>
+  <p class="help">A forced start breaches even with its best companions. The selected dates had a minimum-overrun solution with nine times as many breaches as forced starts, and a distinct minimum breach count. <a href="docs/FRONTIER-RESULTS.md">Read the results</a> or <a href="scripts/frontier_ticket.py">build an optimal lottery</a>.</p>
+ </section>
+ <section id="bounds" aria-labelledby="boundTitle">
+  <div class="tag">What the evidence proves</div>
+  <div class="row"><h2 id="boundTitle" tabindex="-1">How low can the chance go?</h2><span id="boundDate" class="selected"></span></div>
+  <div class="proof">
+   <article>
+    <h3>First study · 3,270 equally likely tickets</h3>
+    <p class="metric" id="discrete"></p>
+    <p id="rounding"></p>
+    <p class="help"><strong>Exact on 76 of 76 dates.</strong> Every minimum is attained by a checked lottery. Repeated tickets are allowed.</p>
+   </article>
+   <article id="continuous">
+    <h3>First weighted search · Any distribution</h3>
+    <p class="metric" id="range"></p>
+    <p id="certainty"></p>
+    <p class="help"><strong>Exact on 68 of 76 dates.</strong> The first weighted search left eight minima unresolved. Every start kept its original inclusion probability.</p>
+   </article>
+  </div>
+  <details id="updates" hidden>
+   <summary>Later results · 4 October solved and seven intervals narrowed</summary>
+   <p id="latestPanel" class="help"></p>
+   <div class="row">
+    <label for="latestDate" class="tag">Revisited date</label>
+    <select id="latestDate"><option value="" disabled>Choose one of eight dates</option></select>
+    <span id="latestNote" class="help"></span>
+   </div>
+   <div id="latestDay" hidden aria-live="polite" aria-atomic="true">
+    <div>
+     <p class="tag" id="latestTitle"></p>
+     <p class="selected good" id="latestRange"></p>
+     <p class="help" id="latestGain"></p>
+     <p class="receipt" id="latestB"></p>
+    </div>
+    <div>
+     <p class="tag">Lottery attaining the upper endpoint</p>
+     <p id="latestMass" class="receipt"></p>
+     <p id="latestCost" class="help"></p>
+    </div>
+   </div>
+   <p class="help">The later search keeps the same starts, spacing and inclusion chances. It uses fully observed losses. <a href="docs/SHARP-FOUR.md">4 October proof</a> · <a href="docs/REWEIGHT.md">Seven-date design</a> · <a href="verify_reweight.py">Check the schedules</a></p>
+   <p class="help"><a href="resolution.html">Try a fixed number of rows.</a> For 32 choices of table width on each date, a later proof gives the exact minimum with equally likely rows.</p>
+  </details>
+  <details>
+   <summary>How did the first study bound this date?</summary>
+   <p id="why"></p>
+   <p>For each date, retain the 3,270 starts with the largest losses relative to Average. Each has probability 9/3,270 of appearing and every other start has probability zero. A valid ticket uses nine starts separated by at least five half-second positions.</p>
+   <p>These are comparisons after observing the loss data. They do not estimate the real frequency or severity of outages. <a href="docs/BREACH-RESULTS.md">Read the bounds</a> or <a href="verify_breach.py">inspect the verifier</a>.</p>
+  </details>
+ </section>
+ <section id="weights" aria-labelledby="toyTitle">
+  <div class="tag">A six-start puzzle · constructed example</div>
+  <h2 id="toyTitle">Why can four tickets beat six?</h2>
+  <p class="toy-note">Each ticket contains three starts. A, B and C add one unit of loss each. D, E and F each subtract one. A positive sum breaches the limit. Choose a start and check that both lotteries include it exactly half the time.</p>
+  <div class="row">
+   <div class="links" role="group" id="pickStart" aria-label="Trace a start through both lotteries"></div>
+   <p id="whereStart" class="help" aria-live="polite"></p>
+  </div>
+  <div class="proof" id="toyCompare"></div>
+  <p class="toy-note">Each ticket contains 1.5 costly starts on average. A safe ticket has at most one and a breach has at most three. To average 1.5, at least a quarter of the tickets must breach. With six equally likely tickets, one quarter would be one and a half tickets. The count has to round up to two.</p>
+  <h3>Now try the market data</h3>
+  <p class="toy-note help">On each of these eight dates a weighted lottery beats every lottery with exactly 3,270 equal tickets. Each start keeps the same inclusion probability. Select a date to compare the first weighted search with the later results. These witnesses use historical losses with hindsight.</p>
+  <div id="weightedDays" class="links" role="group" aria-label="Select a date with a weighted improvement"></div>
+  <p class="help toy-note"><a href="docs/FRACTIONAL-PROOF.md">Read the proof</a> · <a href="docs/FRACTIONAL-RESULTS.md">First eight certificates</a> · <a href="verify_fractional.py">Check the rows</a></p>
+ </section>
+</main>
+<footer>
+ <span>Freeze Budget · Fixed losses and hypothetical stalls</span>
+ <nav aria-label="Evidence"><a href="dependence.html#calendar">All 76 dates</a><a href="docs/BREACH-RESULTS.md">Results</a><a href="paper/manuscript.pdf">Manuscript</a><a href="verify_breach.py">Verifier</a></nav>
+</footer>
+<script>
+"use strict";
+const data = {"days":[{"date":"2026-10-01","lo":9.0,"count":9,"sum":4.27957598965156,"refCount":1467,"refSum":3.4341415795482915,"exact":true,"forced":1,"occupancy":1},{"date":"2026-10-02","lo":7.627821047708084,"count":8,"sum":3.451744504596073,"refCount":1917,"refSum":2.884762275606647,"exact":false,"forced":0,"occupancy":0,"weighted":{"numerator":351,"denominator":150420,"low":0.2332666,"high":0.2333467,"severity":1410.900566253645,"cost":3.292288916068537}},{"date":"2026-10-03","lo":36.0,"count":36,"sum":39.58027149060064,"refCount":324,"refSum":30.7728054347711,"exact":true,"forced":36,"occupancy":2},{"date":"2026-10-04","lo":21.877615255015538,"count":22,"sum":18.65541297948184,"refCount":279,"refSum":13.261773692442345,"exact":false,"forced":21,"occupancy":2,"weighted":{"numerator":547,"denominator":81750,"low":0.6690402,"high":0.6691132,"severity":2782.027891248189,"cost":18.614914452755464}},{"date":"2026-10-05","lo":9.0,"count":9,"sum":6.539022602952476,"refCount":27,"refSum":1.2851223730910153,"exact":true,"forced":3,"occupancy":1},{"date":"2026-10-06","lo":9.548572430724596,"count":10,"sum":4.671483055809792,"refCount":1890,"refSum":3.9700043287536313,"exact":false,"forced":1,"occupancy":1,"weighted":{"numerator":191,"denominator":65400,"low":0.2920052,"high":0.292049,"severity":1539.3496241564499,"cost":4.495654101129693}},{"date":"2026-10-07","lo":24.0,"count":24,"sum":21.439485080936034,"refCount":216,"refSum":15.567868188974385,"exact":true,"forced":24,"occupancy":2},{"date":"2026-10-08","lo":9.284826809923862,"count":10,"sum":4.900426402077844,"refCount":1845,"refSum":4.02703800613479,"exact":false,"forced":0,"occupancy":0,"weighted":{"numerator":65,"denominator":22890,"low":0.2839396,"high":0.2839668,"severity":1622.7914557885647,"cost":4.60818893081069}},{"date":"2026-10-09","lo":9.0,"count":9,"sum":4.7082252793566575,"refCount":27,"refSum":0.1236259079242436,"exact":true,"forced":3,"occupancy":1},{"date":"2026-10-10","lo":13.0,"count":13,"sum":14.257325098380736,"refCount":117,"refSum":11.076857559090625,"exact":true,"forced":13,"occupancy":1},{"date":"2026-10-11","lo":21.0,"count":21,"sum":44.572581260378975,"refCount":189,"refSum":39.44500967338159,"exact":true,"forced":21,"occupancy":2},{"date":"2026-10-12","lo":9.0,"count":9,"sum":4.597303670680979,"refCount":1692,"refSum":2.5807858820179663,"exact":true,"forced":6,"occupancy":1},{"date":"2026-10-13","lo":9.0,"count":9,"sum":15.917792124958149,"refCount":27,"refSum":1.1648389681584699,"exact":true,"forced":3,"occupancy":1},{"date":"2026-10-14","lo":9.0,"count":9,"sum":4.086002522509244,"refCount":1998,"refSum":0.6184627079459827,"exact":true,"forced":2,"occupancy":1},{"date":"2026-10-15","lo":9.0,"count":9,"sum":7.259341816430033,"refCount":27,"refSum":0.5660024745748256,"exact":true,"forced":2,"occupancy":1},{"date":"2026-10-16","lo":9.0,"count":9,"sum":0.14315319105451274,"refCount":9,"refSum":0.14315319105451274,"exact":true,"forced":1,"occupancy":1},{"date":"2026-10-17","lo":18.0,"count":18,"sum":20.60336662940838,"refCount":135,"refSum":16.31071359404991,"exact":true,"forced":15,"occupancy":2},{"date":"2026-10-18","lo":9.0,"count":9,"sum":3.340377320239661,"refCount":1386,"refSum":2.8365571438237915,"exact":true,"forced":8,"occupancy":1},{"date":"2026-10-19","lo":9.0,"count":9,"sum":0.0939307828144005,"refCount":9,"refSum":0.0939307828144005,"exact":true,"forced":1,"occupancy":1},{"date":"2026-10-20","lo":9.0,"count":9,"sum":0.31030361045794475,"refCount":9,"refSum":0.31030361045794475,"exact":true,"forced":1,"occupancy":1},{"date":"2026-10-21","lo":9.0,"count":9,"sum":4.394107269878065,"refCount":2052,"refSum":2.9681229560702045,"exact":true,"forced":1,"occupancy":1},{"date":"2026-10-22","lo":9.0,"count":9,"sum":5.777091029261625,"refCount":18,"refSum":0.6008605649819091,"exact":true,"forced":2,"occupancy":1},{"date":"2026-10-23","lo":9.0,"count":9,"sum":0.7489167427447416,"refCount":9,"refSum":0.7489167427447416,"exact":true,"forced":1,"occupancy":1},{"date":"2026-10-24","lo":9.0,"count":9,"sum":6.156915397519724,"refCount":54,"refSum":1.2021268928948192,"exact":true,"forced":2,"occupancy":1},{"date":"2026-10-25","lo":13.0,"count":13,"sum":11.895256159660338,"refCount":144,"refSum":9.083758963761136,"exact":true,"forced":13,"occupancy":1},{"date":"2026-10-26","lo":18.0,"count":18,"sum":2.5503358038781023,"refCount":18,"refSum":2.5503358038781023,"exact":true,"forced":2,"occupancy":2},{"date":"2026-10-27","lo":10.929376064178657,"count":11,"sum":5.720492505402577,"refCount":1755,"refSum":4.971167509183551,"exact":false,"forced":2,"occupancy":1,"weighted":{"numerator":317,"denominator":94830,"low":0.3342316,"high":0.3342825,"severity":1703.0171382204624,"cost":5.69288656349137}},{"date":"2026-10-28","lo":18.0,"count":18,"sum":9.384375123485764,"refCount":1836,"refSum":4.13852997563325,"exact":true,"forced":5,"occupancy":2},{"date":"2026-10-29","lo":14.28635723879786,"count":15,"sum":8.854741264098486,"refCount":1521,"refSum":7.491787387131881,"exact":false,"forced":3,"occupancy":1,"weighted":{"numerator":443,"denominator":101370,"low":0.4368916,"high":0.437013,"severity":1958.1392877477417,"cost":8.5573217369266}},{"date":"2026-10-30","lo":9.0,"count":9,"sum":20.88199703274607,"refCount":81,"refSum":4.5491777599319905,"exact":true,"forced":4,"occupancy":1},{"date":"2026-10-31","lo":12.400869989349623,"count":13,"sum":5.026492844948647,"refCount":1701,"refSum":4.242456919873376,"exact":false,"forced":2,"occupancy":1,"weighted":{"numerator":397,"denominator":104640,"low":0.3792314,"high":0.3793961,"severity":1277.068183171183,"cost":4.845145916656724}},{"date":"2026-11-01","lo":9.0,"count":9,"sum":10.736507946192956,"refCount":81,"refSum":8.77222191562232,"exact":true,"forced":8,"occupancy":1},{"date":"2026-11-02","lo":9.0,"count":9,"sum":0.04945344165249669,"refCount":9,"refSum":0.04945344165249669,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-03","lo":9.0,"count":9,"sum":5.338969440665804,"refCount":18,"refSum":0.5266193255423111,"exact":true,"forced":2,"occupancy":1},{"date":"2026-11-04","lo":9.0,"count":9,"sum":11.382076307351193,"refCount":27,"refSum":0.9891680462966728,"exact":true,"forced":3,"occupancy":1},{"date":"2026-11-05","lo":9.0,"count":9,"sum":5.264416050638448,"refCount":2313,"refSum":1.54956868898149,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-06","lo":9.0,"count":9,"sum":0.1089185667475134,"refCount":9,"refSum":0.1089185667475134,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-07","lo":18.0,"count":18,"sum":11.734601169886542,"refCount":108,"refSum":8.319548404837615,"exact":true,"forced":9,"occupancy":2},{"date":"2026-11-08","lo":18.0,"count":18,"sum":19.419323047986268,"refCount":99,"refSum":16.25181017638505,"exact":true,"forced":11,"occupancy":2},{"date":"2026-11-09","lo":9.0,"count":9,"sum":18.826061221787366,"refCount":27,"refSum":0.823072387655191,"exact":true,"forced":3,"occupancy":1},{"date":"2026-11-10","lo":9.0,"count":9,"sum":4.843321398901431,"refCount":2070,"refSum":3.8734433154265715,"exact":true,"forced":2,"occupancy":1},{"date":"2026-11-11","lo":9.0,"count":9,"sum":3.9475030119448027,"refCount":2025,"refSum":2.698446642105981,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-12","lo":9.0,"count":9,"sum":0.003116943718842953,"refCount":9,"refSum":0.003116943718842953,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-13","lo":9.0,"count":9,"sum":5.532867756178382,"refCount":36,"refSum":0.6727969261720802,"exact":true,"forced":4,"occupancy":1},{"date":"2026-11-14","lo":9.0,"count":9,"sum":5.10522360988129,"refCount":2160,"refSum":2.507510356210604,"exact":true,"forced":3,"occupancy":1},{"date":"2026-11-15","lo":9.0,"count":9,"sum":16.77464735903455,"refCount":36,"refSum":3.1167954658380075,"exact":true,"forced":4,"occupancy":1},{"date":"2026-11-16","lo":9.0,"count":9,"sum":8.263295074639641,"refCount":54,"refSum":1.056114446645112,"exact":true,"forced":3,"occupancy":1},{"date":"2026-11-17","lo":9.0,"count":9,"sum":0.08144916829787045,"refCount":9,"refSum":0.08144916829787045,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-18","lo":18.0,"count":18,"sum":0.49058649423748063,"refCount":18,"refSum":0.49058649423748063,"exact":true,"forced":2,"occupancy":2},{"date":"2026-11-19","lo":9.0,"count":9,"sum":0.2993610802340594,"refCount":9,"refSum":0.2993610802340594,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-20","lo":18.0,"count":18,"sum":12.536159540566594,"refCount":63,"refSum":1.8949758210581995,"exact":true,"forced":6,"occupancy":2},{"date":"2026-11-21","lo":9.0,"count":9,"sum":0.15299337820733913,"refCount":9,"refSum":0.15299337820733913,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-22","lo":9.0,"count":9,"sum":4.848136839395111,"refCount":2259,"refSum":0.844605738601633,"exact":true,"forced":2,"occupancy":1},{"date":"2026-11-23","lo":0.0,"count":0,"sum":0.0,"refCount":0,"refSum":0.0,"exact":true,"forced":0,"occupancy":0},{"date":"2026-11-24","lo":9.0,"count":9,"sum":0.3824856471307482,"refCount":9,"refSum":0.3824856471307482,"exact":true,"forced":1,"occupancy":1},{"date":"2026-11-25","lo":0.0,"count":0,"sum":0.0,"refCount":0,"refSum":0.0,"exact":true,"forced":0,"occupancy":0},{"date":"2026-11-26","lo":9.0,"count":9,"sum":14.055657450562903,"refCount":18,"refSum":0.7360412174291121,"exact":true,"forced":2,"occupancy":1},{"date":"2026-11-27","lo":0.0,"count":0,"sum":0.0,"refCount":0,"refSum":0.0,"exact":true,"forced":0,"occupancy":0},{"date":"2026-11-28","lo":19.272177171766618,"count":20,"sum":8.371533421444434,"refCount":1539,"refSum":7.100740285731625,"exact":false,"forced":0,"occupancy":0,"weighted":{"numerator":212,"denominator":35970,"low":0.5893632,"high":0.5893801,"severity":1384.562105465011,"cost":8.160332676079575}},{"date":"2026-11-29","lo":18.0,"count":18,"sum":6.206168948941467,"refCount":81,"refSum":2.5161674898129247,"exact":true,"forced":7,"occupancy":2},{"date":"2026-11-30","lo":18.0,"count":18,"sum":21.301542822005192,"refCount":36,"refSum":2.822773003552247,"exact":true,"forced":4,"occupancy":2},{"date":"2026-12-01","lo":9.0,"count":9,"sum":5.467213463121902,"refCount":27,"refSum":0.39627207111882795,"exact":true,"forced":3,"occupancy":1},{"date":"2026-12-02","lo":9.0,"count":9,"sum":5.786852008238477,"refCount":27,"refSum":0.30084633739806255,"exact":true,"forced":3,"occupancy":1},{"date":"2026-12-03","lo":9.0,"count":9,"sum":6.595605881311416,"refCount":27,"refSum":0.47030008084950026,"exact":true,"forced":2,"occupancy":1},{"date":"2026-12-04","lo":9.0,"count":9,"sum":0.622590284761869,"refCount":9,"refSum":0.622590284761869,"exact":true,"forced":1,"occupancy":1},{"date":"2026-12-05","lo":9.0,"count":9,"sum":0.07240611787912844,"refCount":9,"refSum":0.07240611787912844,"exact":true,"forced":1,"occupancy":1},{"date":"2026-12-06","lo":0.0,"count":0,"sum":0.0,"refCount":0,"refSum":0.0,"exact":true,"forced":0,"occupancy":0},{"date":"2026-12-07","lo":9.0,"count":9,"sum":0.06883718689970286,"refCount":9,"refSum":0.06883718689970286,"exact":true,"forced":1,"occupancy":1},{"date":"2026-12-08","lo":9.0,"count":9,"sum":14.161207064877,"refCount":18,"refSum":1.255673652968912,"exact":true,"forced":2,"occupancy":1},{"date":"2026-12-09","lo":9.0,"count":9,"sum":0.27170685602334943,"refCount":9,"refSum":0.27170685602334943,"exact":true,"forced":1,"occupancy":1},{"date":"2026-12-10","lo":0.0,"count":0,"sum":0.0,"refCount":0,"refSum":0.0,"exact":true,"forced":0,"occupancy":0},{"date":"2026-12-11","lo":0.0,"count":0,"sum":0.0,"refCount":0,"refSum":0.0,"exact":true,"forced":0,"occupancy":0},{"date":"2026-12-12","lo":9.0,"count":9,"sum":6.752755695740415,"refCount":27,"refSum":0.257493669390621,"exact":true,"forced":2,"occupancy":1},{"date":"2026-12-13","lo":9.0,"count":9,"sum":0.123979811629919,"refCount":9,"refSum":0.123979811629919,"exact":true,"forced":1,"occupancy":1},{"date":"2026-12-14","lo":9.0,"count":9,"sum":0.033800161842467875,"refCount":9,"refSum":0.033800161842467875,"exact":true,"forced":1,"occupancy":1},{"date":"2026-12-15","lo":0.0,"count":0,"sum":0.0,"refCount":0,"refSum":0.0,"exact":true,"forced":0,"occupancy":0}],"curves":{"2026-10-03":[[36.0,39.58027149060063],[37.0,39.54968944358837],[38.0,39.519107399834056],[39.0,39.488525369697406],[40.0,39.457943348302166],[41.0,39.427361333610584],[42.0,39.39677932415384],[43.0,39.36619732696922],[44.0,39.33561534267464],[45.0,39.30503336907172],[46.0,39.2744513961782],[47.0,39.24386945386983],[48.0,39.21328751211437],[49.0,39.1827055776828],[50.0,39.15212364539579],[51.0,39.121541716215965],[52.0,39.09095979359457],[53.0,39.060377871425885],[54.0,39.029795961041174],[55.0,38.99921405184438],[56.0,38.96863214407783],[57.0,38.9380502397646],[58.0,38.907468336793265],[59.0,38.87688644213848],[60.0,38.84630455032363],[61.0,38.815722661375005],[62.0,38.78514077413913],[63.0,38.75455889034458],[64.0,38.72397701080727],[65.0,38.693395131748375],[66.0,38.662813257322036],[67.0,38.63223139465569],[68.0,38.601649551904934],[69.0,38.5710677569122],[70.0,38.54048597101661],[71.0,38.5099041925834],[72.0,38.47932241527243],[73.0,38.44874064147819],[74.0,38.41815887795893],[75.0,38.38757711478836],[76.0,38.35699535662567],[77.0,38.32641360238371],[78.0,38.29583185057596],[79.0,38.265250099149654],[80.0,38.234668366371814],[81.0,38.20408663477443],[82.0,38.173504908993976],[83.0,38.142923193342284],[84.0,38.112341481531146],[85.0,38.081759779655165],[86.0,38.05117807916041],[87.0,38.02059637913241],[88.0,37.990014681508455],[89.0,37.95943298460066],[90.0,37.92885129318605],[91.0,37.89826960211406],[92.0,37.86768791407981],[93.0,37.83710623565303],[94.0,37.806524562329024],[95.0,37.77594289045061],[96.0,37.74536123812002],[97.0,37.71477958750056],[98.0,37.68419794832232],[99.0,37.653616310025065],[100.0,37.62303467823662],[101.0,37.592453047641584],[102.0,37.56187141981563],[103.0,37.53128979415464],[104.0,37.50070816964114],[105.0,37.470126547662474],[106.0,37.43954492763187],[107.0,37.408963308058816],[108.0,37.378381690273095],[109.0,37.34780008038794],[110.0,37.317218473895664],[111.0,37.28663686958234],[112.0,37.25605526911612],[113.0,37.22547367073004],[114.0,37.19489207887446],[115.0,37.16431049370523],[116.0,37.13372890867968],[117.0,37.10314733440759],[118.0,37.072565761089734],[119.0,37.041984189757066],[120.0,37.01140261848855],[121.0,36.98082104984584],[122.0,36.950239491522346],[123.0,36.91965793573566],[124.0,36.8890763836522],[125.0,36.858494834146164],[126.0,36.82791328789343],[127.0,36.797331744451824],[128.0,36.76675020165924],[129.0,36.73616866115877],[130.0,36.705587123736706],[131.0,36.675005586627975],[132.0,36.64442405435191],[133.0,36.61384252416228],[134.0,36.583260995370566],[135.0,36.55267946797835],[136.0,36.52209794082111],[137.0,36.49151641759581],[138.0,36.4609348996612],[139.0,36.430353383680185],[140.0,36.39977186969241],[141.0,36.36919035703421],[142.0,36.33860884475656],[143.0,36.30802733918403],[144.0,36.2774458379106],[145.0,36.24686433694847],[146.0,36.21628283875746],[147.0,36.185701345545596],[148.0,36.155119852555565],[149.0,36.124538361917296],[150.0,36.09395688190801],[151.0,36.06337540286415],[152.0,36.032793924415266],[153.0,36.002212447905634],[154.0,35.97163097313811],[155.0,35.941049502042816],[156.0,35.91046803306115],[157.0,35.87988656481413],[158.0,35.84930509892512],[159.0,35.8187236344349],[160.0,35.78814217051246],[162.0,35.726979243374366],[163.0,35.69639778047459],[165.0,35.63523485822105],[166.0,35.604653398364206],[167.0,35.574071938647],[168.0,35.54349047893223],[169.0,35.51290902035079],[170.0,35.482327564513646],[171.0,35.45174610880302],[172.0,35.42116465389052],[173.0,35.39058319907764],[174.0,35.36000174485741],[175.0,35.32942029382902],[176.0,35.29883884545792],[177.0,35.26825739777467],[178.0,35.237675953555424],[180.0,35.176513065158595],[181.0,35.14593162256686],[182.0,35.1153501829129],[183.0,35.08476874558882],[184.0,35.05418731271285],[185.0,35.02360588083443],[186.0,34.99302446130684],[187.0,34.96244304530519],[188.0,34.931861630200835],[189.0,34.901280221268124],[190.0,34.87069881529925],[191.0,34.840117411647995],[192.0,34.80953601160316],[193.0,34.77895461440423],[194.0,34.74837321908109],[195.0,34.7177918246475],[196.0,34.68721043070647],[197.0,34.656629037733694],[198.0,34.62604764480061],[199.0,34.59546625648111],[200.0,34.56488487382435],[201.0,34.53430349298959],[202.0,34.50372211324382],[203.0,34.473140735868114],[204.0,34.44255936074134],[206.0,34.38139661109916],[207.0,34.3508152373939],[208.0,34.32023386503881],[209.0,34.28965249448637],[210.0,34.259071128769605],[212.0,34.197908397634876],[213.0,34.16732703270547],[214.0,34.13674566840651],[215.0,34.10616430627537],[216.0,34.07558295310262],[217.0,34.04500160004921],[218.0,34.014420250372304],[219.0,33.98383890258283],[220.0,33.953257555975014],[222.0,33.89209486565374],[223.0,33.86151352081482],[224.0,33.83093217655353],[225.0,33.800350832443534],[226.0,33.76976948837086],[227.0,33.739188150983026],[228.0,33.70860681608174],[229.0,33.6780254822276],[230.0,33.647444148688294],[231.0,33.616862815351716],[232.0,33.586281484739985],[233.0,33.555700156788205],[234.0,33.52511883101508],[235.0,33.49453750634949],[236.0,33.46395618395944],[237.0,33.4333748637296],[238.0,33.402793544057594],[239.0,33.3722122269497],[240.0,33.34163091075407],[241.0,33.31104959473172],[242.0,33.28046827903035],[243.0,33.24988696390788],[244.0,33.2193056491218],[245.0,33.18872433609415],[246.0,33.15814302565843],[247.0,33.127561716810604],[248.0,33.09698041137563],[249.0,33.06639910693062],[250.0,33.03581780289967],[251.0,33.005236501720695],[252.0,32.97465520109629],[253.0,32.944073903283936],[254.0,32.91349260581904],[256.0,32.85233001372848],[257.0,32.821748718622224],[258.0,32.79116742432748],[259.0,32.760586134215615],[260.0,32.73000484460438],[261.0,32.6994235566446],[262.0,32.6688422688103],[263.0,32.63826098390534],[264.0,32.607679699111046],[265.0,32.577098416867656],[266.0,32.546517134776586],[267.0,32.51593585408337],[268.0,32.48535457374695],[269.0,32.454773294193366],[270.0,32.42419201497662],[271.0,32.393610737996426],[272.0,32.363029461365464],[273.0,32.33244818522143],[274.0,32.301866910755756],[275.0,32.271285639689914],[276.0,32.24070436938892],[278.0,32.179541837578725],[279.0,32.14896057318973],[280.0,32.11837930987877],[281.0,32.08779805049893],[282.0,32.05721679510165],[283.0,32.02663554196135],[284.0,31.99605429171226],[285.0,31.965473042318823],[286.0,31.934891795726376],[287.0,31.904310549643448],[288.0,31.873729304481376],[289.0,31.84314806176575],[290.0,31.8125668198309],[291.0,31.781985578703072],[292.0,31.75140433885854],[293.0,31.720823100415725],[294.0,31.6902418629303],[295.0,31.65966062656448],[296.0,31.6290793918715],[297.0,31.59849815737143],[298.0,31.567916925499],[299.0,31.537335695494136],[300.0,31.50675446803499],[301.0,31.4761732415194],[303.0,31.415010788510074],[304.0,31.384429563842527],[305.0,31.35384833973347],[306.0,31.32326711582289],[307.0,31.292685892091427],[308.0,31.262104669979777],[309.0,31.231523453349734],[310.0,31.20094223899862],[311.0,31.170361026672673],[312.0,31.13977981567089],[313.0,31.109198605585508],[314.0,31.078617397236975],[315.0,31.048036193607544],[317.0,30.986873788350618],[318.0,30.956292585847276],[319.0,30.92571138799187],[320.0,30.8951301906592],[321.0,30.8645489973354],[322.0,30.833967809458873],[323.0,30.80338662203112],[324.0,30.7728054347711]],"2026-10-05":[[9.0,2.8020855466153938],[10.0,2.71638354717388],[11.0,2.6306953232412],[12.0,2.5451219974467376],[13.0,2.459707386894116],[14.0,2.374306655743209],[15.0,2.289028286970168],[16.0,2.2042212609887595],[17.0,2.1197810974201237],[18.0,2.0356654651729604],[19.0,1.9516195110987975],[20.0,1.8675999787592872],[21.0,1.7839821431500305],[22.0,1.7005345542204735],[23.0,1.617343275457076],[24.0,1.5342347538339205],[24.75,1.471945304079936],[25.875,1.3785249287331853],[27.0,1.2851223730910153]],"2026-10-07":[[24.0,21.439485080936034],[25.0,21.408902914507607],[26.0,21.378320787442807],[27.0,21.347738660445103],[28.0,21.317156541160358],[29.0,21.286574472213807],[30.0,21.255992454338774],[31.0,21.225410477780535],[32.0,21.194828511825804],[33.0,21.164246612347377],[34.0,21.133664714578252],[35.0,21.103082832492834],[36.0,21.07250096836106],[37.0,21.04191910722111],[38.0,21.011337276897915],[39.0,20.98075546194757],[40.0,20.95017366640897],[41.0,20.91959188001012],[42.0,20.889010096528672],[43.0,20.85842831838242],[44.0,20.827846542603982],[45.0,20.797264792006324],[46.0,20.766683056344725],[47.0,20.736101321608935],[48.0,20.705519590266363],[49.0,20.674937861911875],[50.0,20.64435614162072],[51.0,20.6137744279126],[52.0,20.583192736071908],[53.0,20.552611045944687],[54.0,20.522029365253893],[55.0,20.491447697269248],[56.0,20.460866038348176],[57.0,20.43028437991929],[58.0,20.399702724614507],[59.0,20.36912108478585],[60.0,20.338539458112695],[61.0,20.30795784068766],[62.0,20.27737623050891],[64.0,20.216213037275672],[65.0,20.185631441966077],[66.0,20.155049873404405],[67.0,20.124468306688282],[68.0,20.09388674214826],[69.0,20.063305184415714],[70.0,20.032723649187762],[71.0,20.002142127641896],[72.0,19.971560607530364],[73.0,19.940979088607403],[74.0,19.910397575871766],[75.0,19.879816071389236],[76.0,19.84923456882454],[77.0,19.818653068582403],[78.0,19.788071575033953],[79.0,19.75749008587242],[80.0,19.72690859825965],[81.0,19.6963271159929],[82.0,19.665745644753336],[83.0,19.635164182955318],[84.0,19.604582722272205],[85.0,19.57400127098176],[86.0,19.543419837240403],[87.0,19.51283840490157],[88.0,19.482256983274837],[89.0,19.451675564111525],[90.0,19.421094147792292],[91.0,19.39051273295587],[92.0,19.359931325301424],[93.0,19.329349928394823],[94.0,19.298768538246534],[95.0,19.268187154981906],[96.0,19.237605779484596],[97.0,19.207024405985788],[98.0,19.176443040727502],[99.0,19.14586167970753],[100.0,19.115280330107908],[101.0,19.084698984941348],[102.0,19.054117640888062],[103.0,19.023536303148113],[104.0,18.992954967371723],[105.0,18.962373632052],[106.0,18.93179229693813],[107.0,18.901210963766705],[108.0,18.870629638470852],[109.0,18.840048315536453],[110.0,18.809467001347134],[111.0,18.778885688363314],[112.0,18.74830438129556],[114.0,18.687141776070153],[115.0,18.65656047559515],[116.0,18.625979175302366],[117.0,18.5953978756153],[118.0,18.56481658386148],[119.0,18.53423529274181],[121.0,18.473072710532286],[122.0,18.44249143848459],[123.0,18.41191016773137],[124.0,18.381328897952358],[125.0,18.350747629643294],[126.0,18.320166379547345],[127.0,18.289585131022765],[128.0,18.25900389479758],[129.0,18.228422658652743],[130.0,18.197841424114806],[131.0,18.167260206075905],[132.0,18.13667900080357],[133.0,18.106097800814332],[134.0,18.07551661155481],[135.0,18.04493542867173],[136.0,18.01435424672822],[137.0,17.983773065117205],[138.0,17.953191884292515],[139.0,17.922610703554426],[140.0,17.892029523189535],[141.0,17.861448347928025],[142.0,17.83086717612457],[143.0,17.800286005177558],[144.0,17.769704837739365],[145.0,17.739123672011097],[146.0,17.708542508541033],[147.0,17.677961357272707],[148.0,17.647380208398825],[149.0,17.616799059938412],[150.0,17.586217912294504],[151.0,17.555636764995082],[152.0,17.525055618095045],[153.0,17.494474471665484],[154.0,17.463893325297875],[155.0,17.433312179481195],[156.0,17.402731034605065],[157.0,17.372149890171464],[160.0,17.280406462004258],[161.0,17.249825335213004],[162.0,17.21924421959694],[163.0,17.18866310846001],[164.0,17.158082004997762],[165.0,17.127500903960172],[166.0,17.09691980571499],[167.0,17.066338708301835],[168.0,17.03575761092644],[169.0,17.005176520285],[170.0,16.974595434853605],[171.0,16.9440143558232],[172.0,16.91343327765366],[173.0,16.88285220094858],[175.0,16.821690053505666],[176.0,16.79110898066438],[177.0,16.760527912421686],[178.0,16.729946844993393],[179.0,16.69936578078309],[180.0,16.668784718933377],[181.0,16.638203660095943],[182.0,16.607622604004252],[183.0,16.577041555587595],[184.0,16.546460510018623],[185.0,16.51587946505634],[186.0,16.48529842557822],[187.0,16.454717389266854],[188.0,16.42413635315193],[189.0,16.39355532044025],[192.0,16.301812223543088],[193.0,16.27123119308761],[194.0,16.240650163653974],[196.0,16.179488105156633],[197.0,16.148907081769046],[198.0,16.118326060839543],[199.0,16.087745040334507],[200.0,16.057164021341507],[201.0,16.026583002452103],[202.0,15.996001984521449],[203.0,15.965420969111232],[205.0,15.90425896456954],[206.0,15.873677963300318],[207.0,15.843096970927602],[208.0,15.81251598599976],[209.0,15.781935003544245],[210.0,15.751354021322662],[211.0,15.720773042284932],[212.0,15.69019206698098],[213.0,15.65961109196764],[214.0,15.62903012286639],[215.0,15.598449154790408],[216.0,15.567868188974385]],"2026-10-09":[[9.0,1.5719291026452935],[10.0,1.490357126539277],[11.0,1.4087993302168904],[12.0,1.3274246577300948],[13.0,1.2462643022547693],[14.0,1.1651795280157355],[15.0,1.0841035379668118],[16.0,1.003320182664394],[17.0,0.9227656556265023],[18.0,0.8424258553474613],[19.0,0.7621813714338052],[20.0,0.6819623665788437],[21.0,0.6017976075296314],[22.0,0.5217897711210839],[23.0,0.4417900836283295],[24.0,0.3621131572823259],[25.0,0.282436844720643],[26.0,0.20302960438385018],[27.0,0.12362590792424362]],"2026-10-10":[[13.0,14.257325098380738],[14.0,14.226743124505628],[14.625,14.20762939309475],[15.75,14.173224763409076],[16.875,14.138820137909677],[18.0,14.104415520481476],[19.0,14.073833691873894],[20.0,14.043251868648003],[21.0,14.012670101907297],[22.0,13.982088357101068],[23.0,13.951506621644464],[24.0,13.92092489369148],[25.0,13.890343168712624],[26.0,13.859761468203818],[27.0,13.829179768893464],[28.0,13.798598075057189],[29.0,13.768016392979376],[30.0,13.737434717961886],[31.0,13.706853055173378],[32.0,13.676271403522906],[33.0,13.645689774403728],[34.0,13.615108168543149],[35.0,13.584526563928202],[36.0,13.553944971460353],[37.0,13.523363402227579],[38.0,13.492781838755405],[39.0,13.46220027796269],[40.0,13.431618719792661],[41.0,13.401037187422293],[42.0,13.37045571616455],[43.0,13.339874266226012],[44.0,13.309292817075864],[46.0,13.248129922203926],[47.0,13.217548476269199],[48.0,13.18696703293532],[49.0,13.156385594955793],[50.0,13.125804157691238],[51.0,13.09522272527478],[52.0,13.064641297418717],[53.0,13.034059873617185],[55.0,12.972897032611748],[56.0,12.942315616781872],[57.0,12.911734201535875],[58.0,12.8811528005219],[59.0,12.850571400345688],[60.0,12.819990001569524],[61.0,12.789408602820052],[62.0,12.758827204534288],[63.0,12.72824580625952],[64.0,12.697664413226873],[65.0,12.667083032962353],[66.0,12.636501653338852],[67.0,12.605920278156425],[68.0,12.575338919097213],[69.0,12.544757569402234],[70.0,12.514176220376184],[71.0,12.483594876797191],[75.0,12.361269597695806],[76.0,12.330688288352889],[77.0,12.300106984601404],[78.0,12.269525686434925],[80.0,12.208363092999901],[81.0,12.177781800652866],[82.0,12.147200512537395],[83.0,12.11661923492808],[84.0,12.086037968206703],[85.0,12.055456701869478],[86.0,12.024875435838085],[87.0,11.994294171999684],[88.0,11.96371290841577],[89.0,11.933131649581636],[90.0,11.902550395449293],[91.0,11.871969142169535],[92.0,11.841387889964293],[93.0,11.810806642308123],[94.0,11.780225395664317],[95.0,11.749644150789718],[97.0,11.688481666334052],[98.0,11.657900425031318],[99.0,11.627319186760854],[100.0,11.596737954936277],[101.0,11.56615672599034],[102.0,11.535575504393316],[104.0,11.474413075388842],[105.0,11.443831862041902],[106.0,11.41325064972342],[107.0,11.382669442991151],[108.0,11.352088237709175],[109.0,11.321507047142711],[110.0,11.290925857039378],[111.0,11.260344670418876],[112.0,11.22976348386546],[113.0,11.199182297698119],[115.0,11.138019927146184],[117.0,11.076857559090625]],"2026-10-11":[[21.0,44.572581260378975],[22.0,44.542000425254926],[23.0,44.511419591466215],[24.0,44.480838761070665],[26.0,44.41967711012773],[27.0,44.38909629172497],[28.0,44.358515485689125],[29.0,44.32793469010152],[30.0,44.297353897759315],[31.0,44.266773110271],[32.0,44.236192323445074],[33.0,44.205611538377944],[35.0,44.14444997247083],[37.0,44.083288407299094],[38.0,44.052707626768544],[39.0,44.02212684729163],[40.0,43.99154607002343],[41.0,43.960965293167305],[42.0,43.93038452002682],[43.0,43.899803747976],[44.0,43.86922298538192],[45.0,43.838642223998484],[46.0,43.8080614672239],[47.0,43.77748071204164],[48.0,43.74689995749193],[49.0,43.71631920525436],[50.0,43.685738455646344],[51.0,43.655157710136365],[52.0,43.624576966722756],[53.0,43.59399622984912],[54.0,43.563415494864145],[55.0,43.53283476094901],[56.0,43.50225402837563],[57.0,43.471673301994294],[58.0,43.44109258002021],[59.0,43.41051185945975],[60.0,43.37993113900435],[61.0,43.34935041967758],[62.0,43.31876971246694],[63.0,43.28818900841886],[64.0,43.25760830853212],[65.0,43.22702761325487],[66.0,43.19644693216023],[67.0,43.16586625193161],[68.0,43.135285573872956],[69.0,43.10470489714749],[70.0,43.07412422113282],[71.0,43.0435435542733],[72.0,43.01296289613553],[73.0,42.98238224173205],[74.0,42.951801588269994],[75.0,42.921220955857294],[76.0,42.89064032601927],[77.0,42.86005970614537],[78.0,42.82947908849087],[80.0,42.76831786493403],[81.0,42.73773725866326],[82.0,42.70715666373431],[83.0,42.67657607689731],[84.0,42.645995502399906],[85.0,42.615414930221625],[86.0,42.58483436143789],[87.0,42.5542537951711],[88.0,42.52367323011147],[89.0,42.49309267292052],[91.0,42.43193156032016],[92.0,42.40135103117149],[93.0,42.3707705030226],[95.0,42.30960945322591],[96.0,42.279028929049964],[97.0,42.24844840717723],[98.0,42.21786788978093],[99.0,42.18728738507367],[100.0,42.15670689585499],[101.0,42.126126416819105],[102.0,42.09554594707425],[103.0,42.06496547946758],[104.0,42.034385031933894],[105.0,42.00380458463051],[106.0,41.97322413732717],[107.0,41.94264369336463],[108.0,41.912063255711494],[109.0,41.88148283028234],[110.0,41.85090243403917],[111.0,41.82032204982455],[112.0,41.78974169886944],[113.0,41.75916136870781],[114.0,41.728581042838236],[115.0,41.698000725686626],[118.0,41.60625977663781],[119.0,41.575679463001826],[120.0,41.545099155128874],[121.0,41.51451887088353],[122.0,41.48393863332658],[123.0,41.45335841021031],[124.0,41.42277826566334],[125.0,41.392198203171375],[126.0,41.36161814583206],[128.0,41.30045831990499],[129.0,41.2698785309799],[130.0,41.23929874662682],[132.0,41.178139249762765],[133.0,41.14755951652445],[134.0,41.11697994993294],[135.0,41.08640060849835],[136.0,41.05582128059247],[137.0,41.025241989264465],[138.0,40.99466278363989],[139.0,40.964083837876196],[140.0,40.93350492285096],[141.0,40.90292640911639],[142.0,40.8723479919187],[143.0,40.841769869474504],[144.0,40.811192129649385],[145.0,40.78061464536207],[146.0,40.75003743316464],[147.0,40.719460426699825],[148.0,40.68888344399107],[149.0,40.65830771732019],[150.0,40.627732253735346],[151.0,40.59715848464271],[152.0,40.56659023374654],[153.0,40.536026101195226],[154.0,40.5054640318341],[155.0,40.474909875734895],[156.0,40.44438767064597],[157.0,40.41387765946754],[158.0,40.3833891404915],[159.0,40.352939158608926],[160.0,40.322492533604525],[161.0,40.292073603344605],[162.0,40.26167308752935],[163.0,40.231300984983704],[164.0,40.20093423531601],[165.0,40.17058012070199],[166.0,40.14025678576883],[167.0,40.10993603377888],[168.0,40.0796235214913],[169.0,40.04931769146943],[170.0,40.0190169791317],[171.0,39.98874119400827],[172.0,39.95847170512124],[173.0,39.92821765681277],[174.0,39.897979074652255],[175.0,39.867746390775494],[176.0,39.837527029305576],[177.0,39.80730889770477],[178.0,39.77709441157515],[179.0,39.74688226178752],[180.0,39.71667348364801],[181.0,39.68647156217213],[182.0,39.65627089369342],[183.0,39.626071025188935],[184.0,39.59587632894071],[185.0,39.56569071879353],[186.0,39.53550679770673],[187.0,39.50533945658935],[188.0,39.47517346376183],[189.0,39.44500967338159]],"2026-10-13":[[9.0,5.283931384032879],[10.0,5.050531851134578],[11.0,4.817262288473832],[12.0,4.584716832564802],[13.0,4.352884746503149],[14.0,4.121077202031798],[15.0,3.8903285518718596],[16.0,3.660537893588183],[17.0,3.431393863637512],[18.0,3.202717215453277],[19.0,2.974961035744819],[20.0,2.7476967535094294],[21.0,2.520768100579589],[22.0,2.2939122212354706],[23.0,2.067098225055788],[24.0,1.8410976827223855],[25.0,1.6152216549871732],[26.0,1.3898736865288643],[27.0,1.1648389681584699]],"2026-10-17":[[18.0,19.8887069981813],[19.0,19.858125676082892],[21.0,19.796963050542836],[22.0,19.766381745711126],[23.0,19.73580044236183],[24.0,19.705219145355873],[25.0,19.674637849826713],[26.0,19.644056556907568],[27.0,19.6134752668469],[28.0,19.582893978215207],[29.0,19.552312691939562],[30.0,19.521731409757155],[30.375,19.510263428974636],[31.5,19.475859489691516],[32.625,19.441455567883615],[33.75,19.407051662184074],[34.875,19.37264776127811],[36.0,19.338243869479474],[37.0,19.307662638975998],[38.0,19.27708141191921],[39.0,19.24650018517475],[40.0,19.215918962873136],[41.0,19.185337743871088],[42.0,19.15475652513704],[43.0,19.124175310413605],[44.0,19.093594103424902],[45.0,19.0630128964385],[46.0,19.032431690451908],[47.0,19.001850494281946],[48.0,18.971269299665742],[50.0,18.910106920179686],[52.0,18.848944546210813],[53.0,18.818363364207446],[54.0,18.787782183535427],[55.0,18.75720100324213],[56.0,18.726619823203148],[57.0,18.696038647488486],[58.0,18.665457472434895],[59.0,18.634876303574554],[60.0,18.60429513505262],[61.0,18.573713966801698],[63.0,18.512551630747126],[64.0,18.481970466613753],[65.0,18.451389303240237],[66.0,18.420808140291406],[67.0,18.390226977935058],[68.0,18.359645822233848],[69.0,18.329064668009572],[70.0,18.298483516607384],[71.0,18.267902366624224],[72.0,18.23732121667353],[73.0,18.20674006776323],[74.0,18.176158920377087],[75.0,18.145577780448033],[76.0,18.114996643685227],[77.0,18.084415507683556],[78.0,18.053834374713592],[79.0,18.023253243631686],[80.0,17.99267211488502],[81.0,17.962090987018733],[82.0,17.93150985993818],[83.0,17.900928738051356],[84.0,17.87034761742664],[85.0,17.83976650337352],[86.0,17.80918538993058],[87.0,17.77860428034354],[88.0,17.748023172575788],[89.0,17.7174420682516],[90.0,17.68686096588136],[91.0,17.656279863694312],[92.0,17.625698763434542],[93.0,17.595117663280906],[94.0,17.564536569783986],[95.0,17.533955477646263],[96.0,17.50337438629256],[97.0,17.472793297129595],[98.0,17.442212210517567],[99.0,17.411631125842558],[100.0,17.38105004124089],[101.0,17.35046895901831],[102.0,17.319887881949764],[103.0,17.28930680895178],[104.0,17.258725737874077],[105.0,17.228144667411378],[106.0,17.197563600688547],[107.0,17.166982534296622],[108.0,17.136401469122045],[109.0,17.105820406865085],[110.0,17.075239344927617],[111.0,17.044658287454855],[112.0,17.014077232114293],[113.0,16.98349617972489],[114.0,16.952915128498383],[115.0,16.922334077415744],[116.0,16.89175303032347],[117.0,16.86117198838033],[118.0,16.830590946631027],[119.0,16.800009905849432],[120.0,16.76942886579891],[121.0,16.73884783324214],[122.0,16.70826680194047],[123.0,16.677685772679673],[124.0,16.647104744178563],[125.0,16.61652371591683],[126.0,16.58594268805984],[127.0,16.55536166363548],[128.0,16.524780641266606],[129.0,16.494199627911357],[130.0,16.46361861512109],[132.0,16.402456600393144],[133.0,16.371875593837345],[134.0,16.341294593550433],[135.0,16.310713594049908]],"2026-10-22":[[9.0,1.3441520593151548],[10.0,1.260059557229658],[11.0,1.176564911822647],[12.0,1.0935994845579318],[13.0,1.0107465255920256],[14.0,0.9280713285946184],[15.0,0.8457410524886689],[16.0,0.763451066870587],[17.0,0.6821486177603485],[18.0,0.6008605649819091]],"2026-11-03":[[9.0,1.333881601015913],[10.125,1.2323958525831211],[11.25,1.1310606104647996],[12.375,1.0299303575221885],[13.5,0.9289404312556296],[14.625,0.8281741003146588],[15.428571428571429,0.7563043776583931],[16.714285714285715,0.6413301830848629],[18.0,0.5266193255423111]],"2026-11-04":[[9.0,4.500938190391376],[10.0,4.300094444947121],[11.0,4.099696595239211],[12.0,3.9001567833815267],[13.0,3.700750379068063],[14.0,3.5018404447357123],[15.0,3.3030337120577955],[16.0,3.105546018935068],[17.0,2.9087212784264422],[18.0,2.712810340645153],[19.0,2.5170634572903805],[20.0,2.321989876825893],[21.0,2.127200417661933],[22.0,1.9350264357221783],[23.0,1.7449611931645843],[24.0,1.5549963455661644],[25.0,1.3651432531014],[26.0,1.1770496011822538],[27.0,0.9891680462966728]],"2026-11-08":[[18.0,18.2832905912447],[19.125,18.254790253495575],[20.25,18.226294437350504],[21.375,18.19782066470688],[22.5,18.16934710407047],[23.625,18.140876401750248],[24.428571428571427,18.120542575977417],[25.714285714285715,18.088022557674325],[27.0,18.055502561661942],[28.125,18.027058734764807],[29.25,17.998615096432058],[30.375,17.97018583155497],[30.857142857142858,17.958005946808687],[32.142857142857146,17.925529779681625],[33.0,17.90388028042086],[34.5,17.865995248467076],[36.0,17.82812597100694],[37.0,17.802898415461613],[37.125,17.79974709491837],[38.25,17.771385726407782],[39.375,17.743034304417883],[40.5,17.71468714547715],[41.625,17.68634271120899],[42.75,17.65799939615999],[43.875,17.62965881665235],[45.0,17.601321491982997],[46.0,17.57614249711835],[47.0,17.550964316013648],[48.0,17.5257999377857],[49.0,17.50063720994246],[50.0,17.47547936978806],[51.0,17.450323882449005],[52.0,17.42517297669949],[53.0,17.400023004440893],[54.0,17.374875162160127],[55.0,17.34972915766781],[56.0,17.3245866092065],[57.0,17.29944853985845],[58.0,17.274320666514292],[59.0,17.24919460358114],[60.0,17.224078511203484],[61.0,17.198972416413664],[62.0,17.17386752028452],[63.0,17.148765787185013],[64.0,17.123679488981065],[65.0,17.098599845389543],[66.0,17.073522010767384],[67.0,17.048445299065612],[68.0,17.02337507027347],[69.0,16.99830620650495],[70.0,16.97324531212963],[71.0,16.948186901183487],[72.0,16.92314189075027],[73.0,16.898115904252414],[74.0,16.873090015027383],[75.0,16.848072608149813],[76.0,16.823063332701516],[77.0,16.79806588786632],[78.0,16.77307017068542],[79.0,16.74807598538334],[80.0,16.723084701204336],[81.0,16.698126719936454],[82.0,16.673196249627118],[83.0,16.648271978725617],[84.0,16.62335224141461],[85.0,16.598442711663402],[86.0,16.57353738236097],[87.0,16.548636648640322],[88.0,16.523743251867927],[89.0,16.498923649802496],[90.0,16.474159305258866],[91.0,16.449404848915766],[92.0,16.42465837815379],[93.0,16.39992714892698],[94.0,16.37521231967112],[95.0,16.35051198819884],[96.0,16.325823718116062],[99.0,16.25181017638505]],"2026-11-09":[[9.0,6.3624564889244635],[10.0,6.048480534248567],[11.0,5.735650614691529],[11.25,5.657670800358894],[12.375,5.306866445195674],[13.5,4.956516641791872],[14.625,4.606308420761145],[15.75,4.257942398697067],[16.875,3.9099737080933994],[18.0,3.5622990624225115],[19.0,3.255815470396653],[20.0,2.9493434374599197],[21.0,2.6434966975286684],[22.0,2.337976411764208],[23.0,2.034120761962748],[24.0,1.730412808815702],[25.0,1.4274519373191914],[26.0,1.1247194330915748],[27.0,0.823072387655191]],"2026-11-13":[[9.0,2.764767876038555],[10.0,2.6859170709708775],[11.0,2.6071278325608582],[12.0,2.5284002547780977],[13.0,2.449742784100762],[14.0,2.3711032978780673],[15.0,2.292812871838458],[16.0,2.21455976887406],[17.0,2.136344781593742],[18.0,2.058299946483521],[19.0,1.9803208869494011],[20.0,1.902450960495122],[21.0,1.8245934592619566],[22.0,1.7468867913479524],[23.0,1.6692927081909597],[24.0,1.5917498540807447],[25.0,1.5143712955899427],[26.0,1.437182694794959],[27.0,1.3602006113737177],[28.0,1.2832545296215196],[29.0,1.2063117839565214],[30.0,1.1296827373388256],[31.0,1.0532790965101264],[32.0,0.9769326446409329],[33.0,0.9006543752560837],[34.0,0.82456055347501],[35.0,0.7486565934940543],[36.0,0.6727969261720802]],"2026-11-15":[[9.0,8.714500718439217],[10.0,8.49669197975411],[11.0,8.27934448980318],[12.0,8.06218454723171],[13.0,7.847125623495367],[14.0,7.632262420017796],[15.0,7.417641086991756],[16.0,7.203729287743047],[17.0,6.989840134088149],[18.0,6.778894644360933],[19.0,6.570154810983855],[20.0,6.362654507566252],[21.0,6.155635532338833],[22.0,5.948703513751908],[23.0,5.74181254232515],[24.0,5.53586554157017],[25.0,5.330524617319432],[26.0,5.127012239113208],[27.0,4.923722288423621],[28.0,4.721200153459831],[29.0,4.518925290869192],[30.0,4.316785383929388],[31.0,4.115629706337283],[32.0,3.9148566042577664],[33.0,3.714995493252397],[34.0,3.5153808757174305],[35.0,3.3158219821813244],[36.0,3.116795465838007]],"2026-11-26":[[9.0,2.925685057711788],[10.125,2.6487106748619573],[11.25,2.3730077496277033],[12.375,2.0976143921039236],[13.5,1.823457301011656],[14.625,1.549642407090022],[15.75,1.2779678822177996],[16.875,1.0066219686210596],[18.0,0.7360412174291121]],"2026-11-30":[[18.0,6.008426436197789],[19.0,5.827654983174289],[20.0,5.64771814974217],[21.0,5.46791547978277],[22.0,5.288870128148971],[23.0,5.110374688831152],[24.0,4.931929185529912],[25.0,4.753674233031415],[26.0,4.575764887975871],[27.0,4.398392996836044],[28.0,4.221159383317281],[29.0,4.044965394976038],[30.0,3.8691394301090445],[31.0,3.693512558029092],[32.0,3.5180491667492566],[33.0,3.3427658675467407],[34.0,3.168426246676117],[35.0,2.9951555317026726],[36.0,2.822773003552247]],"2026-12-01":[[9.0,1.9885972176973796],[10.0,1.8986909597558268],[11.0,1.8089343941918126],[11.25,1.786512556936991],[12.375,1.6857450365091564],[13.5,1.5850155890501565],[14.625,1.4844426257890293],[15.428571428571429,1.4127837324984267],[16.714285714285715,1.2982409328074573],[18.0,1.1837703087150133],[19.0,1.0954692217876447],[20.0,1.0073302906911725],[21.0,0.9193492867710489],[22.0,0.8313875125369983],[23.0,0.7435867339679123],[24.0,0.656543050862535],[25.0,0.569575100619205],[26.0,0.48282664959679794],[27.0,0.39627207111882795]],"2026-12-02":[[9.0,1.8569002063555664],[10.0,1.768859925713923],[11.0,1.6808556105075476],[11.25,1.6589314372450221],[12.375,1.560452272631473],[13.5,1.4622925558065751],[14.625,1.364137550200724],[15.75,1.2661800016241678],[16.875,1.168482688170928],[18.0,1.070876039583984],[19.0,0.9843427283614019],[20.0,0.8979655725364623],[21.0,0.8121808990512668],[22.0,0.7266005849528832],[23.0,0.6410610383426785],[24.0,0.5557584111274835],[25.0,0.4705154525041196],[26.0,0.38567002814263557],[27.0,0.30084633739806255]],"2026-12-08":[[9.0,3.239585717570987],[10.0,3.017733426318805],[11.0,2.795917208359209],[12.0,2.5743149219359793],[12.375,2.491712824642587],[13.5,2.2440455276725877],[14.625,1.9965387137188462],[15.75,1.7492384054624752],[16.875,1.5022045603722642],[18.0,1.255673652968912]]},"latest":{"laws":{"2026-10-02":{"exact":false,"lower":"260917923728288457/34206088750166186","upper":"762782104820149633/100000000000000027","lowPct":"0.233266698706669%","highPct":"0.233266698721759%","remainingPct":1.887746618815913e-05,"breaching":"762,782,104,820,149,633","copies":"327,000,000,000,000,088,290","rows":5474,"severity":1410.9005662534817,"cost":3.2911611731460897},"2026-10-04":{"exact":true,"lower":"115502051653061281/5279462573028040","upper":"115502051653061281/5279462573028040","lowPct":"0.669040226077608%","highPct":"0.669040226077608%","remainingPct":0.0,"breaching":"115,502,051,653,061,281","copies":"17,263,842,613,801,690,800","rows":742,"severity":2782.210837487332,"cost":18.614109677080958},"2026-10-06":{"exact":false,"lower":"96680532049894721/10125129463206894","upper":"477428621566114179/50000000000000015","lowPct":"0.292005273110844%","highPct":"0.292005273129122%","remainingPct":4.186698718887739e-05,"breaching":"954,857,243,132,228,358","copies":"327,000,000,000,000,098,100","rows":5463,"severity":1539.3887437744218,"cost":4.495096305777457},"2026-10-08":{"exact":false,"lower":"48499939642170653/5223569662099959","upper":"928482681051976896/100000000000000027","lowPct":"0.283939657795836%","highPct":"0.283939657814061%","remainingPct":6.714545772542916e-05,"breaching":"928,482,681,051,976,896","copies":"327,000,000,000,000,088,290","rows":5388,"severity":1622.8186902015902,"cost":4.607825835901008},"2026-10-27":{"exact":false,"lower":"55052093703090158/5037075618939031","upper":"546468803237006187/50000000000000014","lowPct":"0.334231683919836%","highPct":"0.334231683937007%","remainingPct":3.38551421939441e-05,"breaching":"1,092,937,606,474,012,374","copies":"327,000,000,000,000,091,560","rows":5251,"severity":1703.0769359338547,"cost":5.6922227217145},"2026-10-29":{"exact":false,"lower":"582499497015534431/40773129726423480","upper":"1428635723943161641/100000000000000033","lowPct":"0.436891658678833%","highPct":"0.436891658698215%","remainingPct":1.5982185808065518e-05,"breaching":"1,428,635,723,943,161,641","copies":"327,000,000,000,000,107,910","rows":4950,"severity":1958.302413692697,"cost":8.555659897509193},"2026-10-31":{"exact":false,"lower":"47920206893066383/3864261695689271","upper":"1240086998988479212/100000000000000027","lowPct":"0.379231498145248%","highPct":"0.379231498161615%","remainingPct":9.947218580802089e-06,"breaching":"1,240,086,998,988,479,212","copies":"327,000,000,000,000,088,290","rows":5233,"severity":1277.188931558911,"cost":4.843502719505174},"2026-11-28":{"exact":false,"lower":"68387741460432612/3548521832843015","upper":"1927217717235689347/100000000000000026","lowPct":"0.589363216261976%","highPct":"0.589363216280028%","remainingPct":0.00010730120173220511,"breaching":"1,927,217,717,235,689,347","copies":"327,000,000,000,000,085,020","rows":5107,"severity":1384.5745205942412,"cost":8.160172926367986}},"lowPct":"0.320790123992108%","highPct":"0.320790123993721%"}};
+const M=3270, days=data.days;
+const get=id=>document.getElementById(id);
+const put=(id,text)=>{get(id).textContent=text};
+const worse=days.filter(d=>d.count<d.refCount&&d.sum>d.refSum).length;
+put("panelResult","On "+worse+" of "+days.length+" dates, B breaches less often and has higher expected overrun.");
+const dayName=iso=>new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",
+  {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const num=(x,n=2)=>x.toLocaleString("en-US",{maximumFractionDigits:n,minimumFractionDigits:n});
+const pct=(p,n=3)=>num(p*100,n)+"%";
+const loss=x=>x===null?"Undefined":x===0?"0":num(x,x<1?4:2);
+const chance=(count,mean)=>({count,mean,p:count/M,severity:count>0?mean*M/count:null});
+function combine(a,b,t){
+  // Average total overrun first. A direct average of conditional means gives
+  // too much weight to the lottery with fewer breaches.
+  return chance(a.count+(b.count-a.count)*t,a.mean+(b.mean-a.mean)*t);
+}
+function describe(x){
+  return pct(x.p)+" breach chance, "+loss(x.mean)+" expected overrun, "+
+    (x.severity===null?"no conditional mean":loss(x.severity)+" on a breach");
+}
+function svgNode(parent,tag,attributes={},text){
+  const child=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [name,value] of Object.entries(attributes))child.setAttribute(name,value);
+  if(text!==undefined)child.textContent=text;
+  parent.append(child);
+  return child;
+}
+function ceiling(x){
+  const step=10**Math.floor(Math.log10(x))/2;
+  return Math.ceil(x/step)*step;
+}
+function draw(a,b,c){
+  const svg=get("chart"),w=svg.clientWidth,h=svg.clientHeight;
+  if(!w||!h)return;
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const node=(tag,attrs,text)=>svgNode(svg,tag,attrs,text);
+  const label=(x,y,text,anchor="start",cls="")=>
+    node("text",{x,y,"text-anchor":anchor,class:cls},text);
+  node("title",{id:"chartTitle"},"Breach chance and mean overrun on a breach");
+  node("desc",{id:"chartDesc"},"Each rectangle’s area represents expected overrun. A has "+
+    describe(a)+". B has "+describe(b)+". Current mix has "+describe(c)+".");
+  if(c.severity===null){
+    node("rect",{x:1,y:4,width:w-2,height:h-8,fill:"#e9f1e8",rx:5});
+    label(w/2,h/2-6,"No tickets breach","middle","empty");
+    label(w/2,h/2+21,"Conditional mean undefined","middle");
+    return;
+  }
+  const left=58,top=28,base=h-43,right=w-22;
+  const maxP=ceiling(Math.max(a.p,b.p)*100)/100;
+  const maxS=ceiling(Math.max(a.severity,b.severity));
+  const x=p=>left+(right-left)*p/maxP;
+  const y=s=>base-(base-top)*s/maxS;
+  label(0,13,"Mean overrun on a breach","start","axis");
+  label((left+right)/2,h-3,"Breach probability","middle","axis");
+  node("rect",{x:left,y:top,width:right-left,height:base-top,fill:"#fffefa"});
+  const line=(x1,y1,x2,y2,stroke)=>node("line",{x1,y1,x2,y2,stroke});
+  const ticks=w<380?2:4;
+  const compact=v=>Number(v.toPrecision(4)).toLocaleString("en-US",{maximumFractionDigits:5});
+  for(let j=0;j<=ticks;j++){
+    const xx=x(maxP*j/ticks),yy=y(maxS*j/ticks);
+    line(left,yy,right,yy,j?"#dbe4dc":"#496463");
+    line(xx,base,xx,top,j?"#dbe4dc":"#496463");
+    label(left-7,yy+4,compact(maxS*j/ticks),"end");
+    label(xx,base+18,compact(maxP*100*j/ticks)+"%","middle");
+  }
+  const box=(r,fill,stroke,dash)=>node("rect",{x:left,y:y(r.severity),
+    width:x(r.p)-left,height:base-y(r.severity),fill,stroke,
+    "stroke-dasharray":dash,"stroke-width":1.7,"fill-opacity":.63});
+  box(a,"#b0deca","#006d60","none");
+  box(c,"#f0b698","#a33d24","none");
+  box(b,"none","#102e30","4 4");
+  // Mark the attainable segment for these two lotteries only.
+  if(a.p>b.p&&b.p>0){
+    const path=[];
+    for(let i=0;i<=96;i++){
+      const p=a.p*(b.p/a.p)**(i/96);
+      const r=combine(a,b,(a.p-p)/(a.p-b.p));
+      path.push((i?"L":"M")+x(p)+" "+y(r.severity));
+    }
+    node("path",{d:path.join(" "),stroke:"#496463",fill:"none","stroke-dasharray":"2 4","stroke-width":1.3});
+  }
+  for(const [r,color] of [[a,"#006d60"],[b,"#102e30"]]){
+    node("circle",{cx:x(r.p),cy:y(r.severity),r:4,fill:color});
+  }
+  node("circle",{cx:x(c.p),cy:y(c.severity),r:5.2,fill:"#a33d24",stroke:"#fffefa","stroke-width":1.7});
+}
+function ledger(a,b,date){
+  put("caption","Both fixed lotteries on "+date);
+  get("rows").replaceChildren();
+  const headings=["Breaching tickets","Breach chance","On a breach","Expected overrun"];
+  for(const [id,name,v] of [["A","Least overrun",a],["B","Fewest breaches",b]]){
+    const tr=document.createElement("tr");
+    const th=document.createElement("th");
+    th.scope="row";
+    th.textContent=id+" · "+name;
+    tr.append(th);
+    [num(v.count,0)+" / 3,270",pct(v.p),loss(v.severity),loss(v.mean)].forEach((s,i)=>{
+      const td=document.createElement("td");
+      td.textContent=s;
+      td.dataset.label=headings[i];
+      tr.append(td);
+    });
+    get("rows").append(tr);
+  }
+}
+function showLatest(day,date){
+  if(!data.latest)return;
+  const law=data.latest.laws[day.date];
+  get("latestDate").value=law?day.date:"";
+  get("latestDay").hidden=!law;
+  put("latestNote",law?"":date+" was already exact in the first study.");
+  if(!law)return;
+  put("latestTitle",law.exact?"Exact minimum · rounded display":"Minimum still open · rounded outwards");
+  put("latestRange",law.exact?"≈ "+law.highPct:law.lowPct+" to "+law.highPct);
+  put("latestGain",law.exact?
+    "A matching lower bound proves optimality. The exact expected breaches per 3,270 draws are":
+    "The new lottery reduces the interval to "+law.remainingPct.toPrecision(4)+"% of its first width. The exact bounds in expected breaches per 3,270 draws are");
+  put("latestB",law.exact?law.upper:law.lower+" to "+law.upper);
+  put("latestMass",law.breaching+" of "+law.copies+" equal copies breach.");
+  put("latestCost",num(law.rows,0)+" distinct schedules. "+(law.exact?
+    "This is the shortest possible equal-weight list, counting repeats. ":"")+
+    "This lottery’s mean overrun is "+loss(law.cost)+" millionths per miss, rising to "+loss(law.severity)+" on breaches.");
+}
+function explain(day,date){
+  put("boundDate",date);
+  showLatest(day,date);
+  for(const btn of get("weightedDays").children)btn.setAttribute("aria-pressed",String(btn.dataset.weighted===day.date));
+  put("discrete",day.count+" of 3,270 · "+pct(day.count/M,4));
+  put("rounding",day.exact?
+    "Lottery B attains the lower bound. No lottery with the same start probabilities can have fewer breaching tickets of equal weight.":
+    "The lower bound, rounded down, is "+num(Math.floor(day.lo*1e4)/1e4,4)+" tickets. A count must be a whole number. Rounding up gives "+day.count+", exactly what lottery B attains.");
+  get("continuous").classList.toggle("open",!day.exact);
+  if(day.exact){
+    put("range",pct(day.count/M,4)+" · Exact");
+    put("certainty","Removing the equal-ticket restriction cannot reduce this date’s breach probability. The lower bound and the lottery agree.");
+  }else{
+    const w=day.weighted;
+    put("range",num(w.low,7)+"% to "+num(w.high,7)+"%");
+    put("certainty","The first weighted lottery had "+num(w.numerator,0)+" breaches in "+num(w.denominator,0)+" equal parts. Its conditional severity was "+loss(w.severity)+" millionths and its mean overrun was "+loss(w.cost)+". This earlier interval is rounded outwards.");
+  }
+  const spacing=9*day.occupancy;
+  const parts=[];
+  if(day.forced){
+    parts.push(day.forced===1?"One retained start forces a breach with every valid set of companions.":
+      day.forced+" retained starts each force a breach, whatever their valid companions. Each appears on nine tickets and a ticket holds at most nine starts.");
+    parts.push("Within one five-position window there "+(day.occupancy===1?"is one such start":"are "+day.occupancy+" such starts")+
+      ". A ticket can include at most one of them, so at least "+spacing+" tickets must breach. The same argument bounds the probability under unequal weights.");
+    if(day.date==="2026-11-08")parts.push("In particular, starts 2805 and 2807 are too close together to share a ticket. Their nine appearances each require 18 distinct tickets.");
+    if(day.forced>spacing)parts.push("Counting all forced appearances also requires at least "+day.forced+" breaching tickets.");
+  }else{
+    parts.push("No single retained start forces a breach with every set of valid companions.");
+  }
+  if(day.lo>Math.max(day.forced,spacing)){
+    parts.push("A stronger bound assigns each start a score so a safe ticket’s total cannot be positive. The positive total across all tickets has to fit into the breaches. This raises the lower bound to approximately "+pct(day.lo/M,5)+".");
+  }else if(!day.count){
+    parts.push("Lottery B demonstrates that every ticket can meet the limit.");
+  }
+  put("why",parts.join(" "));
+}
+function insight(a,b,c,t){
+  const finding=get("finding");
+  finding.replaceChildren();
+  const start=document.createElement("b");
+  finding.append(start);
+  if(c.severity===null){
+    start.textContent="No breaches under either lottery. ";
+    finding.append("The expected overrun is zero at every mix. With no breaches to average, severity is undefined.");
+    return;
+  }
+  const r=t===0?b:c;
+  const who=t===0?"Moving from A to B":t===1?"Switching from A to B":"Moving from A to this mix";
+  if(a.count===r.count){
+    start.textContent="The breach rate stays the same. ";
+    finding.append(a.mean===r.mean?"These lotteries also give the same expected overrun.":
+      who+" raises expected overrun from "+loss(a.mean)+" to "+loss(r.mean)+".");
+    return;
+  }
+  start.textContent=who+" cuts the breach rate by "+pct(1-r.p/a.p,1)+". ";
+  finding.append("The average breach costs "+num(r.severity/a.severity,2)+" times as much. "+
+    (a.mean===r.mean?"Expected overrun stays the same.":"Expected overrun rises by "+pct(r.mean/a.mean-1,1)+"."));
+}
+let lastDay=-1;
+function update(){
+  const index=Number(get("date").value),weight=Number(get("mix").value);
+  const d=days[index],date=dayName(d.date),t=weight/100;
+  const a=chance(d.refCount,d.refSum),b=chance(d.count,d.sum);
+  const c=t===1?b:t===0?a:combine(a,b,t);
+  if(index!==lastDay){
+    put("dateText",date);
+    get("date").setAttribute("aria-valuetext",date+", day "+(index+1)+" of 76");
+    ledger(a,b,date);
+    explain(d,date);
+    get("frontMatch").disabled=!data.curves[d.date];
+    put("frontMatch",data.curves[d.date]?"Use mix above":"No curve for date above");
+    lastDay=index;
+  }
+  put("weight",(100-weight)+"% A · "+weight+"% B");
+  get("mix").setAttribute("aria-valuetext",weight+" percent lottery B, "+(100-weight)+" percent lottery A");
+  for(const button of document.querySelectorAll("[data-mix]")){
+    button.setAttribute("aria-pressed",String(Number(button.dataset.mix)===weight));
+  }
+  for(const button of document.querySelectorAll("[data-day]")){
+    button.setAttribute("aria-pressed",String(d.date===button.dataset.day&&weight===100));
+  }
+  put("probability",pct(c.p));
+  put("tickets",t===1||t===0?num(c.count,0)+" of 3,270 tickets":
+    num(c.count)+" expected breaches per 3,270 draws");
+  put("severity",loss(c.severity));
+  put("severityNote",c.severity===null?"No breaches to average":"Only tickets above the limit");
+  put("expected",loss(c.mean));
+  put("meanNote","All tickets, including zero overruns");
+  get("metrics").classList.toggle("undefined",c.severity===null);
+  draw(a,b,c);
+  insight(a,b,c,t);
+  put("announcement",date+". "+weight+" percent B. "+describe(c)+".");
+}
+function chooseLetter(name){
+  get("toyCompare").replaceChildren();
+  for(const tickets of [["ABC","ABD","AEF","BEF","CDE","CDF"],["ABC","AEF","BDF","CDE"]]){
+    const block=document.createElement("article"), title=document.createElement("h3"),list=document.createElement("ol");
+    let exceed=0;
+    for(const ticket of tickets){
+      const row=document.createElement("li"), label=document.createElement("small");
+      let result=0;
+      for(const letter of ticket){
+        const ch=document.createElement("b");
+        ch.textContent=letter;
+        if(letter===name)ch.className="found";
+        result+="ABC".includes(letter)?1:-1;
+        row.append(ch);
+      }
+      if(result>0){
+        row.className="out";
+        exceed++;
+      }
+      label.textContent=result>0?"+"+result+" · Breach":"−"+(-result)+" · Safe";
+      row.append(label);list.append(row);
+    }
+    title.textContent=tickets.length+" tickets · "+exceed+" of "+tickets.length+" breach · "+pct(exceed/tickets.length,2);
+    block.append(title,list);get("toyCompare").append(block);
+  }
+  for(const b of get("pickStart").children)b.setAttribute("aria-pressed",String(b.textContent===name));
+  put("whereStart",name+" appears in 3 of 6 and 2 of 4 tickets.");
+}
+for(const letter of "ABCDEF"){
+  const b=document.createElement("button");
+  b.type="button";b.textContent=letter;b.setAttribute("aria-label","Trace start "+letter);
+  b.addEventListener("click",()=>chooseLetter(letter));get("pickStart").append(b);
+}
+chooseLetter("A");
+if(data.latest){
+  get("updates").hidden=false;
+  put("latestPanel","Exact on 69 of 76 dates. Giving every date equal weight, the mean minimum breach probability lies between "+data.latest.lowPct+" and "+data.latest.highPct+" (rounded outwards).");
+  for(const [date,law] of Object.entries(data.latest.laws)){
+    get("latestDate").add(new Option(dayName(date)+(law.exact?" · Exact":""),date));
+  }
+  get("latestDate").addEventListener("change",event=>{
+    get("date").value=days.findIndex(day=>day.date===event.target.value);
+    update();
+  });
+}
+days.forEach((day,i)=>{
+  if(!day.weighted)return;
+  const b=document.createElement("button");
+  b.type="button";b.textContent=dayName(day.date).split(" 2026")[0];b.dataset.weighted=day.date;
+  b.addEventListener("click",()=>{
+    get("date").value=i;get("mix").value=100;update();
+    if(data.latest)get("updates").open=true;
+    get("boundTitle").focus({preventScroll:true});get("bounds").scrollIntoView();
+  });
+  get("weightedDays").append(b);
+});
+for(const id of ["date","mix"])get(id).addEventListener("input",update);
+for(const button of document.querySelectorAll("[data-day]")){
+  button.addEventListener("click",()=>{
+    get("date").value=days.findIndex(d=>d.date===button.dataset.day);
+    get("mix").value=100;
+    update();
+  });
+}
+for(const button of document.querySelectorAll("[data-mix]")){
+  button.addEventListener("click",()=>{
+    get("mix").value=button.dataset.mix;
+    update();
+  });
+}
+if("ResizeObserver" in window)new ResizeObserver(update).observe(get("chart"));
+else window.addEventListener("resize",update);
+update();
+const frontDays=days.filter(d=>data.curves[d.date]);
+for(const d of frontDays){
+  const option=document.createElement("option");
+  option.value=d.date;
+  option.textContent=dayName(d.date);
+  option.selected=d.date==="2026-11-08";
+  get("frontDate").append(option);
+}
+function lineBill(day,q){
+  const fraction=(q-day.count)/(day.refCount-day.count);
+  return day.sum*(1-fraction)+day.refSum*fraction;
+}
+function interpolate(curve,q){
+  const j=curve.findIndex(p=>p[0]>=q-1e-10);
+  if(j<0)return [curve[curve.length-1][1],curve.length-1,0];
+  if(!j||Math.abs(q-curve[j][0])<1e-10)return [curve[j][1],j,0];
+  const prev=curve[j-1],t=(q-prev[0])/(curve[j][0]-prev[0]);
+  return [prev[1]+t*(curve[j][1]-prev[1]),j-1,t];
+}
+function drawFront(day,curve,q,old,best){
+  const svg=get("frontPlot"),w=svg.clientWidth,h=svg.clientHeight;
+  if(!w||!h)return;
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const node=(tag,attrs,text)=>svgNode(svg,tag,attrs,text);
+  const label=(x,y,text,anchor="start",cls="")=>node("text",{x,y,"text-anchor":anchor,class:cls},text);
+  node("title",{id:"frontSvgTitle"},"Smallest overrun at each breach probability");
+  node("desc",{id:"frontDesc"},dayName(day.date)+". At "+num(q,3)+" breaches per 3,270, overrun is "+num(old,4)+" for the old mix and "+num(best,4)+" at the optimum.");
+  const left=w<380?63:73,right=w-18,top=28,base=h-44;
+  const x=t=>left+(right-left)*(t-day.count)/(day.refCount-day.count);
+  const y=v=>base-(base-top)*(v-day.refSum)/(day.sum-day.refSum);
+  node("rect",{x:left,y:top,width:right-left,height:base-top,fill:"#fffefa"});
+  const tick=w<420?2:4;
+  label(0,14,"Expected overrun · millionths","start","axis");
+  label((left+right)/2,h-3,w<400?"Breaches per 3,270":"Expected breaches per 3,270 draws","middle","axis");
+  for(let i=0;i<=tick;i++){
+    const xx=left+(right-left)*i/tick,yy=base-(base-top)*i/tick;
+    node("path",{d:"M"+xx+" "+base+" V"+top+" M"+left+" "+yy+" H"+right,stroke:i?"#dce4de":"#90a9a2"});
+    const amount=day.refSum+(day.sum-day.refSum)*i/tick;
+    const precision=Math.max(2,Math.min(6,1-Math.floor(Math.log10((day.sum-day.refSum)/tick))));
+    label(left-6,yy+4,num(amount,precision),"end");
+    label(xx,base+18,String(day.count+(day.refCount-day.count)*i/tick),"middle");
+  }
+  const path=curve.map(([b,v],i)=>(i?"L":"M")+x(b)+" "+y(v)).join(" ");
+  node("path",{d:path+" L"+x(day.count)+" "+y(day.sum)+"Z",fill:"#cbe6d8","fill-opacity":.7});
+  node("path",{d:"M"+left+" "+top+" L"+right+" "+base,stroke:"#a33d24","stroke-width":2,"stroke-dasharray":"5 4",fill:"none"});
+  node("path",{d:path,fill:"none",stroke:"#006d60","stroke-width":2.5});
+  node("path",{d:"M"+x(q)+" "+base+" V"+y(old),stroke:"#102e30","stroke-dasharray":"2 3"});
+  node("path",{d:"M"+x(q)+" "+y(best)+" V"+y(old),stroke:"#102e30","stroke-width":2});
+  for(const [v,c] of [[old,"#a33d24"],[best,"#006d60"]])node("circle",{cx:x(q),cy:y(v),r:5,fill:c,stroke:"#fffefa","stroke-width":1.5});
+}
+let frontRatio=.5;
+function updateFront(ratio=frontRatio){
+  frontRatio=ratio;
+  const d=frontDays.find(d=>d.date===get("frontDate").value);
+  const curve=data.curves[d.date];
+  const q=d.count+(d.refCount-d.count)*ratio;
+  const [value,lo,t]=interpolate(curve,q);
+  const old=lineBill(d,q),delta=Math.max(0,old-value);
+  const places=delta>0.00000001?Math.max(3,Math.min(7,1-Math.floor(Math.log10(delta)))):4;
+  const budget=num(q,3)+" per 3,270";
+  put("frontValue",pct(q/M,4));
+  get("frontCap").value=Math.round(1000*ratio);
+  get("frontCap").setAttribute("aria-valuetext",budget);
+  put("oldBill",num(old,places));
+  put("frontParts",pct(ratio,2)+" A and "+pct(1-ratio,2)+" B");
+  put("newBill",num(value,places));
+  put("frontPart",t===0?"Certified point "+(lo+1)+" of "+curve.length:
+      "Mix points "+(lo+1)+" and "+(lo+2)+" of "+curve.length);
+  put("savingBill",num(delta,places));
+  put("frontText",dayName(d.date)+" · "+budget+". "+
+    (delta<1e-9?"At this probability the simple mix is already optimal.":
+    "The same breach probability is attainable with "+pct(delta/old,2)+" less expected overrun.")+" "+
+    (t===0?"This point has its own schedule certificate.":"An optimal choice takes "+pct(1-t,2)+" at "+num(curve[lo][0],3)+" and "+pct(t,2)+" at "+num(curve[lo+1][0],3)+" breaches per 3,270."));
+  for(const btn of document.querySelectorAll("[data-cap]"))btn.setAttribute("aria-pressed",String(Math.abs(+btn.dataset.cap-1000*ratio)<1e-8));
+  drawFront(d,curve,q,old,value);
+}
+get("frontDate").addEventListener("change",()=>updateFront(.5));
+get("frontCap").addEventListener("input",e=>updateFront(Number(e.target.value)/1000));
+get("frontMax").addEventListener("click",()=>{
+  const d=frontDays.find(d=>d.date===get("frontDate").value);
+  const gap=p=>lineBill(d,p[0])-p[1];
+  const peak=data.curves[d.date].reduce((a,b)=>gap(a)>=gap(b)?a:b);
+  updateFront((peak[0]-d.count)/(d.refCount-d.count));
+});
+get("frontMatch").addEventListener("click",()=>{
+  const d=days[Number(get("date").value)];
+  if(!data.curves[d.date])return;
+  get("frontDate").value=d.date;
+  updateFront(1-Number(get("mix").value)/100);
+});
+for(const btn of document.querySelectorAll("[data-cap]"))btn.addEventListener("click",()=>updateFront(+btn.dataset.cap/1000));
+if("ResizeObserver" in window)new ResizeObserver(()=>updateFront()).observe(get("frontPlot"));
+else window.addEventListener("resize",()=>updateFront());
+updateFront();
+
+</script>
+</body>
+</html>

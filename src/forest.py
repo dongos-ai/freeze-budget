@@ -12,8 +12,8 @@ STAGES = (10, 25, 50, 75)
 
 
 @lru_cache
-def native():
-    module = ct.CDLL(str(LIB))
+def native(library=LIB):
+    module = ct.CDLL(str(library))
     p, i = ct.c_void_p, ct.c_int
     module.create_forest.argtypes = [p, i, p, p]
     module.create_forest.restype = p
@@ -64,7 +64,7 @@ def export(models):
 class Forest:
     """Explicit lifetime. No native buffer outlives this context manager."""
 
-    def __init__(self, nodes, starts, biases):
+    def __init__(self, nodes, starts, biases, *, library=LIB):
         starts = np.asarray(starts)
         nodes = np.ascontiguousarray(nodes, dtype=np.float64)
         biases = np.ascontiguousarray(biases, dtype=np.float64)
@@ -80,7 +80,7 @@ class Forest:
         ):
             raise ValueError("wrong forest shape")
         starts = np.ascontiguousarray(starts, dtype=np.int32)
-        self.lib = native()
+        self.lib = native(library)
         self.handle = self.lib.create_forest(
             nodes.ctypes.data, len(nodes), starts.ctypes.data, biases.ctypes.data
         )

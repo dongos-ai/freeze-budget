@@ -1,6 +1,7 @@
 import unittest
 import numpy as np
 from src.forest import Forest, MODES, STAGES, by_deadline
+from src.channel import LIB, capture, missed, summary
 
 
 def synthetic_bank():
@@ -18,6 +19,35 @@ def synthetic_bank():
 
 
 class ForecastTests(unittest.TestCase):
+    def test_packet_round_trip_and_dropped_work(self):
+        # Exercise both worker threads and both queue modes. No wall-time
+        # percentile is a pass criterion on a shared test machine.
+        rng = np.random.default_rng(711)
+        rows = rng.normal(size=(211, 28)).astype(np.float32)
+        with Forest(*synthetic_bank(), library=LIB) as model:
+            plain = (100_000, 100_000, 0, False)
+            sent = capture(model, rows, plain)
+            self.assertEqual(summary(sent, plain)["skipped"], 0)
+            self.assertTrue(np.all(sent >= 0))
+            # A sleep is applied at request 200, before testing expiration.
+            slow = (100_000, 100_000, 2_000_000, True)
+            coalesced = capture(model, rows, slow)
+            self.assertTrue(np.all(coalesced[200] == -1))
+            self.assertTrue(missed(coalesced, slow)[200])
+            with self.assertRaises(ValueError):
+                capture(model, rows[:, :27], plain)
+            with self.assertRaises(RuntimeError):
+                capture(model, rows, (50, 20, 0, False))
+
+    def test_deadline_is_inclusive(self):
+        spec = (200, 100, 0, True)
+        trace = np.array([[0, 3, 100], [0, 3, 101], [-1, -1, -1], [1, 8, 90]], np.int64)
+        self.assertEqual(missed(trace, spec).tolist(), [False, True, True, False])
+        record = summary(trace, spec)
+        self.assertEqual(
+            [record[k] for k in ("skipped", "late", "incidents", "max_run")], [1, 2, 1, 2]
+        )
+
     def test_inclusive_threshold_and_stages(self):
         x = np.zeros((2, 28), np.float32)
         x[0, 0] = 0.25

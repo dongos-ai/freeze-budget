@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · One lottery, two price calculations</title>
+<style>
+:root{--paper:#f7f7f0;--sheet:#fffefa;--ink:#102e30;--muted:#44615e;--rule:#cbd8d1;
+ --jade:#006d60;--mint:#b5f0cf;--rust:#a23c24;--mono:Consolas,"Liberation Mono","Courier New",monospace;
+ --serif:Georgia,"Times New Roman",serif;--q:24.7777%;--floor:49.590949%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1080px,100% - clamp(26px,7vw,120px));margin:auto}
+header,nav,footer,.logo,.row,.legend,.key,.line{display:flex;align-items:center;gap:9px 20px;flex-wrap:wrap}
+header,footer,.row,.line{justify-content:space-between}
+header{padding:17px 0;border-bottom:1px solid var(--ink)}
+.logo,.eyebrow{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--jade)}
+.logo{font-size:15px;letter-spacing:1.5px;color:inherit;gap:12px}
+nav,footer,.small,.legend,.units,figcaption{font-size:14px;color:var(--muted)}
+a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none}
+a:hover{color:var(--jade);text-decoration:underline}
+:focus-visible{outline:3px solid #2272e0;outline-offset:4px}
+h1,h2,p,figure{margin:0}
+h1,h2,.number{font:400 clamp(40px,5.2vw,65px)/1.05 var(--serif);letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(28px,3.15vw,38px)}
+em{color:var(--jade)}
+.intro{padding:27px 0 22px}
+h1{margin:8px 0 11px}
+.lead{max-width:920px;font-size:clamp(16px,1.6vw,19px)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(292px,31%);border:1px solid var(--rule);background:var(--sheet);border-radius:8px;overflow:hidden}
+figure{padding:20px 23px 17px;min-width:0}
+figure h2{font-size:clamp(25px,2.7vw,32px)}
+.units{margin-top:5px}
+.legend{margin:14px 0 18px;gap:6px 16px;font-size:13px}
+.key{gap:6px}
+.key i{width:17px;border-top:3px solid var(--ink)}
+.key .c{border-top:3px dashed var(--rust)}
+.key .f{border-top:2px dotted var(--jade)}
+.graph{margin:0 12px 0 48px}
+.plot{height:clamp(164px,17vw,208px);position:relative;isolation:isolate}
+.tick{position:absolute;width:100%;border-top:1px solid #dfe6df}
+.tick span,.axis span{position:absolute;white-space:nowrap;font:12px var(--mono);color:var(--muted)}
+.tick span{right:calc(100% + 8px);top:0;transform:translateY(-50%)}
+.plot svg{width:100%;height:100%;position:absolute;inset:0}
+.plot path{fill:none;vector-effect:non-scaling-stroke}
+#indicator{position:absolute;inset:0 auto 0 var(--q);border-left:1px solid #506966}
+#indicator i,.star{display:block;position:absolute;left:0;width:12px;height:12px;transform:translate(-50%,50%);border:2px solid var(--sheet);background:var(--ink);border-radius:50%}
+#indicator #pointC{background:var(--rust);border-radius:2px}
+#indicator.exact i{display:none}
+.star{left:var(--q);bottom:var(--floor);width:15px;height:15px;background:var(--jade);box-shadow:0 0 0 1px var(--jade);pointer-events:none}
+.axis{position:relative;height:28px;margin-top:9px}
+.axis span{left:50%;transform:translateX(-50%)}
+.axis span:first-child{left:0}
+.axis .min{left:var(--q);color:var(--jade);font-weight:bold}
+.axis span:last-child{left:100%}
+.adjust{font-size:15px;gap:6px}
+.adjust output{font:700 16px var(--mono);color:var(--jade)}
+input{appearance:none;background:none;cursor:pointer;width:calc(100% + 20px);margin:0 0 0 -10px;height:38px;display:block}
+input::-webkit-slider-runnable-track{height:5px;background:#cbdad4;border-radius:5px}
+input::-moz-range-track{height:5px;background:#cbdad4;border-radius:5px}
+input::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--jade);margin-top:-7.5px;border:2px solid #fff;box-shadow:0 0 0 1px var(--jade)}
+input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--jade);border:2px solid #fff;box-shadow:0 0 0 1px var(--jade)}
+figcaption{margin-top:7px;line-height:1.4}
+aside{background:var(--ink);color:white;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+aside .eyebrow{color:var(--mint)}
+.number{font-size:clamp(43px,4.9vw,58px);display:block;margin:5px 0 2px}
+aside .small{color:#cce2dc}
+.line{border-top:1px solid #507172;padding:9px 0;gap:4px 14px;font-size:15px}
+.line output{font:16px var(--mono)}
+#status{font-size:15px;color:var(--mint);min-height:2.9em}
+button{font:600 15px "Segoe UI",Arial,sans-serif;cursor:pointer;background:var(--mint);border:none;padding:12px;border-radius:4px;color:var(--ink)}
+button:hover{background:#d7ffe7}
+.section{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:18px 5%;padding:30px 0;align-items:start}
+.section + .section{border-top:1px solid var(--ink)}
+.section p{margin-top:11px}
+.section h2 + p{margin-top:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:10px 7px;border-bottom:1px solid var(--rule)}
+th:first-child{text-align:left;padding-left:0}
+thead th{color:var(--muted);font-size:14px;padding-top:4px}
+td{font-family:var(--mono)}
+tbody tr:last-child{color:var(--jade);font-weight:700;background:#e5f2e9}
+tbody tr:last-child th{padding-left:7px}
+td:last-child{position:relative}
+td i{position:absolute;bottom:2px;right:0;height:3px;background:#849691}
+#bar{background:var(--jade)}
+.steps{display:grid;gap:18px}
+.steps h3{margin:0;font:400 23px/1.1 var(--serif)}
+.steps p{margin-top:6px}
+details{margin-top:15px}
+summary{cursor:pointer;color:var(--jade);font-weight:600}
+code{font:14px var(--mono);overflow-wrap:anywhere}
+details p{font-size:14px}
+footer{border-top:1px solid var(--ink);padding:17px 0 27px}
+@media(max-width:800px){
+ .lab,.section{grid-template-columns:minmax(0,1fr)}
+ .section{padding:23px 0}
+ aside{display:grid;grid-template-columns:1fr 1fr;align-items:center;column-gap:25px}
+ .plot{height:200px}
+ .number{font-size:44px}
+}
+@media(max-width:550px){
+ header{padding:13px 0}
+ nav{gap:6px 15px;font-size:13px}
+ .intro{padding:19px 0}
+ .eyebrow{font-size:11px;letter-spacing:.5px}
+ h1{font-size:clamp(35px,9vw,46px)}
+ figure{padding:16px 13px}
+ .units,.legend,figcaption{font-size:13px}
+ .graph{margin:0 14px 0 42px}
+ .tick span,.axis span{font-size:11px}
+ .plot{height:160px}
+ .legend{gap:6px 12px}
+ aside{display:flex;align-items:stretch;gap:12px;padding:16px}
+ .number{font-size:42px}
+ .line{padding:6px 0}
+ #status{min-height:0}
+ table{font-size:clamp(12px,3.4vw,15px)}
+ th,td{padding:10px 3px}
+ th:first-child{max-width:84px}
+ thead th{font-size:13px}
+}
+@media print{
+ body{background:white;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header,main,footer{width:100%}
+ .lab{grid-template-columns:2fr 1fr}
+ .section{grid-template-columns:2fr 3fr}
+ nav,input,button{display:none}
+ aside{display:flex}
+ section{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div>
+ <nav aria-label="Related studies"><a href="tilt.html">Tilted</a><a href="dependence.html">Dependence</a><a href="docs/COMMON-RESULTS.md">Proof &amp; results</a></nav>
+</header>
+<main>
+ <section class="intro">
+  <div class="eyebrow">Bybit BTCUSDT &nbsp; / &nbsp; Tilted &nbsp; / &nbsp; 2026-10-14 UTC</div>
+  <h1>One lottery, <em>two price calculations</em></h1>
+  <p class="lead">Switching from binary64 prices to exact cents and half-cents changed 295 start losses. The same 3,270 starts still qualify, yet no lottery minimizes expected overrun under both calculations.</p>
+ </section>
+ <section class="lab" aria-label="Explore two certified lotteries">
+  <figure>
+   <h2>Penalty above each minimum</h2>
+   <p class="units">Billionths of half-Brier per missed forecast · local scale</p>
+   <div class="legend"><span class="key"><i></i>Original</span><span class="key"><i class="c"></i>Cents</span><span class="key"><i class="f"></i>Lower bound</span></div>
+   <div class="graph">
+    <div class="plot" role="img" aria-label="Original penalty rises as the probability of A increases. Cents penalty falls. They meet at 24.7777 percent, where the larger penalty reaches the lower bound.">
+     <div class="tick" style="bottom:0.000000%"><span>0.50</span></div><div class="tick" style="bottom:33.333333%"><span>0.55</span></div><div class="tick" style="bottom:66.666667%"><span>0.60</span></div><div class="tick" style="bottom:100.000000%"><span>0.65</span></div>
+     <svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="0,100.818102 0,75.740474 247.777216,100.818102 1000,11.180866 1000,100.818102" fill="#d9e9df" opacity=".78"/>
+      <path d="M0 100.818102 H1000" stroke="#006d60" stroke-width="2.4" stroke-dasharray="2 4"/>
+      <path d="M0 130.344015 L1000 11.180866" stroke="#102e30" stroke-width="2.8"/>
+      <path d="M0 75.740474 L1000 176.950862" stroke="#a23c24" stroke-width="3" stroke-dasharray="8 4"/>
+     </svg>
+     <span class="star"></span>
+     <div id="indicator" class="exact"><i id="pointO"></i><i id="pointC"></i></div>
+    </div>
+    <div class="axis" aria-hidden="true"><span>0%</span><span class="min">24.7777%</span><span>50%</span><span>100%</span></div>
+    <input id="mix" type="range" min="0" max="10000" step="1" value="2478" aria-describedby="instructions">
+   </div>
+   <div class="row adjust"><label for="mix">Probability of drawing lottery A</label><output for="mix" id="share">24.7777%</output></div>
+   <figcaption id="instructions">Choose between two complete lotteries, A and B. At 0% you always draw B. Shading shows how much the larger penalty exceeds the best possible value.</figcaption>
+   <noscript>The static display shows the exact optimum. Enable local JavaScript to change the split.</noscript>
+  </figure>
+  <aside aria-label="Current mixture">
+   <div><div class="eyebrow">Larger penalty</div><output for="mix" id="worst" class="number">0.574386</output><p class="small">billionths per miss</p></div>
+   <div>
+    <div class="line"><span>Original gap</span><output for="mix" id="gapO">0.574386</output></div>
+    <div class="line"><span>Cents gap</span><output for="mix" id="gapC">0.574386</output></div>
+    <div class="line"><span>Lower bound</span><output>0.574386</output></div>
+   </div>
+   <p id="status" role="status">Both gaps meet the bound exactly.</p>
+   <button type="button" id="optimum">Use exact optimum</button>
+  </aside>
+ </section>
+
+ <section class="section">
+  <div>
+   <h2>Price the same draw twice</h2>
+   <p>Each schedule has 9 stalls at least 5 slots apart. Every retained start has inclusion probability 9/3,270. Overrun is the positive part of the schedule’s mean loss increase over Average minus 0.0001.</p>
+  </div>
+  <div>
+   <table aria-label="Expected overrun and larger penalty, in billionths of half-Brier per missed forecast">
+    <thead><tr><th scope="col">Lottery</th><th scope="col">Original</th><th scope="col">Cents</th><th scope="col">Larger gap</th></tr></thead>
+    <tbody><tr><th scope="row">Original best</th><td>618.4627</td><td>621.9869</td><td><span>1.7273</span><i style="width:56.72944%"></i></td></tr><tr><th scope="row">Cents best</th><td>621.5074</td><td>620.2597</td><td><span>3.0447</span><i style="width:100.00000%"></i></td></tr><tr><th scope="row">Your mix</th><td id="costO">619.0371</td><td id="costC">620.8340</td><td><span id="costGap">0.5744</span><i id="bar" style="width:18.86491%"></i></td></tr></tbody>
+   </table>
+   <p class="small">The first two columns of numbers show expected overruns. Subtract each column’s own minimum to get the gaps. All figures are in billionths per miss, rounded after subtraction. A and B are separate constructions from the individual winners.</p>
+  </div>
+ </section>
+
+ <section class="section">
+  <div>
+   <h2>Why the crossing settles it</h2>
+   <p>The highest 222 starts are identical. Of their 1,776 cheapest possible companions, 8 change under Cents. That small difference prevents a shared optimum for the two individual objectives.</p>
+   <details>
+    <summary>Inspect the exact fractions</summary>
+    <p>Proof weight on Original<br><code>17886026253/38944686977</code></p>
+    <p>Optimal probability of A<br><code>77196848893/311557495816</code></p>
+    <p>Minimum larger penalty in raw half-Brier per miss<br><code>14055575289624412451771/24470591072751207817536172195840</code></p>
+    <p>The <a href="results/midpoint/common.json.gz">certificate</a> labels A as <code>left</code> and B as <code>right</code>. The slider uses 0.01 percentage point steps, with the nearest step reserved for the exact optimum.</p>
+   </details>
+  </div>
+  <div class="steps">
+   <div><h3>1 &nbsp; Bound every possible lottery</h3>
+    <p>The larger gap dominates a weighted average of the gaps. Put <strong>45.9267% on Original</strong> and the rest on Cents. Convexity and the limit on companion slots put this average at or above <b>0.574386</b> billionths for any legal lottery. This weight is a proof device.</p>
+   </div>
+   <div><h3>2 &nbsp; Match the bound</h3>
+    <p>Both A and B attain that weighted average, so it stays fixed as you move the slider. Drawing <strong>A with probability 24.7777%</strong> equalizes the two gaps. Their maximum then reaches the same bound. The verifier checks equality with exact fractions.</p>
+   </div>
+  </div>
+ </section>
+ <section class="section">
+  <h2>Frequency has its own answer</h2>
+  <div>Starts 3253 and 3564 each force a breach. The same frequency-minimizing lottery reaches 9/3,270 on both tapes. This exploratory result concerns numerical reproducibility on one historical session. It makes no claim about live outage probabilities, trading gains or new data.</div>
+ </section>
+</main>
+<footer><a href="docs/COMMON-RESULTS.md">Derivation and results</a><a href="verify_common.py">Independent verifier</a><a href="docs/MIDPOINT-RESULTS.md">Midpoint audit</a></footer>
+<script id="numbers" type="application/json">{"a":["2943877951217615556722812500000","2373434074083649730362125000000"],"b":["2533816476192103461048812500000","2721716920926394333952625000000"],"minima":["2837652753729844350180069967903125","2845897550020413420143814764778125"],"unit":"4588235826140851465788032286720","floor":"2635420366804577334707062500000","weight":["17886026253","38944686977"],"mix":["77196848893","311557495816"],"low":"2294117913070425732894016143360","high":"2982353286991553452762220986368","maximum":"13969963016738077496297568950000"}</script>
+<script>
+(() => {
+ 'use strict';
+ const el=id=>document.getElementById(id), input=el('mix'), optimum=input.defaultValue;
+ const data=JSON.parse(el('numbers').textContent);
+ const [a,b,minima]=[data.a,data.b,data.minima].map(xs=>xs.map(BigInt));
+ const [w,wd]=data.weight.map(BigInt), [q,qd]=data.mix.map(BigInt);
+ const [unit,bound,low,high,maximum]=[data.unit,data.floor,data.low,data.high,data.maximum].map(BigInt);
+ function fixed(n,d,places) {
+   const scaled=(2n*n*10n**BigInt(places)+d)/(2n*d);
+   const s=scaled.toString().padStart(places+1,'0');
+   return s.slice(0,-places)+'.'+s.slice(-places);
+ }
+ const percent=(n,d)=>fixed(100n*n,d,6)+'%';
+ const put=(id,text)=>{el(id).textContent=text};
+ function update() {
+   const best=input.value===optimum;
+   const [p,d]=best?[q,qd]:[BigInt(input.value),BigInt(input.max)];
+   const [x,y]=a.map((v,i)=>p*v+(d-p)*b[i]);
+   const worst=x>y?x:y, den=unit*d;
+   if(w*x+(wd-w)*y!==wd*bound*d || worst<bound*d || best!==(x===y))
+     throw new Error('Mixture certificate mismatch');
+   const share=fixed(100n*p,d,4)+'%';
+   put('share',share);
+   input.setAttribute('aria-valuetext',share+' A'+(best?', exact optimum':''));
+   put('gapO',fixed(x,den,6)); put('gapC',fixed(y,den,6));
+   put('worst',fixed(worst,den,6));
+   put('costO',fixed(minima[0]*d+x,den,4)); put('costC',fixed(minima[1]*d+y,den,4));
+   put('costGap',fixed(worst,den,4));
+   el('bar').style.width=percent(worst,maximum*d);
+   el('indicator').style.left=percent(p,d);
+   el('indicator').classList.toggle('exact',best);
+   el('pointO').style.bottom=percent(x-low*d,(high-low)*d);
+   el('pointC').style.bottom=percent(y-low*d,(high-low)*d);
+   put('status',best?'Both gaps meet the bound exactly.':
+     (x>y?'Original has the larger gap. Reduce A’s share.':'Cents has the larger gap. Increase A’s share.'));
+ }
+ input.addEventListener('input',update);
+ el('optimum').addEventListener('click',()=>{input.value=optimum;update()});
+ update();
+})();
+</script>
+</body>
+</html>

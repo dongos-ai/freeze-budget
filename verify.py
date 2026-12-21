@@ -32,8 +32,11 @@ def read(path):
 
 def protocols():
     for spec in (ROOT / "docs").glob("*.sha256"):
-        digest, name = spec.read_text().strip().split()
-        check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
+        records = spec.read_text().strip().splitlines()
+        check(bool(records), spec.name)
+        for row in records:
+            digest, name = row.split()
+            check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
 
 
 def effect(series, stats):

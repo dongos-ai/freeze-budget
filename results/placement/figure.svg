@@ -1,0 +1,437 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="464" viewBox="0 0 1020 464" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Daily and period differences in loss under a shared outage law</title>
+<desc id="desc">Every allowed placement distribution favors Tilted on 68 of 76 dates. With a single distribution for the full sample, Guarded has lower mean loss for every choice.</desc>
+<rect width="1020" height="464" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif" style="font-variant-numeric:tabular-nums">
+<text x="8.00" y="22.00" fill="#122e32" font-size="21" font-weight="700" text-anchor="start">Tilted minus Guarded</text>
+<text x="8.00" y="45.00" fill="#456061" font-size="16" font-weight="400" text-anchor="start">Expected loss per miss in millionths of half-Brier  ·  Inclusion within ±1% of uniform</text>
+<text x="991.00" y="22.00" fill="#00695e" font-size="18" font-weight="700" text-anchor="end">68 dates favor Tilted</text>
+<text x="991.00" y="45.00" fill="#a33920" font-size="18" font-weight="700" text-anchor="end">8 favor Guarded</text>
+<path d="M66.00 77.00L990.00 77.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="56.00" y="82.00" fill="#456061" font-size="16" font-weight="400" text-anchor="end">1,500</text>
+<path d="M66.00 141.00L990.00 141.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="56.00" y="146.00" fill="#456061" font-size="16" font-weight="400" text-anchor="end">1,000</text>
+<path d="M66.00 205.00L990.00 205.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="56.00" y="210.00" fill="#456061" font-size="16" font-weight="400" text-anchor="end">500</text>
+<path d="M66.00 269.00L990.00 269.00" stroke="#122e32" stroke-width="1.5" stroke-linecap="round"/>
+<text x="56.00" y="274.00" fill="#456061" font-size="16" font-weight="400" text-anchor="end">0</text>
+<path d="M66.00 301.00L990.00 301.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="56.00" y="306.00" fill="#456061" font-size="16" font-weight="400" text-anchor="end">−250</text>
+<path d="M74.00 301.00L74.00 307.00" stroke="#456061" stroke-width="1" stroke-linecap="round"/>
+<text x="74.00" y="325.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">Oct 1</text>
+<g><title>2026-10-01 · -60.62 to -56.69</title>
+<path d="M74.00 276.76L74.00 276.26" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="74.00" cy="276.76" r="2.7" fill="#00695e"/>
+<circle cx="74.00" cy="276.26" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-02 · -64.21 to -60.75</title>
+<path d="M86.11 277.22L86.11 276.78" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="86.11" cy="277.22" r="2.7" fill="#00695e"/>
+<circle cx="86.11" cy="276.78" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-03 · -50.60 to -48.45</title>
+<path d="M98.21 275.48L98.21 275.20" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="98.21" cy="275.48" r="2.7" fill="#00695e"/>
+<circle cx="98.21" cy="275.20" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-04 · -51.09 to -48.88</title>
+<path d="M110.32 275.54L110.32 275.26" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="110.32" cy="275.54" r="2.7" fill="#00695e"/>
+<circle cx="110.32" cy="275.26" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-05 · -59.80 to -55.40</title>
+<path d="M122.43 276.65L122.43 276.09" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="122.43" cy="276.65" r="2.7" fill="#00695e"/>
+<circle cx="122.43" cy="276.09" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-06 · -63.23 to -60.02</title>
+<path d="M134.53 277.09L134.53 276.68" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="134.53" cy="277.09" r="2.7" fill="#00695e"/>
+<circle cx="134.53" cy="276.68" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-07 · -63.06 to -60.63</title>
+<path d="M146.64 277.07L146.64 276.76" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="146.64" cy="277.07" r="2.7" fill="#00695e"/>
+<circle cx="146.64" cy="276.76" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-08 · -58.54 to -56.26</title>
+<path d="M158.75 276.49L158.75 276.20" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="158.75" cy="276.49" r="2.7" fill="#00695e"/>
+<circle cx="158.75" cy="276.20" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-09 · -55.18 to -52.87</title>
+<path d="M170.85 276.06L170.85 275.77" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="170.85" cy="276.06" r="2.7" fill="#00695e"/>
+<circle cx="170.85" cy="275.77" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-10 · -65.75 to -63.47</title>
+<path d="M182.96 277.42L182.96 277.12" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="182.96" cy="277.42" r="2.7" fill="#00695e"/>
+<circle cx="182.96" cy="277.12" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-11 · -29.08 to -28.42</title>
+<path d="M195.07 272.72L195.07 272.64" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="195.07" cy="272.72" r="2.7" fill="#00695e"/>
+<circle cx="195.07" cy="272.64" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-12 · -60.67 to -57.94</title>
+<path d="M207.17 276.77L207.17 276.42" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="207.17" cy="276.77" r="2.7" fill="#00695e"/>
+<circle cx="207.17" cy="276.42" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-13 · 1152.13 to 1445.84</title>
+<path d="M219.28 121.53L219.28 83.93" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="219.28" cy="121.53" r="2.7" fill="#a33920"/>
+<circle cx="219.28" cy="83.93" r="2.7" fill="#a33920"/>
+<text x="219.28" y="73.93" fill="#a33920" font-size="16" font-weight="700" text-anchor="middle">Oct 13</text>
+</g>
+<g><title>2026-10-14 · 39.43 to 45.45</title>
+<path d="M231.39 263.95L231.39 263.18" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="231.39" cy="263.95" r="2.7" fill="#a33920"/>
+<circle cx="231.39" cy="263.18" r="2.7" fill="#a33920"/>
+</g>
+<path d="M243.49 301.00L243.49 307.00" stroke="#456061" stroke-width="1" stroke-linecap="round"/>
+<text x="243.49" y="325.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">Oct 15</text>
+<g><title>2026-10-15 · -83.66 to -73.46</title>
+<path d="M243.49 279.71L243.49 278.40" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="243.49" cy="279.71" r="2.7" fill="#00695e"/>
+<circle cx="243.49" cy="278.40" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-16 · -49.85 to -47.80</title>
+<path d="M255.60 275.38L255.60 275.12" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="255.60" cy="275.38" r="2.7" fill="#00695e"/>
+<circle cx="255.60" cy="275.12" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-17 · -77.41 to -74.15</title>
+<path d="M267.71 278.91L267.71 278.49" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="267.71" cy="278.91" r="2.7" fill="#00695e"/>
+<circle cx="267.71" cy="278.49" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-18 · -42.98 to -41.05</title>
+<path d="M279.81 274.50L279.81 274.25" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="279.81" cy="274.50" r="2.7" fill="#00695e"/>
+<circle cx="279.81" cy="274.25" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-19 · -50.94 to -47.47</title>
+<path d="M291.92 275.52L291.92 275.08" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="291.92" cy="275.52" r="2.7" fill="#00695e"/>
+<circle cx="291.92" cy="275.08" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-20 · -51.65 to -5.38</title>
+<path d="M304.03 275.61L304.03 269.69" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="304.03" cy="275.61" r="2.7" fill="#00695e"/>
+<circle cx="304.03" cy="269.69" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-21 · -49.63 to -47.89</title>
+<path d="M316.13 275.35L316.13 275.13" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="316.13" cy="275.35" r="2.7" fill="#00695e"/>
+<circle cx="316.13" cy="275.13" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-22 · -59.99 to -57.11</title>
+<path d="M328.24 276.68L328.24 276.31" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="328.24" cy="276.68" r="2.7" fill="#00695e"/>
+<circle cx="328.24" cy="276.31" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-23 · -83.28 to -67.49</title>
+<path d="M340.35 279.66L340.35 277.64" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="340.35" cy="279.66" r="2.7" fill="#00695e"/>
+<circle cx="340.35" cy="277.64" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-24 · -51.31 to -48.29</title>
+<path d="M352.45 275.57L352.45 275.18" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="352.45" cy="275.57" r="2.7" fill="#00695e"/>
+<circle cx="352.45" cy="275.18" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-25 · -63.52 to -61.65</title>
+<path d="M364.56 277.13L364.56 276.89" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="364.56" cy="277.13" r="2.7" fill="#00695e"/>
+<circle cx="364.56" cy="276.89" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-26 · 274.19 to 494.22</title>
+<path d="M376.67 233.90L376.67 205.74" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="376.67" cy="233.90" r="2.7" fill="#a33920"/>
+<circle cx="376.67" cy="205.74" r="2.7" fill="#a33920"/>
+</g>
+<g><title>2026-10-27 · -53.38 to -51.25</title>
+<path d="M388.77 275.83L388.77 275.56" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="388.77" cy="275.83" r="2.7" fill="#00695e"/>
+<circle cx="388.77" cy="275.56" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-28 · -52.90 to -50.95</title>
+<path d="M400.88 275.77L400.88 275.52" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="400.88" cy="275.77" r="2.7" fill="#00695e"/>
+<circle cx="400.88" cy="275.52" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-29 · -73.51 to -68.62</title>
+<path d="M412.99 278.41L412.99 277.78" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="412.99" cy="278.41" r="2.7" fill="#00695e"/>
+<circle cx="412.99" cy="277.78" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-10-30 · 1123.81 to 1431.30</title>
+<path d="M425.09 125.15L425.09 85.79" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="425.09" cy="125.15" r="2.7" fill="#a33920"/>
+<circle cx="425.09" cy="85.79" r="2.7" fill="#a33920"/>
+<text x="425.09" y="75.79" fill="#a33920" font-size="16" font-weight="700" text-anchor="middle">Oct 30</text>
+</g>
+<g><title>2026-10-31 · -44.56 to -43.04</title>
+<path d="M437.20 274.70L437.20 274.51" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="437.20" cy="274.70" r="2.7" fill="#00695e"/>
+<circle cx="437.20" cy="274.51" r="2.7" fill="#00695e"/>
+</g>
+<path d="M449.31 301.00L449.31 307.00" stroke="#456061" stroke-width="1" stroke-linecap="round"/>
+<text x="449.31" y="325.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">Nov 1</text>
+<g><title>2026-11-01 · -41.90 to -40.93</title>
+<path d="M449.31 274.36L449.31 274.24" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="449.31" cy="274.36" r="2.7" fill="#00695e"/>
+<circle cx="449.31" cy="274.24" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-02 · -58.62 to -54.44</title>
+<path d="M461.41 276.50L461.41 275.97" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="461.41" cy="276.50" r="2.7" fill="#00695e"/>
+<circle cx="461.41" cy="275.97" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-03 · -77.76 to -67.71</title>
+<path d="M473.52 278.95L473.52 277.67" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="473.52" cy="278.95" r="2.7" fill="#00695e"/>
+<circle cx="473.52" cy="277.67" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-04 · -175.62 to -78.87</title>
+<path d="M485.63 291.48L485.63 279.09" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="485.63" cy="291.48" r="2.7" fill="#00695e"/>
+<circle cx="485.63" cy="279.09" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-05 · -53.08 to -50.96</title>
+<path d="M497.73 275.79L497.73 275.52" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="497.73" cy="275.79" r="2.7" fill="#00695e"/>
+<circle cx="497.73" cy="275.52" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-06 · -258.09 to -60.23</title>
+<path d="M509.84 302.04L509.84 276.71" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="509.84" cy="302.04" r="2.7" fill="#00695e"/>
+<circle cx="509.84" cy="276.71" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-07 · -31.44 to -30.33</title>
+<path d="M521.95 273.02L521.95 272.88" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="521.95" cy="273.02" r="2.7" fill="#00695e"/>
+<circle cx="521.95" cy="272.88" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-08 · -29.34 to -28.51</title>
+<path d="M534.05 272.76L534.05 272.65" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="534.05" cy="272.76" r="2.7" fill="#00695e"/>
+<circle cx="534.05" cy="272.65" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-09 · 984.07 to 1230.83</title>
+<path d="M546.16 143.04L546.16 111.45" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="546.16" cy="143.04" r="2.7" fill="#a33920"/>
+<circle cx="546.16" cy="111.45" r="2.7" fill="#a33920"/>
+<text x="546.16" y="101.45" fill="#a33920" font-size="16" font-weight="700" text-anchor="middle">Nov 9</text>
+</g>
+<g><title>2026-11-10 · -52.98 to -50.98</title>
+<path d="M558.27 275.78L558.27 275.53" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="558.27" cy="275.78" r="2.7" fill="#00695e"/>
+<circle cx="558.27" cy="275.53" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-11 · -50.77 to -48.55</title>
+<path d="M570.37 275.50L570.37 275.21" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="570.37" cy="275.50" r="2.7" fill="#00695e"/>
+<circle cx="570.37" cy="275.21" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-12 · -48.17 to -45.41</title>
+<path d="M582.48 275.17L582.48 274.81" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="582.48" cy="275.17" r="2.7" fill="#00695e"/>
+<circle cx="582.48" cy="274.81" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-13 · -53.74 to -47.63</title>
+<path d="M594.59 275.88L594.59 275.10" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="594.59" cy="275.88" r="2.7" fill="#00695e"/>
+<circle cx="594.59" cy="275.10" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-14 · -47.88 to -45.81</title>
+<path d="M606.69 275.13L606.69 274.86" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="606.69" cy="275.13" r="2.7" fill="#00695e"/>
+<circle cx="606.69" cy="274.86" r="2.7" fill="#00695e"/>
+</g>
+<path d="M618.80 301.00L618.80 307.00" stroke="#456061" stroke-width="1" stroke-linecap="round"/>
+<text x="618.80" y="325.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">Nov 15</text>
+<g><title>2026-11-15 · -262.06 to -70.80</title>
+<path d="M618.80 302.54L618.80 278.06" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="618.80" cy="302.54" r="2.7" fill="#00695e"/>
+<circle cx="618.80" cy="278.06" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-16 · -80.63 to -69.52</title>
+<path d="M630.91 279.32L630.91 277.90" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="630.91" cy="279.32" r="2.7" fill="#00695e"/>
+<circle cx="630.91" cy="277.90" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-17 · -57.19 to -53.31</title>
+<path d="M643.01 276.32L643.01 275.82" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="643.01" cy="276.32" r="2.7" fill="#00695e"/>
+<circle cx="643.01" cy="275.82" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-18 · -70.86 to -60.22</title>
+<path d="M655.12 278.07L655.12 276.71" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="655.12" cy="278.07" r="2.7" fill="#00695e"/>
+<circle cx="655.12" cy="276.71" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-19 · -90.75 to -67.76</title>
+<path d="M667.23 280.62L667.23 277.67" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="667.23" cy="280.62" r="2.7" fill="#00695e"/>
+<circle cx="667.23" cy="277.67" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-20 · -67.03 to -60.09</title>
+<path d="M679.33 277.58L679.33 276.69" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="679.33" cy="277.58" r="2.7" fill="#00695e"/>
+<circle cx="679.33" cy="276.69" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-21 · -41.67 to -40.16</title>
+<path d="M691.44 274.33L691.44 274.14" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="691.44" cy="274.33" r="2.7" fill="#00695e"/>
+<circle cx="691.44" cy="274.14" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-22 · -52.78 to -50.74</title>
+<path d="M703.55 275.76L703.55 275.49" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="703.55" cy="275.76" r="2.7" fill="#00695e"/>
+<circle cx="703.55" cy="275.49" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-23 · -162.39 to -76.58</title>
+<path d="M715.65 289.79L715.65 278.80" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="715.65" cy="289.79" r="2.7" fill="#00695e"/>
+<circle cx="715.65" cy="278.80" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-24 · -94.71 to -77.60</title>
+<path d="M727.76 281.12L727.76 278.93" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="727.76" cy="281.12" r="2.7" fill="#00695e"/>
+<circle cx="727.76" cy="278.93" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-25 · -110.36 to -81.69</title>
+<path d="M739.87 283.13L739.87 279.46" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="739.87" cy="283.13" r="2.7" fill="#00695e"/>
+<circle cx="739.87" cy="279.46" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-26 · 299.42 to 500.63</title>
+<path d="M751.97 230.67L751.97 204.92" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="751.97" cy="230.67" r="2.7" fill="#a33920"/>
+<circle cx="751.97" cy="204.92" r="2.7" fill="#a33920"/>
+</g>
+<g><title>2026-11-27 · -54.84 to -51.66</title>
+<path d="M764.08 276.02L764.08 275.61" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="764.08" cy="276.02" r="2.7" fill="#00695e"/>
+<circle cx="764.08" cy="275.61" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-28 · -55.97 to -54.16</title>
+<path d="M776.19 276.16L776.19 275.93" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="776.19" cy="276.16" r="2.7" fill="#00695e"/>
+<circle cx="776.19" cy="275.93" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-29 · -47.47 to -46.13</title>
+<path d="M788.29 275.08L788.29 274.90" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="788.29" cy="275.08" r="2.7" fill="#00695e"/>
+<circle cx="788.29" cy="274.90" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-11-30 · -191.21 to -113.86</title>
+<path d="M800.40 293.48L800.40 283.57" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="800.40" cy="293.48" r="2.7" fill="#00695e"/>
+<circle cx="800.40" cy="283.57" r="2.7" fill="#00695e"/>
+</g>
+<path d="M812.51 301.00L812.51 307.00" stroke="#456061" stroke-width="1" stroke-linecap="round"/>
+<text x="812.51" y="325.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">Dec 1</text>
+<g><title>2026-12-01 · -61.09 to -55.78</title>
+<path d="M812.51 276.82L812.51 276.14" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="812.51" cy="276.82" r="2.7" fill="#00695e"/>
+<circle cx="812.51" cy="276.14" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-02 · -63.02 to -58.10</title>
+<path d="M824.61 277.07L824.61 276.44" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="824.61" cy="277.07" r="2.7" fill="#00695e"/>
+<circle cx="824.61" cy="276.44" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-03 · -78.42 to -72.46</title>
+<path d="M836.72 279.04L836.72 278.27" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="836.72" cy="279.04" r="2.7" fill="#00695e"/>
+<circle cx="836.72" cy="278.27" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-04 · 61.05 to 152.76</title>
+<path d="M848.83 261.19L848.83 249.45" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="848.83" cy="261.19" r="2.7" fill="#a33920"/>
+<circle cx="848.83" cy="249.45" r="2.7" fill="#a33920"/>
+</g>
+<g><title>2026-12-05 · 1045.07 to 1357.44</title>
+<path d="M860.93 135.23L860.93 95.25" stroke="#a33920" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="860.93" cy="135.23" r="2.7" fill="#a33920"/>
+<circle cx="860.93" cy="95.25" r="2.7" fill="#a33920"/>
+<text x="860.93" y="85.25" fill="#a33920" font-size="16" font-weight="700" text-anchor="middle">Dec 5</text>
+</g>
+<g><title>2026-12-06 · -170.01 to -112.29</title>
+<path d="M873.04 290.76L873.04 283.37" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="873.04" cy="290.76" r="2.7" fill="#00695e"/>
+<circle cx="873.04" cy="283.37" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-07 · -182.15 to -53.29</title>
+<path d="M885.15 292.32L885.15 275.82" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="885.15" cy="292.32" r="2.7" fill="#00695e"/>
+<circle cx="885.15" cy="275.82" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-08 · -202.40 to -117.54</title>
+<path d="M897.25 294.91L897.25 284.05" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="897.25" cy="294.91" r="2.7" fill="#00695e"/>
+<circle cx="897.25" cy="284.05" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-09 · -91.75 to -76.35</title>
+<path d="M909.36 280.74L909.36 278.77" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="909.36" cy="280.74" r="2.7" fill="#00695e"/>
+<circle cx="909.36" cy="278.77" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-10 · -98.42 to -79.27</title>
+<path d="M921.47 281.60L921.47 279.15" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="921.47" cy="281.60" r="2.7" fill="#00695e"/>
+<circle cx="921.47" cy="279.15" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-11 · -149.22 to -108.02</title>
+<path d="M933.57 288.10L933.57 282.83" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="933.57" cy="288.10" r="2.7" fill="#00695e"/>
+<circle cx="933.57" cy="282.83" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-12 · -73.65 to -65.45</title>
+<path d="M945.68 278.43L945.68 277.38" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="945.68" cy="278.43" r="2.7" fill="#00695e"/>
+<circle cx="945.68" cy="277.38" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-13 · -50.37 to -48.32</title>
+<path d="M957.79 275.45L957.79 275.18" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="957.79" cy="275.45" r="2.7" fill="#00695e"/>
+<circle cx="957.79" cy="275.18" r="2.7" fill="#00695e"/>
+</g>
+<g><title>2026-12-14 · -73.54 to -64.07</title>
+<path d="M969.89 278.41L969.89 277.20" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="969.89" cy="278.41" r="2.7" fill="#00695e"/>
+<circle cx="969.89" cy="277.20" r="2.7" fill="#00695e"/>
+</g>
+<path d="M982.00 301.00L982.00 307.00" stroke="#456061" stroke-width="1" stroke-linecap="round"/>
+<text x="982.00" y="325.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">Dec 15</text>
+<g><title>2026-12-15 · -178.55 to -103.89</title>
+<path d="M982.00 291.85L982.00 282.30" stroke="#00695e" stroke-width="4.6" stroke-linecap="round"/>
+<circle cx="982.00" cy="291.85" r="2.7" fill="#00695e"/>
+<circle cx="982.00" cy="282.30" r="2.7" fill="#00695e"/>
+</g>
+<path d="M8.00 342.00L997.00 342.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="8.00" y="369.00" fill="#122e32" font-size="19" font-weight="700" text-anchor="start">76-day mean</text>
+<path d="M320.00 377.00L320.00 451.00" stroke="#456061" stroke-width="1" stroke-linecap="round"/>
+<text x="320.00" y="368.00" fill="#122e32" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<path d="M460.00 377.00L460.00 451.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="460.00" y="368.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">10</text>
+<path d="M600.00 377.00L600.00 451.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="600.00" y="368.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">20</text>
+<path d="M740.00 377.00L740.00 451.00" stroke="#d1dcd7" stroke-width="1" stroke-linecap="round"/>
+<text x="740.00" y="368.00" fill="#456061" font-size="16" font-weight="400" text-anchor="middle">30</text>
+<text x="990.00" y="368.00" fill="#456061" font-size="16" font-weight="400" text-anchor="end">Attainable range</text>
+<text x="8.00" y="403.00" fill="#122e32" font-size="17" font-weight="400" text-anchor="start">One law for all dates</text>
+<path d="M416.18 397.00L610.76 397.00" stroke="#a33920" stroke-width="5" stroke-linecap="round"/>
+<circle cx="416.18" cy="397.00" r="5" fill="#a33920"/>
+<circle cx="610.76" cy="397.00" r="5" fill="#a33920"/>
+<text x="990.00" y="403.00" fill="#a33920" font-size="18" font-weight="700" text-anchor="end">+6.87 to +20.77</text>
+<text x="8.00" y="442.00" fill="#122e32" font-size="17" font-weight="400" text-anchor="start">New law each day</text>
+<path d="M231.00 436.00L795.94 436.00" stroke="#122e32" stroke-width="5" stroke-linecap="round"/>
+<circle cx="231.00" cy="436.00" r="5" fill="#122e32"/>
+<circle cx="795.94" cy="436.00" r="5" fill="#122e32"/>
+<text x="990.00" y="442.00" fill="#122e32" font-size="18" font-weight="700" text-anchor="end">−6.36 to +34.00</text>
+</g></svg>

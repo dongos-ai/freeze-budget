@@ -1,0 +1,498 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="420" viewBox="0 0 1060 420" role="img" aria-labelledby="title desc">
+<title id="title">Expected overrun at fixed start probabilities</title>
+<desc id="desc">Daily results for Tilted at the 1.10 inclusion ceiling. Each vertical line connects the sharp minimum and maximum on one historical date. A dot marks the chronological lottery. Across 76 dates the respective means for minimum, chronological and maximum are 3.49, 33.80 and 67.86 millionths of half-Brier per missed forecast.</desc>
+<rect width="1060" height="420" fill="#fff"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="18.00" y="32.00" text-anchor="start" font-size="27" font-weight="700" fill="#122e32">Expected overrun at fixed start probabilities</text>
+<text x="1042.00" y="31.00" text-anchor="end" font-size="19" font-weight="700" fill="#00695e">Tilted  ·  1.10× ceiling  ·  9 stalls  ·  2026</text>
+<text x="18.00" y="59.00" text-anchor="start" font-size="18" font-weight="400" fill="#476262">Overrun = max(0, loss increase vs Average − 100), in millionths of half-Brier per missed forecast.</text>
+<rect x="421.00" y="78" width="9.68" height="258" fill="#e0ece7"/>
+<rect x="430.68" y="78" width="9.68" height="258" fill="#e0ece7"/>
+<path d="M51 328.00H791" stroke="#d6e2dd" stroke-width="1.35"/>
+<text x="43.00" y="334.00" text-anchor="end" font-size="17" font-weight="400" fill="#476262">0</text>
+<path d="M51 269.18H791" stroke="#d6e2dd" stroke-width="1.35"/>
+<text x="43.00" y="275.18" text-anchor="end" font-size="17" font-weight="400" fill="#476262">40</text>
+<path d="M51 210.35H791" stroke="#d6e2dd" stroke-width="1.35"/>
+<text x="43.00" y="216.35" text-anchor="end" font-size="17" font-weight="400" fill="#476262">80</text>
+<path d="M51 151.53H791" stroke="#d6e2dd" stroke-width="1.35"/>
+<text x="43.00" y="157.53" text-anchor="end" font-size="17" font-weight="400" fill="#476262">120</text>
+<path d="M51 92.71H791" stroke="#d6e2dd" stroke-width="1.35"/>
+<text x="43.00" y="98.71" text-anchor="end" font-size="17" font-weight="400" fill="#476262">160</text>
+<g id="d2026-10-01"><title>2026-10-01 · minimum 3.4341 · chronological 17.4372 · maximum 29.4638</title>
+<path d="M58.00 322.95V284.67" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M54.40 284.67h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M54.40 322.95h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="58.00" cy="302.36" r="2.7" fill="#122e32"/>
+</g>
+<text x="58.00" y="358.00" text-anchor="middle" font-size="17" font-weight="400" fill="#476262">1 Oct</text>
+<g id="d2026-10-02"><title>2026-10-02 · minimum 2.8848 · chronological 20.0117 · maximum 35.8390</title>
+<path d="M67.68 323.76V275.30" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M64.08 275.30h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M64.08 323.76h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="67.68" cy="298.57" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-03"><title>2026-10-03 · minimum 30.7728 · chronological 38.0425 · maximum 49.6661</title>
+<path d="M77.36 282.75V254.96" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M73.76 254.96h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M73.76 282.75h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="77.36" cy="272.06" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-04"><title>2026-10-04 · minimum 13.2618 · chronological 24.5341 · maximum 36.0339</title>
+<path d="M87.04 308.50V275.01" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M83.44 275.01h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M83.44 308.50h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="87.04" cy="291.92" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-05"><title>2026-10-05 · minimum 1.2851 · chronological 28.5687 · maximum 60.0286</title>
+<path d="M96.72 326.11V239.72" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M93.12 239.72h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M93.12 326.11h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="96.72" cy="285.99" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-06"><title>2026-10-06 · minimum 3.9700 · chronological 22.0630 · maximum 37.6660</title>
+<path d="M106.40 322.16V272.61" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M102.80 272.61h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M102.80 322.16h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="106.40" cy="295.55" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-07"><title>2026-10-07 · minimum 15.5679 · chronological 23.9303 · maximum 32.8558</title>
+<path d="M116.08 305.11V279.68" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M112.48 279.68h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M112.48 305.11h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="116.08" cy="292.81" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-08"><title>2026-10-08 · minimum 4.0270 · chronological 22.1737 · maximum 40.1090</title>
+<path d="M125.76 322.08V269.02" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M122.16 269.02h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M122.16 322.08h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="125.76" cy="295.39" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-09"><title>2026-10-09 · minimum 0.1236 · chronological 26.2206 · maximum 48.9328</title>
+<path d="M135.44 327.82V256.04" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M131.84 256.04h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M131.84 327.82h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="135.44" cy="289.44" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-10"><title>2026-10-10 · minimum 11.0769 · chronological 18.6694 · maximum 28.8547</title>
+<path d="M145.12 311.71V285.57" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M141.52 285.57h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M141.52 311.71h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="145.12" cy="300.55" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-11"><title>2026-10-11 · minimum 39.4450 · chronological 42.9651 · maximum 52.4465</title>
+<path d="M154.80 269.99V250.87" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M151.20 250.87h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M151.20 269.99h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="154.80" cy="264.82" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-12"><title>2026-10-12 · minimum 2.5808 · chronological 13.2227 · maximum 21.1223</title>
+<path d="M164.48 324.20V296.94" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M160.88 296.94h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M160.88 324.20h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="164.48" cy="308.55" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-13"><title>2026-10-13 · minimum 1.1648 · chronological 69.1158 · maximum 134.8713</title>
+<path d="M174.16 326.29V129.66" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M170.56 129.66h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M170.56 326.29h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="174.16" cy="226.36" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-14"><title>2026-10-14 · minimum 0.6185 · chronological 21.4253 · maximum 38.0791</title>
+<path d="M183.84 327.09V272.00" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M180.24 272.00h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M180.24 327.09h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="183.84" cy="296.49" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-15"><title>2026-10-15 · minimum 0.5660 · chronological 33.2900 · maximum 75.5142</title>
+<path d="M193.52 327.17V216.95" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M189.92 216.95h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M189.92 327.17h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="193.52" cy="279.04" r="2.7" fill="#122e32"/>
+</g>
+<text x="193.52" y="358.00" text-anchor="middle" font-size="17" font-weight="400" fill="#476262">15 Oct</text>
+<g id="d2026-10-16"><title>2026-10-16 · minimum 0.1432 · chronological 22.3518 · maximum 44.3309</title>
+<path d="M203.20 327.79V262.81" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M199.60 262.81h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M199.60 327.79h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="203.20" cy="295.13" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-17"><title>2026-10-17 · minimum 16.3107 · chronological 22.2807 · maximum 30.0120</title>
+<path d="M212.88 304.01V283.86" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M209.28 283.86h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M209.28 304.01h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="212.88" cy="295.23" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-18"><title>2026-10-18 · minimum 2.8366 · chronological 8.9125 · maximum 13.3801</title>
+<path d="M222.56 323.83V308.32" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M218.96 308.32h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M218.96 323.83h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="222.56" cy="314.89" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-19"><title>2026-10-19 · minimum 0.0939 · chronological 27.9214 · maximum 60.0734</title>
+<path d="M232.24 327.86V239.66" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M228.64 239.66h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M228.64 327.86h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="232.24" cy="286.94" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-20"><title>2026-10-20 · minimum 0.3103 · chronological 41.4509 · maximum 87.1474</title>
+<path d="M241.92 327.54V199.84" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M238.32 199.84h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M238.32 327.54h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="241.92" cy="267.04" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-21"><title>2026-10-21 · minimum 2.9681 · chronological 21.2969 · maximum 40.1146</title>
+<path d="M251.60 323.64V269.01" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M248.00 269.01h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M248.00 323.64h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="251.60" cy="296.68" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-22"><title>2026-10-22 · minimum 0.6009 · chronological 27.0415 · maximum 52.8720</title>
+<path d="M261.28 327.12V250.25" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M257.68 250.25h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M257.68 327.12h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="261.28" cy="288.23" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-23"><title>2026-10-23 · minimum 0.7489 · chronological 32.6869 · maximum 70.1062</title>
+<path d="M270.96 326.90V224.90" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M267.36 224.90h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M267.36 326.90h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="270.96" cy="279.93" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-24"><title>2026-10-24 · minimum 1.2021 · chronological 25.5346 · maximum 47.9846</title>
+<path d="M280.64 326.23V257.43" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M277.04 257.43h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M277.04 326.23h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="280.64" cy="290.45" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-25"><title>2026-10-25 · minimum 9.0838 · chronological 16.1317 · maximum 22.2341</title>
+<path d="M290.32 314.64V295.30" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M286.72 295.30h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M286.72 314.64h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="290.32" cy="304.28" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-26"><title>2026-10-26 · minimum 2.5503 · chronological 66.7395 · maximum 140.9766</title>
+<path d="M300.00 324.25V120.68" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M296.40 120.68h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M296.40 324.25h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="300.00" cy="229.85" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-27"><title>2026-10-27 · minimum 4.9712 · chronological 22.2516 · maximum 39.6166</title>
+<path d="M309.68 320.69V269.74" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M306.08 269.74h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M306.08 320.69h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="309.68" cy="295.28" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-28"><title>2026-10-28 · minimum 4.1385 · chronological 22.2254 · maximum 38.6887</title>
+<path d="M319.36 321.91V271.10" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M315.76 271.10h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M315.76 321.91h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="319.36" cy="295.32" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-29"><title>2026-10-29 · minimum 7.4918 · chronological 24.7072 · maximum 40.4289</title>
+<path d="M329.04 316.98V268.55" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M325.44 268.55h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M325.44 316.98h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="329.04" cy="291.67" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-30"><title>2026-10-30 · minimum 4.5492 · chronological 71.4161 · maximum 137.7645</title>
+<path d="M338.72 321.31V125.41" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M335.12 125.41h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M335.12 321.31h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="338.72" cy="222.98" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-10-31"><title>2026-10-31 · minimum 4.2425 · chronological 16.9865 · maximum 29.5702</title>
+<path d="M348.40 321.76V284.51" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M344.80 284.51h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M344.80 321.76h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="348.40" cy="303.02" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-01"><title>2026-11-01 · minimum 8.7722 · chronological 14.3594 · maximum 19.9912</title>
+<path d="M358.08 315.10V298.60" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M354.48 298.60h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M354.48 315.10h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="358.08" cy="306.88" r="2.7" fill="#122e32"/>
+</g>
+<text x="358.08" y="358.00" text-anchor="middle" font-size="17" font-weight="400" fill="#476262">1 Nov</text>
+<g id="d2026-11-02"><title>2026-11-02 · minimum 0.0495 · chronological 27.0375 · maximum 53.0916</title>
+<path d="M367.76 327.93V249.92" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M364.16 249.92h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M364.16 327.93h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="367.76" cy="288.24" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-03"><title>2026-11-03 · minimum 0.5266 · chronological 23.0747 · maximum 43.9770</title>
+<path d="M377.44 327.23V263.33" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M373.84 263.33h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M373.84 327.23h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="377.44" cy="294.07" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-04"><title>2026-11-04 · minimum 0.9892 · chronological 47.0559 · maximum 106.0879</title>
+<path d="M387.12 326.55V171.99" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M383.52 171.99h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M383.52 326.55h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="387.12" cy="258.80" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-05"><title>2026-11-05 · minimum 1.5496 · chronological 24.7605 · maximum 47.8437</title>
+<path d="M396.80 325.72V257.64" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M393.20 257.64h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M393.20 325.72h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="396.80" cy="291.59" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-06"><title>2026-11-06 · minimum 0.1089 · chronological 62.2221 · maximum 124.9991</title>
+<path d="M406.48 327.84V144.18" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M402.88 144.18h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M402.88 327.84h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="406.48" cy="236.50" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-07"><title>2026-11-07 · minimum 8.3195 · chronological 13.7488 · maximum 18.9983</title>
+<path d="M416.16 315.77V300.06" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M412.56 300.06h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M412.56 315.77h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="416.16" cy="307.78" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-08"><title>2026-11-08 · minimum 16.2518 · chronological 19.0600 · maximum 23.3722</title>
+<path d="M425.84 304.10V293.63" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M422.24 293.63h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M422.24 304.10h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="425.84" cy="299.97" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-09"><title>2026-11-09 · minimum 0.8231 · chronological 80.7927 · maximum 165.8902</title>
+<path d="M435.52 326.79V84.04" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M431.92 84.04h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M431.92 326.79h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="435.52" cy="209.19" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-10"><title>2026-11-10 · minimum 3.8734 · chronological 23.5289 · maximum 42.6579</title>
+<path d="M445.20 322.30V265.27" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M441.60 265.27h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M441.60 322.30h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="445.20" cy="293.40" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-11"><title>2026-11-11 · minimum 2.6984 · chronological 20.0299 · maximum 35.0183</title>
+<path d="M454.88 324.03V276.50" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M451.28 276.50h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M451.28 324.03h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="454.88" cy="298.54" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-12"><title>2026-11-12 · minimum 0.0031 · chronological 26.1692 · maximum 56.0944</title>
+<path d="M464.56 328.00V245.51" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M460.96 245.51h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M460.96 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="464.56" cy="289.52" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-13"><title>2026-11-13 · minimum 0.6728 · chronological 25.6880 · maximum 55.2013</title>
+<path d="M474.24 327.01V246.82" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M470.64 246.82h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M470.64 327.01h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="474.24" cy="290.22" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-14"><title>2026-11-14 · minimum 2.5075 · chronological 25.1419 · maximum 44.4550</title>
+<path d="M483.92 324.31V262.62" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M480.32 262.62h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M480.32 324.31h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="483.92" cy="291.03" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-15"><title>2026-11-15 · minimum 3.1168 · chronological 60.1168 · maximum 127.1506</title>
+<path d="M493.60 323.42V141.01" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M490.00 141.01h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M490.00 323.42h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="493.60" cy="239.59" r="2.7" fill="#122e32"/>
+</g>
+<text x="493.60" y="358.00" text-anchor="middle" font-size="17" font-weight="400" fill="#476262">15 Nov</text>
+<g id="d2026-11-16"><title>2026-11-16 · minimum 1.0561 · chronological 35.4847 · maximum 80.0541</title>
+<path d="M503.28 326.45V210.27" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M499.68 210.27h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M499.68 326.45h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="503.28" cy="275.82" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-17"><title>2026-11-17 · minimum 0.0814 · chronological 29.2904 · maximum 66.7907</title>
+<path d="M512.96 327.88V229.78" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M509.36 229.78h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M509.36 327.88h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="512.96" cy="284.93" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-18"><title>2026-11-18 · minimum 0.4906 · chronological 30.3069 · maximum 62.7709</title>
+<path d="M522.64 327.28V235.69" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M519.04 235.69h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M519.04 327.28h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="522.64" cy="283.43" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-19"><title>2026-11-19 · minimum 0.2994 · chronological 35.3198 · maximum 78.7923</title>
+<path d="M532.32 327.56V212.13" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M528.72 212.13h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M528.72 327.56h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="532.32" cy="276.06" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-20"><title>2026-11-20 · minimum 1.8950 · chronological 31.6190 · maximum 71.0400</title>
+<path d="M542.00 325.21V223.53" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M538.40 223.53h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M538.40 325.21h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="542.00" cy="281.50" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-21"><title>2026-11-21 · minimum 0.1530 · chronological 25.2118 · maximum 51.3166</title>
+<path d="M551.68 327.78V252.53" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M548.08 252.53h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M548.08 327.78h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="551.68" cy="290.92" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-22"><title>2026-11-22 · minimum 0.8446 · chronological 24.3836 · maximum 46.9568</title>
+<path d="M561.36 326.76V258.95" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M557.76 258.95h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M557.76 326.76h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="561.36" cy="292.14" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-23"><title>2026-11-23 · minimum 0.0000 · chronological 48.5195 · maximum 107.5978</title>
+<path d="M571.04 328.00V169.77" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M567.44 169.77h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M567.44 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="571.04" cy="256.65" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-24"><title>2026-11-24 · minimum 0.3825 · chronological 37.8531 · maximum 88.0824</title>
+<path d="M580.72 327.44V198.47" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M577.12 198.47h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M577.12 327.44h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="580.72" cy="272.33" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-25"><title>2026-11-25 · minimum 0.0000 · chronological 37.7839 · maximum 92.1958</title>
+<path d="M590.40 328.00V192.42" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M586.80 192.42h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M586.80 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="590.40" cy="272.44" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-26"><title>2026-11-26 · minimum 0.7360 · chronological 59.2576 · maximum 130.7287</title>
+<path d="M600.08 326.92V135.75" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M596.48 135.75h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M596.48 326.92h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="600.08" cy="240.86" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-27"><title>2026-11-27 · minimum 0.0000 · chronological 28.7969 · maximum 56.2345</title>
+<path d="M609.76 328.00V245.30" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M606.16 245.30h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M606.16 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="609.76" cy="285.65" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-28"><title>2026-11-28 · minimum 7.1007 · chronological 19.4066 · maximum 32.7346</title>
+<path d="M619.44 317.56V279.86" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M615.84 279.86h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M615.84 317.56h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="619.44" cy="299.46" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-29"><title>2026-11-29 · minimum 2.5162 · chronological 10.0292 · maximum 16.3058</title>
+<path d="M629.12 324.30V304.02" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M625.52 304.02h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M625.52 324.30h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="629.12" cy="313.25" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-11-30"><title>2026-11-30 · minimum 2.8228 · chronological 52.7388 · maximum 110.2796</title>
+<path d="M638.80 323.85V165.82" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M635.20 165.82h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M635.20 323.85h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="638.80" cy="250.44" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-01"><title>2026-12-01 · minimum 0.3963 · chronological 30.5446 · maximum 66.7857</title>
+<path d="M648.48 327.42V229.79" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M644.88 229.79h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M644.88 327.42h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="648.48" cy="283.08" r="2.7" fill="#122e32"/>
+</g>
+<text x="648.48" y="358.00" text-anchor="middle" font-size="17" font-weight="400" fill="#476262">1 Dec</text>
+<g id="d2026-12-02"><title>2026-12-02 · minimum 0.3008 · chronological 28.8759 · maximum 61.3273</title>
+<path d="M658.16 327.56V237.81" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M654.56 237.81h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M654.56 327.56h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="658.16" cy="285.54" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-03"><title>2026-12-03 · minimum 0.4703 · chronological 33.2950 · maximum 68.2396</title>
+<path d="M667.84 327.31V227.65" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M664.24 227.65h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M664.24 327.31h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="667.84" cy="279.04" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-04"><title>2026-12-04 · minimum 0.6226 · chronological 60.0101 · maximum 129.5411</title>
+<path d="M677.52 327.08V137.50" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M673.92 137.50h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M673.92 327.08h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="677.52" cy="239.75" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-05"><title>2026-12-05 · minimum 0.0724 · chronological 68.3208 · maximum 130.1825</title>
+<path d="M687.20 327.89V136.56" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M683.60 136.56h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M683.60 327.89h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="687.20" cy="227.53" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-06"><title>2026-12-06 · minimum 0.0000 · chronological 55.1049 · maximum 125.7002</title>
+<path d="M696.88 328.00V143.15" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M693.28 143.15h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M693.28 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="696.88" cy="246.96" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-07"><title>2026-12-07 · minimum 0.0688 · chronological 53.6922 · maximum 115.3218</title>
+<path d="M706.56 327.90V158.41" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M702.96 158.41h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M702.96 327.90h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="706.56" cy="249.04" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-08"><title>2026-12-08 · minimum 1.2557 · chronological 61.3363 · maximum 136.9121</title>
+<path d="M716.24 326.15V126.66" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M712.64 126.66h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M712.64 326.15h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="716.24" cy="237.80" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-09"><title>2026-12-09 · minimum 0.2717 · chronological 39.4151 · maximum 91.2249</title>
+<path d="M725.92 327.60V193.85" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M722.32 193.85h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M722.32 327.60h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="725.92" cy="270.04" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-10"><title>2026-12-10 · minimum 0.0000 · chronological 40.2563 · maximum 95.2697</title>
+<path d="M735.60 328.00V187.90" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M732.00 187.90h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M732.00 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="735.60" cy="268.80" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-11"><title>2026-12-11 · minimum 0.0000 · chronological 56.5408 · maximum 124.5657</title>
+<path d="M745.28 328.00V144.82" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M741.68 144.82h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M741.68 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="745.28" cy="244.85" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-12"><title>2026-12-12 · minimum 0.2575 · chronological 33.7490 · maximum 78.1482</title>
+<path d="M754.96 327.62V213.08" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M751.36 213.08h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M751.36 327.62h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="754.96" cy="278.37" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-13"><title>2026-12-13 · minimum 0.1240 · chronological 26.6305 · maximum 55.2136</title>
+<path d="M764.64 327.82V246.80" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M761.04 246.80h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M761.04 327.82h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="764.64" cy="288.84" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-14"><title>2026-12-14 · minimum 0.0338 · chronological 35.7721 · maximum 79.1563</title>
+<path d="M774.32 327.95V211.59" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M770.72 211.59h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M770.72 327.95h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="774.32" cy="275.39" r="2.7" fill="#122e32"/>
+</g>
+<g id="d2026-12-15"><title>2026-12-15 · minimum 0.0000 · chronological 55.1311 · maximum 125.9046</title>
+<path d="M784.00 328.00V142.85" stroke="#94ada9" stroke-width="2.6"/>
+<path d="M780.40 142.85h7.20" stroke="#a33920" stroke-width="2.65"/>
+<path d="M780.40 328.00h7.20" stroke="#00695e" stroke-width="2.65"/>
+<circle cx="784.00" cy="246.92" r="2.7" fill="#122e32"/>
+</g>
+<text x="784.00" y="358.00" text-anchor="middle" font-size="17" font-weight="400" fill="#476262">15 Dec</text>
+<text x="430.68" y="358.00" text-anchor="middle" font-size="16" font-weight="700" fill="#00695e">8–9 Nov</text>
+<path d="M821 79V357" stroke="#d6e2dd" stroke-width="1.5"/>
+<text x="846.00" y="100.00" text-anchor="start" font-size="20" font-weight="700" fill="#122e32">Mean of 76 dates</text>
+<path d="M846.00 133.00h16.00" stroke="#a33920" stroke-width="2.65"/>
+<text x="874.00" y="139.00" text-anchor="start" font-size="18" font-weight="700" fill="#a33920">Sharp maximum</text>
+<text x="874.00" y="174.00" text-anchor="start" font-size="32" font-weight="700" fill="#a33920">67.86</text>
+<circle cx="854.00" cy="214.00" r="4.8" fill="#122e32"/>
+<text x="874.00" y="220.00" text-anchor="start" font-size="18" font-weight="700" fill="#122e32">Chronological</text>
+<text x="874.00" y="255.00" text-anchor="start" font-size="32" font-weight="700" fill="#122e32">33.80</text>
+<path d="M846.00 295.00h16.00" stroke="#00695e" stroke-width="2.65"/>
+<text x="874.00" y="301.00" text-anchor="start" font-size="18" font-weight="700" fill="#00695e">Sharp minimum</text>
+<text x="874.00" y="336.00" text-anchor="start" font-size="32" font-weight="700" fill="#00695e">3.49</text>
+<path d="M18 376H1042" stroke="#d6e2dd" stroke-width="1.5"/>
+<text x="265" y="405" font-size="19" font-weight="700" fill="#122e32" text-anchor="middle">Narrowest range on 8 Nov<tspan dx="16" fill="#00695e">16.25–23.37</tspan></text>
+<text x="795" y="405" font-size="19" font-weight="700" fill="#122e32" text-anchor="middle">Widest range on 9 Nov<tspan dx="16" fill="#00695e">0.82–165.89</tspan></text>
+</g></svg>

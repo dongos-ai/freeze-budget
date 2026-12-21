@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="454" viewBox="0 0 1000 454" role="img" aria-labelledby="title desc">
+<title id="title">Regret clears the target. Uniform loss exceeds its cap.</title>
+<desc id="desc">Compared with Average, Envelope lowers worst regret at nine stalls on both samples. The upper confidence bounds on extra loss for uniform starts exceed 0.0001 on both samples.</desc>
+<rect width="1000" height="454" fill="#fafbf7"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<path d="M28.00 30 L56.00 30" stroke="#00695c" stroke-width="4"/>
+<text x="68" y="35" fill="#00695c" font-size="15" font-weight="700" text-anchor="start">BTCUSDT    /    ENVELOPE VS AVERAGE    /    1% MISSED UPDATES</text>
+<text x="28" y="82" fill="#112f34" font-size="35" font-weight="700" text-anchor="start">Lower worst-case regret, higher average loss</text>
+<text x="28" y="114" fill="#486265" font-size="19" font-weight="400" text-anchor="start">Half-Brier per missed forecast. Each dashed line marks a decision threshold.</text>
+<path d="M28.00 137 L972.00 137" stroke="#cfdad6" stroke-width="1"/>
+<path d="M553.00 155 L553.00 374" stroke="#cfdad6" stroke-width="1"/>
+<text x="28" y="247" fill="#112f34" font-size="20" font-weight="700" text-anchor="start">Paired</text>
+<text x="28" y="270" fill="#486265" font-size="16" font-weight="400" text-anchor="start">213 dates</text>
+<text x="28" y="325" fill="#112f34" font-size="20" font-weight="700" text-anchor="start">Later Bybit</text>
+<text x="28" y="348" fill="#486265" font-size="16" font-weight="400" text-anchor="start">365 dates</text>
+<text x="165" y="171" fill="#00695c" font-size="22" font-weight="700" text-anchor="start">Worst regret saved</text>
+<text x="165" y="197" fill="#486265" font-size="17" font-weight="400" text-anchor="start">Lower bound &gt; 0.005</text>
+<path d="M165.00 214 L165.00 352" stroke="#cfdad6" stroke-width="1"/>
+<text x="165" y="374" fill="#486265" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<path d="M297.00 214 L297.00 352" stroke="#cfdad6" stroke-width="1"/>
+<text x="297" y="374" fill="#486265" font-size="15" font-weight="400" text-anchor="middle">0.02</text>
+<path d="M429.00 214 L429.00 352" stroke="#cfdad6" stroke-width="1"/>
+<text x="429" y="374" fill="#486265" font-size="15" font-weight="400" text-anchor="middle">0.04</text>
+<path d="M198.00 214 L198.00 352" stroke="#112f34" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M329.59 249 L383.22 249" stroke="#00695c" stroke-width="4"/>
+<path d="M329.59 241 L329.59 257" stroke="#00695c" stroke-width="2"/>
+<path d="M383.22 241 L383.22 257" stroke="#00695c" stroke-width="2"/>
+<circle cx="356.29" cy="249" r="7" fill="#00695c"/>
+<text x="446" y="255" fill="#00695c" font-size="18" font-weight="700" text-anchor="start">+0.028984</text>
+<path d="M386.55 327 L423.55 327" stroke="#00695c" stroke-width="4"/>
+<path d="M386.55 319 L386.55 335" stroke="#00695c" stroke-width="2"/>
+<path d="M423.55 319 L423.55 335" stroke="#00695c" stroke-width="2"/>
+<circle cx="405.48" cy="327" r="7" fill="#00695c"/>
+<text x="446" y="333" fill="#00695c" font-size="18" font-weight="700" text-anchor="start">+0.036437</text>
+<text x="584" y="171" fill="#a3381a" font-size="22" font-weight="700" text-anchor="start">Extra loss at uniform starts</text>
+<text x="584" y="197" fill="#486265" font-size="17" font-weight="400" text-anchor="start">Upper bound ≤ 0.0001</text>
+<path d="M584.00 214 L584.00 352" stroke="#cfdad6" stroke-width="1"/>
+<text x="584" y="374" fill="#486265" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<path d="M718.50 214 L718.50 352" stroke="#cfdad6" stroke-width="1"/>
+<text x="718.5" y="374" fill="#486265" font-size="15" font-weight="400" text-anchor="middle">0.0015</text>
+<path d="M853.00 214 L853.00 352" stroke="#cfdad6" stroke-width="1"/>
+<text x="853" y="374" fill="#486265" font-size="15" font-weight="400" text-anchor="middle">0.003</text>
+<path d="M592.97 214 L592.97 352" stroke="#112f34" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M601.84 249 L651.33 249" stroke="#a3381a" stroke-width="4"/>
+<path d="M601.84 241 L601.84 257" stroke="#a3381a" stroke-width="2"/>
+<path d="M651.33 241 L651.33 257" stroke="#a3381a" stroke-width="2"/>
+<circle cx="624.45" cy="249" r="7" fill="#a3381a"/>
+<text x="870" y="255" fill="#a3381a" font-size="18" font-weight="700" text-anchor="start">+0.000451</text>
+<path d="M751.68 327 L831.65 327" stroke="#a3381a" stroke-width="4"/>
+<path d="M751.68 319 L751.68 335" stroke="#a3381a" stroke-width="2"/>
+<path d="M831.65 319 L831.65 335" stroke="#a3381a" stroke-width="2"/>
+<circle cx="789.90" cy="327" r="7" fill="#a3381a"/>
+<text x="870" y="333" fill="#a3381a" font-size="18" font-weight="700" text-anchor="start">+0.002296</text>
+<path d="M28.00 395 L972.00 395" stroke="#cfdad6" stroke-width="1"/>
+<text x="28" y="429" fill="#112f34" font-size="17" font-weight="700" text-anchor="start">Mean and 95% interval</text>
+<text x="231" y="429" fill="#486265" font-size="17" font-weight="400" text-anchor="start">14-day calendar blocks   /   Paired dates average Binance and Bybit equally.</text>
+</g></svg>

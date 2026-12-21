@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1000 390" aria-labelledby="ttl desc">
+<title id="ttl">A third lottery beats the simple mix on November 8</title>
+<desc id="desc">At 58.5 expected breaches per 3,270 the original mixture costs 17.84 and the optimum costs 17.26 millionths of half-Brier per miss.</desc>
+<rect width="1000" height="390" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="8" y="26" font-size="22" fill="#132f31" font-weight="700" text-anchor="start">Expected overrun per miss</text>
+<text x="625" y="26" font-size="19" fill="#405f60" font-weight="400" text-anchor="end">millionths of half-Brier</text>
+<text x="40" y="322" font-size="19" fill="#405f60" font-weight="400" text-anchor="end">16</text>
+<path d="M52.000 316.000L620.000 316.000" stroke="#c3d3cf" stroke-width="1" stroke-dasharray="none"/>
+<text x="40" y="248" font-size="19" fill="#405f60" font-weight="400" text-anchor="end">17</text>
+<path d="M52.000 242.000L620.000 242.000" stroke="#c3d3cf" stroke-width="1" stroke-dasharray="none"/>
+<text x="40" y="174" font-size="19" fill="#405f60" font-weight="400" text-anchor="end">18</text>
+<path d="M52.000 168.000L620.000 168.000" stroke="#c3d3cf" stroke-width="1" stroke-dasharray="none"/>
+<text x="40" y="100" font-size="19" fill="#405f60" font-weight="400" text-anchor="end">19</text>
+<path d="M52.000 94.000L620.000 94.000" stroke="#c3d3cf" stroke-width="1" stroke-dasharray="none"/>
+<path d="M52.0000 147.0365 L59.8889 149.1455 L67.7778 151.2542 L75.6667 153.3613 L83.5556 155.4683 L91.4444 157.5751 L97.0794 159.0798 L106.0952 161.4863 L115.1111 163.8928 L123.0000 165.9977 L130.8889 168.1025 L138.7778 170.2062 L142.1587 171.1076 L151.1746 173.5108 L157.1852 175.1129 L167.7037 177.9164 L178.2222 180.7187 L185.2346 182.5855 L186.1111 182.8187 L194.0000 184.9175 L201.8889 187.0155 L209.7778 189.1132 L217.6667 191.2106 L225.5556 193.3080 L233.4444 195.4052 L241.3333 197.5022 L248.3457 199.3655 L255.3580 201.2286 L262.3704 203.0908 L269.3827 204.9528 L276.3951 206.8145 L283.4074 208.6760 L290.4198 210.5372 L297.4321 212.3983 L304.4444 214.2592 L311.4568 216.1200 L318.4691 217.9806 L325.4815 219.8408 L332.4938 221.7003 L339.5062 223.5596 L346.5185 225.4182 L353.5309 227.2760 L360.5432 229.1338 L367.5556 230.9913 L374.5679 232.8477 L381.5802 234.7036 L388.5926 236.5594 L395.6049 238.4150 L402.6173 240.2702 L409.6296 242.1253 L416.6420 243.9798 L423.6543 245.8342 L430.6667 247.6875 L437.6790 249.5394 L444.6914 251.3913 L451.7037 253.2426 L458.7160 255.0933 L465.7284 256.9431 L472.7407 258.7928 L479.7531 260.6424 L486.7654 262.4917 L493.7778 264.3386 L500.7901 266.1835 L507.8025 268.0279 L514.8148 269.8719 L521.8272 271.7152 L528.8395 273.5582 L535.8519 275.4009 L542.8642 277.2430 L549.8765 279.0796 L556.8889 280.9122 L563.9012 282.7440 L570.9136 284.5753 L577.9259 286.4054 L584.9383 288.2343 L591.9506 290.0621 L598.9630 291.8890 L620.0000 297.3660 L52.0 62.97009444901619Z" fill="#c3ebd6" fill-opacity=".77"/>
+<path d="M52.000 62.970L620.000 297.366" stroke="#a33920" stroke-width="3.5" stroke-dasharray="9 6"/>
+<path d="M52.0000 147.0365 L59.8889 149.1455 L67.7778 151.2542 L75.6667 153.3613 L83.5556 155.4683 L91.4444 157.5751 L97.0794 159.0798 L106.0952 161.4863 L115.1111 163.8928 L123.0000 165.9977 L130.8889 168.1025 L138.7778 170.2062 L142.1587 171.1076 L151.1746 173.5108 L157.1852 175.1129 L167.7037 177.9164 L178.2222 180.7187 L185.2346 182.5855 L186.1111 182.8187 L194.0000 184.9175 L201.8889 187.0155 L209.7778 189.1132 L217.6667 191.2106 L225.5556 193.3080 L233.4444 195.4052 L241.3333 197.5022 L248.3457 199.3655 L255.3580 201.2286 L262.3704 203.0908 L269.3827 204.9528 L276.3951 206.8145 L283.4074 208.6760 L290.4198 210.5372 L297.4321 212.3983 L304.4444 214.2592 L311.4568 216.1200 L318.4691 217.9806 L325.4815 219.8408 L332.4938 221.7003 L339.5062 223.5596 L346.5185 225.4182 L353.5309 227.2760 L360.5432 229.1338 L367.5556 230.9913 L374.5679 232.8477 L381.5802 234.7036 L388.5926 236.5594 L395.6049 238.4150 L402.6173 240.2702 L409.6296 242.1253 L416.6420 243.9798 L423.6543 245.8342 L430.6667 247.6875 L437.6790 249.5394 L444.6914 251.3913 L451.7037 253.2426 L458.7160 255.0933 L465.7284 256.9431 L472.7407 258.7928 L479.7531 260.6424 L486.7654 262.4917 L493.7778 264.3386 L500.7901 266.1835 L507.8025 268.0279 L514.8148 269.8719 L521.8272 271.7152 L528.8395 273.5582 L535.8519 275.4009 L542.8642 277.2430 L549.8765 279.0796 L556.8889 280.9122 L563.9012 282.7440 L570.9136 284.5753 L577.9259 286.4054 L584.9383 288.2343 L591.9506 290.0621 L598.9630 291.8890 L620.0000 297.3660" stroke="#00695e" fill="none" stroke-width="4" stroke-linejoin="round"/>
+<path d="M336.000 316.000L336.000 180.168" stroke="#405f60" stroke-width="1.5" stroke-dasharray="3 5"/>
+<path d="M336.000 222.630L336.000 180.168" stroke="#132f31" stroke-width="2.5" stroke-dasharray="none"/>
+<circle cx="336.0" cy="222.62993500646908" r="7" fill="#00695e" stroke="white" stroke-width="2"/>
+<circle cx="336.0" cy="180.16807069826126" r="7" fill="#a33920" stroke="white" stroke-width="2"/>
+<text x="56" y="50.97009444901619" font-size="19" fill="#a33920" font-weight="700" text-anchor="start">19.42</text>
+<text x="54" y="179.03649624789216" font-size="19" fill="#00695e" font-weight="700" text-anchor="start">18.28</text>
+<text x="352.0" y="175.16807069826126" font-size="19" fill="#a33920" font-weight="700" text-anchor="start">Original mix</text>
+<text x="321.0" y="249.62993500646908" font-size="19" fill="#00695e" font-weight="700" text-anchor="end">Minimum</text>
+<text x="52.0" y="342" font-size="19" fill="#405f60" font-weight="400" text-anchor="middle">18</text>
+<text x="178.22222222222223" y="342" font-size="19" fill="#405f60" font-weight="400" text-anchor="middle">36</text>
+<text x="336.0" y="342" font-size="19" fill="#405f60" font-weight="700" text-anchor="middle">58.5</text>
+<text x="493.77777777777777" y="342" font-size="19" fill="#405f60" font-weight="400" text-anchor="middle">81</text>
+<text x="620.0" y="342" font-size="19" fill="#405f60" font-weight="400" text-anchor="middle">99</text>
+<text x="335" y="379" font-size="19" fill="#132f31" font-weight="700" text-anchor="middle">Expected breaches per 3,270 draws</text>
+<rect x="670" y="7" width="323" height="376" fill="#f1f6f2" rx="5"/>
+<text x="694" y="47" font-size="24" fill="#132f31" font-weight="700" text-anchor="start">At 58.5 breaches</text>
+<text x="694" y="78" font-size="19" fill="#405f60" font-weight="400" text-anchor="start">Same probability in each law</text>
+<text x="694" y="118" font-size="19" fill="#a33920" font-weight="700" text-anchor="start">Half A and half B</text>
+<text x="694" y="164" font-size="43" fill="#a33920" font-weight="400" text-anchor="start">17.84</text>
+<text x="694" y="207" font-size="19" fill="#00695e" font-weight="700" text-anchor="start">Certified minimum</text>
+<text x="694" y="254" font-size="43" fill="#00695e" font-weight="400" text-anchor="start">17.26</text>
+<path d="M694.000 277.000L963.000 277.000" stroke="#405f60" stroke-width="1" stroke-dasharray="none"/>
+<text x="694" y="319" font-size="29" fill="#00695e" font-weight="700" text-anchor="start">3.22% lower</text>
+<text x="694" y="354" font-size="19" fill="#405f60" font-weight="400" text-anchor="start">with the same stall odds</text>
+</g></svg>

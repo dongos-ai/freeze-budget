@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="474" viewBox="0 0 1060 474" role="img" aria-labelledby="title desc">
+<title id="title">A larger table can raise the minimum breach rate</title><desc id="desc">Log scale. The gap is measured from the proved lower bound for arbitrary lotteries. Each date has the same weight. The rust dots require the exact width. The green steps allow any one common width up to that limit. Of widths 1 to 32, width 27 is best at 0.320832663% mean breach probability.</desc>
+<rect width="1060" height="474" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="22">
+<text x="18" y="36" text-anchor="start" fill="#122e32" font-size="31" font-weight="700">A larger table can raise the minimum breach rate</text>
+<text x="1040" y="35" text-anchor="end" fill="#425e60" font-size="22" font-weight="700">76 BTC dates</text>
+<text x="18" y="70" text-anchor="start" fill="#122e32" font-size="22" font-weight="400">Extra breaches per million draws above the unrestricted lower bound (≈0.32079012%).</text>
+<path d="M18 105h50" stroke="#a33920" stroke-width="3"/><circle cx="43" cy="105" r="6" fill="#a33920"/><path d="M325 99h25v12h25" stroke="#00695e" stroke-width="5" fill="none"/>
+<text x="80" y="112" text-anchor="start" fill="#a33920" font-size="22" font-weight="700">Width exactly q</text>
+<text x="389" y="112" text-anchor="start" fill="#00695e" font-size="22" font-weight="700">Best common width ≤ q</text>
+<text x="1040" y="112" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">Log scale · lower is better</text>
+<rect x="64" y="135" width="960" height="268" fill="#faf8f1"/>
+<path d="M64 143H1024" stroke="#cad6d3" stroke-width="1.4"/>
+<text x="55" y="150" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">16</text>
+<path d="M64 185H1024" stroke="#cad6d3" stroke-width="1.4"/>
+<text x="55" y="192" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">8</text>
+<path d="M64 227H1024" stroke="#cad6d3" stroke-width="1.4"/>
+<text x="55" y="234" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">4</text>
+<path d="M64 269H1024" stroke="#cad6d3" stroke-width="1.4"/>
+<text x="55" y="276" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">2</text>
+<path d="M64 311H1024" stroke="#cad6d3" stroke-width="1.4"/>
+<text x="55" y="318" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">1</text>
+<path d="M64 353H1024" stroke="#cad6d3" stroke-width="1.4"/>
+<text x="55" y="360" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">0.5</text>
+<path d="M64 395H1024" stroke="#cad6d3" stroke-width="1.4"/>
+<text x="55" y="402" text-anchor="end" fill="#425e60" font-size="22" font-weight="400">0.25</text>
+<path id="cap" d="M79 146.190H109V191.961H139V242.290H169H199H229V257.018H259V270.278H289H319V294.197H349H379H409H439H469V305.444H499H529H559V352.483H589H619H649H679H709H739H769H799H829H859V362.792H889H919H949H979H1009" fill="none" stroke="#00695e" stroke-width="5" stroke-linejoin="round"/><polyline id="fixed" points="79,146.190 109,191.961 139,242.290 169,212.044 199,228.337 229,257.018 259,270.278 289,242.290 319,294.197 349,286.496 379,280.850 409,289.271 439,284.043 469,305.444 499,286.496 529,305.444 559,352.483 589,319.266 619,326.183 649,333.165 679,323.872 709,330.051 739,322.028 769,327.573 799,333.165 829,325.552 859,362.792 889,335.729 919,356.538 949,346.186 979,351.572 1009,342.659" fill="none" stroke="#a33920" stroke-width="3" stroke-linejoin="round"/>
+<path d="M859 207V362.792" stroke="#00695e" stroke-width="2" stroke-dasharray="5 5"/><circle cx="859" cy="362.792" r="11" stroke="#00695e" stroke-width="3" fill="white"/>
+<circle id="q1" cx="79" cy="146.190" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 1 · 15.17940 extra breaches per million</title></circle>
+<circle id="q2" cx="109" cy="191.961" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 2 · 7.13176 extra breaches per million</title></circle>
+<circle id="q3" cx="139" cy="242.290" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 3 · 3.10793 extra breaches per million</title></circle>
+<circle id="q4" cx="169" cy="212.044" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 4 · 5.11984 extra breaches per million</title></circle>
+<circle id="q5" cx="199" cy="228.337" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 5 · 3.91270 extra breaches per million</title></circle>
+<circle id="q6" cx="229" cy="257.018" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 6 · 2.43730 extra breaches per million</title></circle>
+<circle id="q7" cx="259" cy="270.278" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 7 · 1.95827 extra breaches per million</title></circle>
+<circle id="q8" cx="289" cy="242.290" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 8 · 3.10793 extra breaches per million</title></circle>
+<circle id="q9" cx="319" cy="294.197" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 9 · 1.31957 extra breaches per million</title></circle>
+<circle id="q10" cx="349" cy="286.496" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 10 · 1.49841 extra breaches per million</title></circle>
+<circle id="q11" cx="379" cy="280.850" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 11 · 1.64473 extra breaches per million</title></circle>
+<circle id="q12" cx="409" cy="289.271" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 12 · 1.43134 extra breaches per million</title></circle>
+<circle id="q13" cx="439" cy="284.043" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 13 · 1.56031 extra breaches per million</title></circle>
+<circle id="q14" cx="469" cy="305.444" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 14 · 1.09602 extra breaches per million</title></circle>
+<circle id="q15" cx="499" cy="286.496" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 15 · 1.49841 extra breaches per million</title></circle>
+<circle id="q16" cx="529" cy="305.444" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 16 · 1.09602 extra breaches per million</title></circle>
+<circle id="q17" cx="559" cy="352.483" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 17 · 0.50429 extra breaches per million</title></circle>
+<circle id="q18" cx="589" cy="319.266" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 18 · 0.87248 extra breaches per million</title></circle>
+<circle id="q19" cx="619" cy="326.183" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 19 · 0.77835 extra breaches per million</title></circle>
+<circle id="q20" cx="649" cy="333.165" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 20 · 0.69364 extra breaches per million</title></circle>
+<circle id="q21" cx="679" cy="323.872" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 21 · 0.80861 extra breaches per million</title></circle>
+<circle id="q22" cx="709" cy="330.051" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 22 · 0.73022 extra breaches per million</title></circle>
+<circle id="q23" cx="739" cy="322.028" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 23 · 0.83360 extra breaches per million</title></circle>
+<circle id="q24" cx="769" cy="327.573" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 24 · 0.76071 extra breaches per million</title></circle>
+<circle id="q25" cx="799" cy="333.165" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 25 · 0.69364 extra breaches per million</title></circle>
+<circle id="q26" cx="829" cy="325.552" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 26 · 0.78650 extra breaches per million</title></circle>
+<circle id="q27" cx="859" cy="362.792" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 27 · 0.42539 extra breaches per million</title></circle>
+<circle id="q28" cx="889" cy="335.729" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 28 · 0.66490 extra breaches per million</title></circle>
+<circle id="q29" cx="919" cy="356.538" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 29 · 0.47164 extra breaches per million</title></circle>
+<circle id="q30" cx="949" cy="346.186" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 30 · 0.55951 extra breaches per million</title></circle>
+<circle id="q31" cx="979" cy="351.572" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 31 · 0.51192 extra breaches per million</title></circle>
+<circle id="q32" cx="1009" cy="342.659" r="5.5" fill="#a33920" stroke="white" stroke-width="1.5"><title>Width 32 · 0.59305 extra breaches per million</title></circle>
+<rect x="669" y="146" width="346" height="60" fill="#faf8f1"/>
+<text x="842" y="169" text-anchor="middle" fill="#00695e" font-size="22" font-weight="700">Best at q = 27 · 88,290 tickets</text>
+<text x="842" y="197" text-anchor="middle" fill="#122e32" font-size="22" font-weight="400">0.425 extra per million</text>
+<text x="79" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">1</text>
+<text x="169" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">4</text>
+<text x="289" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">8</text>
+<text x="409" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">12</text>
+<text x="529" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">16</text>
+<text x="649" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">20</text>
+<text x="769" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">24</text>
+<text x="1009" y="429" text-anchor="middle" fill="#425e60" font-size="22" font-weight="400">32</text>
+<text x="859" y="429" text-anchor="middle" fill="#00695e" font-size="22" font-weight="700">27</text>
+<text x="540" y="462" text-anchor="middle" fill="#122e32" font-size="22" font-weight="400">At width q each date has 3,270 × q equally likely tickets.</text>
+</g></svg>

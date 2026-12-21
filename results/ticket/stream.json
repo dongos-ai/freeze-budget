@@ -1,0 +1,14 @@
+{
+  "sessions": 18,
+  "rows": 64746,
+  "repetitions": 20,
+  "calls_per_pass": 1294920,
+  "account_bytes": 1280,
+  "state_bytes": 1264,
+  "clock_pair_p50_ns": 20,
+  "p50_ns": 110,
+  "p99_ns": 131,
+  "throughput_ns": 113290502,
+  "calls_per_second": 11430084,
+  "level_sum": 5005862420
+}

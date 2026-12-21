@@ -1,0 +1,38 @@
+{
+  "1000000007": {
+    "width": 1000000007,
+    "rows": 3270000022890,
+    "distinct": 1027,
+    "breaches": 21877615609,
+    "lower_count": 21877615546,
+    "proven_optimal": false,
+    "method": "floor and repack",
+    "repacked": 285,
+    "probability": "21877615609/3270000022890",
+    "excess_over_unrestricted": "333233907727247393/17263842734648589096611835600"
+  },
+  "5279462573028040": {
+    "width": 5279462573028040,
+    "rows": 17263842613801690800,
+    "distinct": 742,
+    "breaches": 115502051653061281,
+    "lower_count": 115502051653061281,
+    "proven_optimal": true,
+    "method": "exact join",
+    "repacked": 0,
+    "probability": "115502051653061281/17263842613801690800",
+    "excess_over_unrestricted": "0"
+  },
+  "5279462573028041": {
+    "width": 5279462573028041,
+    "rows": 17263842613801694070,
+    "distinct": 790,
+    "breaches": 115502051653061303,
+    "lower_count": 115502051653061303,
+    "proven_optimal": true,
+    "method": "exact join",
+    "repacked": 0,
+    "probability": "115502051653061303/17263842613801694070",
+    "excess_over_unrestricted": "215374984518533/30381270315404205077817347203907600"
+  }
+}

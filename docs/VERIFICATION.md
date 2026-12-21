@@ -1,4 +1,8 @@
-# Verification record
+# Deribit study verification record
+
+This record covers the [first study](../FIRST-STUDY.md) on Deribit. The date, timing, file count and test count below refer to that reconstruction only. The later Binance and Bybit experiments use different quotes and timing assumptions.
+
+For the [current evidence checks](CHECKS.md), run `python -B -S verify_all.py` from the repository root with Python 3.10 or newer. It includes the original `verify.py`. Add `--exact` to check all recorded choices for [Ticket, delayed settlement and the hindsight ceiling](CHECKS.md#nine-stall-safety-and-the-hindsight-ceiling) and [the paired clocks](CHECKS.md#one-bin-earlier-with-a-common-benchmark). The [source replay](CHECKS.md#linux-setup-and-reconstruction) is separate.
 
 ## Reconstruction
 
@@ -13,13 +17,13 @@ The run rebuilt the grids, forecasts, convex blends, stress tests, uncertainty e
 | Median full current availability, current first | 1.96 µs | 1.92 µs |
 | Largest discrepancy from scikit-learn | 4.44 × 10⁻¹⁶ | 4.44 × 10⁻¹⁶ |
 
-The quoted times for the whole study assume locally cached inputs. A fresh download needs extra time. The timed solver is a scheduling primitive. The timed forecast kernel starts at a ready feature vector. Neither benchmark measures a live trading system.
+The quoted times for the Deribit study assume locally cached inputs. A fresh download needs extra time. The timed solver is a scheduling primitive. The timed forecast kernel starts at a ready feature vector. Neither benchmark measures a live trading system.
 
 ## Fast independent checks
 
-Run `python demo.py` to try the synthetic counterexample and reconstruct the daily comparison. With a compiled Linux build and NumPy, the demonstration also verifies a C++ schedule. Run `python verify.py` with just the standard library to reconcile the archived comparison, paired effects, leave-one-out ranges, training gaps, timing totals and all 36 deadline decompositions. Both portable commands were exercised under native Windows. Full recomputation of the bootstrap intervals and schedules requires the pinned environment and data.
+Run `python demo.py` to try the synthetic counterexample and reconstruct the daily comparison. With a compiled Linux build and NumPy, the demonstration also verifies a C++ schedule. Run `python verify.py` with just the standard library to reconcile the archived comparison, paired effects, leave-one-out ranges, training gaps, timing totals and all 36 deadline decompositions. Both portable commands were exercised under native Windows. Recomputing the original Deribit bootstrap intervals and schedules requires the pinned environment and data. The later [calendar checker](../verify_calendar.py) covers the BTC Envelope, Guarded and Tilted experiments.
 
-After setup, `make test` runs 15 tests. The same suite passed a separate build with GCC undefined-behavior checks and standard library assertions via `python scripts/check_native.py`. The suite includes 560 generated small instances checked by enumeration, zero-cost ties, a forced negative marginal, schedule tampering, invalid inputs, receipt boundaries, data corruption, causal feature and pressure tests, LP bounds, gradient checks and deadline edge cases. The pricing path can return an explicit arithmetic-range error on pathological cost scales rather than proceed with an unsafe integer bound.
+At the time of the original study, `make test` ran 15 tests. The same suite passed a separate build with GCC undefined-behavior checks and standard library assertions via `python scripts/check_native.py`. The suite includes 560 generated small instances checked by enumeration, zero-cost ties, a forced negative marginal, schedule tampering, invalid inputs, receipt boundaries, data corruption, causal feature and pressure tests, LP bounds, gradient checks and deadline edge cases. The pricing path can return an explicit arithmetic-range error on pathological cost scales rather than proceed with an unsafe integer bound.
 
 The real-tape pipeline checks the first hour of each input against an independent Python resampler, records the actual number of compared rows and validates all decompressed checksums. The BTC primary comparison checks the selected comparator's priced bound separately in Python. The raw quote records, placements and fitted parameters remain outside this repository. [Source and reuse terms](DATA.md)
 

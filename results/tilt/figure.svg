@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="526" viewBox="0 0 1080 526" role="img" aria-labelledby="title desc">
+<title id="title">Which nine stalls count?</title>
+<desc id="desc">Dates above the expected loss limit under six inclusion caps, beside the nine-stall regret saved by each policy against Average.</desc>
+<rect width="1080" height="526" fill="#fbfbf6"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="28" y="32" font-size="15" fill="#006d60" font-weight="700" text-anchor="start">BYBIT BTCUSDT    /    NINE STALLS    /    PLACEMENT SENSITIVITY</text>
+<text x="28" y="77" font-size="35" fill="#102e30" font-weight="700" text-anchor="start">What if a start can be 10% more likely?</text>
+<text x="28" y="110" font-size="18" fill="#496463" font-weight="400" text-anchor="start">The worst 1.10× distribution drops the 327 most favorable starts and gives equal inclusion to the other 3,270.</text>
+<path d="M28 132L1052 132" stroke="#c4d4cd" stroke-width="1"/>
+<path d="M608 151L608 456" stroke="#c4d4cd" stroke-width="1"/>
+<text x="28" y="168" font-size="23" fill="#102e30" font-weight="700" text-anchor="start">Dates over the loss limit</text>
+<text x="28" y="195" font-size="16" fill="#496463" font-weight="400" text-anchor="start">Worst expected excess above 0.0001 at each cap</text>
+<text x="637" y="168" font-size="23" fill="#102e30" font-weight="700" text-anchor="start">Regret saved against Average</text>
+<text x="637" y="195" font-size="16" fill="#496463" font-weight="400" text-anchor="start">Mean and 95% interval in half-Brier per miss</text>
+<text x="162" y="230" font-size="16" fill="#496463" font-weight="700" text-anchor="middle">1.00×</text>
+<text x="238" y="230" font-size="16" fill="#496463" font-weight="700" text-anchor="middle">1.01×</text>
+<text x="314" y="230" font-size="16" fill="#496463" font-weight="700" text-anchor="middle">1.05×</text>
+<rect x="354" y="207" width="72" height="246" rx="4" fill="none" stroke="#102e30" stroke-width="2"/>
+<text x="390" y="230" font-size="16" fill="#102e30" font-weight="700" text-anchor="middle">1.10×</text>
+<text x="466" y="230" font-size="16" fill="#496463" font-weight="700" text-anchor="middle">1.25×</text>
+<text x="542" y="230" font-size="16" fill="#496463" font-weight="700" text-anchor="middle">2.00×</text>
+<path d="M646.0 242L646.0 344" stroke="#c4d4cd" stroke-width="1"/>
+<path d="M646.0 380L646.0 452" stroke="#c4d4cd" stroke-width="1"/>
+<path d="M814.52 242L814.52 344" stroke="#a33d24" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="646.0" y="230" font-size="15" fill="#496463" font-weight="400" text-anchor="middle">0</text>
+<text x="814.52" y="230" font-size="16" fill="#a33d24" font-weight="700" text-anchor="middle">0.005</text>
+<text x="28" y="261" font-size="16" fill="#496463" font-weight="700" text-anchor="start">Primary / Oct–Dec 2026 / 76/76 dates</text>
+<text x="28" y="297" font-size="17" fill="#102e30" font-weight="700" text-anchor="start">Guarded</text>
+<rect x="130" y="274" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="162" y="297" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="206" y="274" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="238" y="297" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">72</text>
+<rect x="282" y="274" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="314" y="297" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">76</text>
+<rect x="358" y="274" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="390" y="297" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">76</text>
+<rect x="434" y="274" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="466" y="297" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">76</text>
+<rect x="510" y="274" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="542" y="297" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">76</text>
+<path d="M776.84 290L896.56 290" stroke="#102e30" stroke-width="3"/>
+<path d="M776.84 284L776.84 296" stroke="#102e30" stroke-width="2"/>
+<path d="M896.56 284L896.56 296" stroke="#102e30" stroke-width="2"/>
+<circle cx="836.2" cy="290" r="6.5" fill="#102e30"/>
+<text x="1051" y="297" font-size="17" fill="#102e30" font-weight="700" text-anchor="end">+0.005643</text>
+<text x="28" y="335" font-size="17" fill="#102e30" font-weight="700" text-anchor="start">Tilted</text>
+<rect x="130" y="312" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="162" y="335" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="206" y="312" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="238" y="335" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="282" y="312" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="314" y="335" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="358" y="312" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="390" y="335" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="434" y="312" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="466" y="335" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">76</text>
+<rect x="510" y="312" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="542" y="335" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">76</text>
+<path d="M669.17 328L692.04 328" stroke="#006d60" stroke-width="3"/>
+<path d="M669.17 322L669.17 334" stroke="#006d60" stroke-width="2"/>
+<path d="M692.04 322L692.04 334" stroke="#006d60" stroke-width="2"/>
+<circle cx="678.6" cy="328" r="6.5" fill="#006d60"/>
+<text x="1051" y="335" font-size="17" fill="#006d60" font-weight="700" text-anchor="end">+0.000967</text>
+<text x="28" y="370" font-size="16" fill="#496463" font-weight="700" text-anchor="start">Transfer / Apr–Aug 2025 / 119/153 dates</text>
+<text x="637" y="370" font-size="16" fill="#a33d24" font-weight="700" text-anchor="start">Below 120 dates · descriptive only</text>
+<text x="28" y="406" font-size="17" fill="#102e30" font-weight="700" text-anchor="start">Guarded</text>
+<rect x="130" y="383" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="162" y="406" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="206" y="383" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="238" y="406" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">113</text>
+<rect x="282" y="383" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="314" y="406" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">118</text>
+<rect x="358" y="383" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="390" y="406" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">119</text>
+<rect x="434" y="383" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="466" y="406" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">119</text>
+<rect x="510" y="383" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="542" y="406" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">119</text>
+<path d="M770.9 399L926.56 399" stroke="#102e30" stroke-width="3"/>
+<path d="M770.9 393L770.9 405" stroke="#102e30" stroke-width="2"/>
+<path d="M926.56 393L926.56 405" stroke="#102e30" stroke-width="2"/>
+<circle cx="843.16" cy="399" r="6.5" fill="#102e30"/>
+<text x="1051" y="406" font-size="17" fill="#102e30" font-weight="700" text-anchor="end">+0.005850</text>
+<text x="28" y="444" font-size="17" fill="#102e30" font-weight="700" text-anchor="start">Tilted</text>
+<rect x="130" y="421" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="162" y="444" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="206" y="421" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="238" y="444" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="282" y="421" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="314" y="444" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="358" y="421" width="64" height="31" rx="2" fill="#dcece4"/>
+<text x="390" y="444" font-size="18" fill="#006d60" font-weight="700" text-anchor="middle">0</text>
+<rect x="434" y="421" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="466" y="444" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">119</text>
+<rect x="510" y="421" width="64" height="31" rx="2" fill="#f4dfd4"/>
+<text x="542" y="444" font-size="18" fill="#a33d24" font-weight="700" text-anchor="middle">119</text>
+<path d="M659.01 437L670.94 437" stroke="#006d60" stroke-width="3"/>
+<path d="M659.01 431L659.01 443" stroke="#006d60" stroke-width="2"/>
+<path d="M670.94 431L670.94 443" stroke="#006d60" stroke-width="2"/>
+<circle cx="664.77" cy="437" r="6.5" fill="#006d60"/>
+<text x="1051" y="444" font-size="17" fill="#006d60" font-weight="700" text-anchor="end">+0.000557</text>
+<path d="M28 466L1052 466" stroke="#c4d4cd" stroke-width="1"/>
+<text x="28" y="490" font-size="16" fill="#496463" font-weight="400" text-anchor="start">The 1.10× guarantee covers the expected loss of a distribution over legal schedules. Individual shifts can exceed the limit.</text>
+<text x="28" y="513" font-size="16" fill="#496463" font-weight="400" text-anchor="start">Regret intervals use 14-day blocks. The primary lower endpoint must exceed 0.005. Transfer requires a positive mean.</text>
+</g></svg>

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · When more rows make a worse lottery</title>
+<style>
+:root{--ink:#102e30;--muted:#476464;--paper:#f7f7f0;--sheet:#fffefa;--jade:#006d60;--foam:#b5f0cf;--pale:#dbefe5;--warm:#a6371c;--line:#c7d5ce;--mono:Consolas,"Liberation Mono","Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{font:16px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;background:var(--paper);color:var(--ink);margin:0}
+header,main,footer{width:min(1160px,100% - clamp(28px,7vw,140px));margin:auto}
+header,footer,nav,.logo,.row,.key,.buttons,.rule,.toggle,.nav{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:19px 0}
+a{color:var(--jade);text-underline-offset:4px}
+nav a{color:inherit;text-decoration:none}
+a:hover{color:var(--warm);text-decoration:underline}
+nav,footer,.small,.key,figcaption{font-size:14px;color:var(--muted)}
+.logo,.tag,label{font:700 12px/1.4 var(--mono);letter-spacing:.075em;text-transform:uppercase;color:var(--jade)}
+.logo{font-size:15px;color:var(--ink);letter-spacing:.1em;gap:11px}
+section,footer{border-top:1px solid var(--ink)}
+section{padding:28px 0}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3,.big,.stat{font:400 clamp(44px,5.2vw,72px)/1.05 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h1{margin:10px 0 16px}
+h2{font-size:clamp(31px,3.3vw,45px);margin:5px 0 12px}
+h3,.stat{font-size:clamp(24px,2.3vw,30px)}
+.big{font-size:clamp(32px,3vw,42px)}
+.lead{font-size:18px;max-width:67ch}
+em,.good{color:var(--jade)}
+.bad{color:var(--warm)}
+.intro,.panels,.scenario,.method,.closing,.insight,.proof{display:grid;gap:30px}
+.intro{grid-template-columns:1.95fr 1fr;align-items:center}
+.insight{gap:11px;padding:6px 0 6px 24px;border-left:3px solid var(--jade)}
+.panels{grid-template-columns:1.55fr 1fr;gap:24px;margin-top:15px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:21px}
+input,button,select{font:600 15px/1.3 "Segoe UI",Arial,sans-serif;cursor:pointer;max-width:100%;color:var(--ink);border-radius:5px;border:1px solid #97b3a9;background:var(--sheet);padding:8px 12px;min-height:37px;text-transform:none}
+input[type=range]{width:100%;margin:0;accent-color:var(--jade);padding:0}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:hover{border-color:var(--jade);background:var(--pale);color:var(--ink)}
+:focus-visible{outline:3px solid #67489a;outline-offset:3px}
+.buttons,.toggle,.nav{gap:7px}
+.buttons button{min-width:41px;padding:6px 10px}
+.key{gap:10px 17px;margin:8px 0 0}
+.key i{display:inline-block;border-top:3px solid var(--jade);width:20px;margin:0 6px 4px 0}
+.key .exact{border-color:var(--warm)}
+#plot{cursor:crosshair;margin:9px 0;width:100%;height:270px;display:block;overflow:visible}
+#detail{display:flex;flex-direction:column;gap:14px}
+#detail .stat{line-height:1.15}
+dl>div{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:9px 0}
+dt{font-size:14px}
+dd{font:700 16px var(--mono);text-align:right}
+#hint{margin-top:7px}
+.range{display:grid;grid-template-columns:auto minmax(55px,1fr) auto;gap:9px;align-items:center;margin:6px 0 12px}
+.range label{min-width:74px}
+.scenario{grid-template-columns:1.2fr 1fr;align-items:start;margin-top:19px}
+.case,.method{display:grid;gap:18px}
+#day{margin-left:7px}
+#cells{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+#cells button{font:600 15px var(--mono);padding:8px 2px;min-height:41px}
+#cells .direct{background:var(--pale);color:var(--jade);box-shadow:inset 0 -3px 0 var(--jade)}
+#cells .first{border-color:var(--ink)}
+#cells button[aria-pressed=true]{background:var(--ink);color:white;outline:2px solid var(--ink);outline-offset:1px}
+#cells button:hover{box-shadow:inset 0 0 0 2px var(--jade)}
+#source{word-break:break-word}
+.proof{gap:13px}
+#parts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#parts button{background:var(--pale);color:var(--jade);min-width:44px}
+code{font:13px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.codebox{padding:12px 15px;background:#e9efe8;border-radius:6px}
+.closing{grid-template-columns:1fr 1fr 1fr;gap:25px}
+.closing h3{margin:0 0 10px}
+.closing p{font-size:15px}
+@media(max-width:885px){.intro,.panels,.scenario{grid-template-columns:1fr;gap:18px}.closing{grid-template-columns:1fr;gap:22px}.insight{padding-left:15px}.lead{font-size:16px}section{padding:22px 0}.insight .big{font-size:32px}#detail{gap:10px}}
+@media(max-width:510px){.card{padding:14px}.buttons button{min-width:32px;font-size:14px;padding:7px 6px}.nav button{font-size:14px}.logo{font-size:14px}#cells{grid-template-columns:repeat(6,1fr)}#day{display:block;margin:4px 0}nav{gap:8px 11px}dd{font-size:14px}#plot{height:246px}}
+@media(max-width:355px){#cells{grid-template-columns:repeat(4,1fr)}.buttons{gap:5px}.buttons button{min-width:30px}}
+#large dd{overflow-wrap:anywhere}
+#beyond .case{align-content:start}
+#beyond .proof{align-content:start}
+@media(max-width:510px){#large>div{display:grid;gap:4px}#large dd{text-align:left}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 21V12H9V3H17V12H27" fill="none" stroke="#006d60" stroke-width="3"/></svg> Freeze Budget</div>
+ <nav aria-label="Research"><a href="frequency.html">Outage choices</a><a href="#panel">All dates</a><a href="#dayPanel">One date</a><a href="#beyond">Beyond 32</a><a href="docs/RESOLUTION-RESULTS.md">The proof</a><a href="paper/manuscript.pdf">Paper</a></nav>
+</header>
+<main>
+ <section class="intro">
+  <div><div class="tag">Bybit BTC &nbsp; / &nbsp; 76 dates &nbsp; / &nbsp; October–December 2026</div>
+   <h1>When a wider choice<br>makes a <em>worse lottery</em></h1>
+   <p class="lead">Draw one of 3,270 equally likely schedules of nine feed outages. Double the table, triple it, then go up to 32 times its size. Can the best possible lottery cross its loss limit more often?</p>
+  </div>
+  <aside class="insight">
+   <div class="tag">Exact minimum · One more version</div>
+   <div class="big">Worse 110 times</div>
+   <p>Better 116 times and unchanged 2,130 times. Requiring a particular number of equally likely rows can hurt. Giving the designer more room never does.</p>
+   <p class="small">2,356 comparisons of neighboring widths. These are constructed stress tests on recorded losses.</p>
+  </aside>
+ </section>
+ <section id="panel">
+  <div class="tag">01 &nbsp; / &nbsp; The same width on every date</div>
+  <div class="row"><h2>How wide should the table be?</h2><div class="buttons" id="bits" role="group" aria-label="Set an exact power-of-two width"></div></div>
+  <div class="panels">
+   <figure class="card">
+    <h3>Breaches per million draws above the lower bound</h3>
+    <div class="key"><span><i class="exact"></i>Exact width</span><span><i></i>Best common width up to the limit</span></div>
+    <svg id="plot" role="img" aria-label="The difference above a bound applying even to unrestricted probabilities. Exact widths zigzag. A cap can only improve or stay flat."></svg>
+    <div class="range">
+     <label for="width">Width <span id="q"></span></label>
+     <input type="range" id="width" min="1" max="32" value="28">
+     <div class="buttons"><button id="prev" aria-label="Previous width">−</button><button id="next" aria-label="Next width">+</button></div>
+    </div>
+    <figcaption>Vertical axis is logarithmic. The proved lower bound is about 3,207.90124 breaches per million draws, averaging dates equally. Each dot uses the optimal table for its width on each date.</figcaption>
+   </figure>
+   <article class="card" id="detail" aria-live="polite">
+    <div class="tag" id="widthTag"></div><div class="big" id="rate"></div>
+    <p id="comparison"></p>
+    <dl id="rows"></dl>
+    <div class="nav"><button id="best">Best width</button><button id="reversal">A reversal</button></div>
+    <p class="small" id="hint">The cap permits fewer versions than requested. The final line also lets each date take a different width under that cap.</p>
+   </article>
+  </div>
+ </section>
+ <section id="dayPanel">
+  <div class="tag">02 &nbsp; / &nbsp; Look inside a certificate</div>
+  <div class="row"><h2>Why does one extra version matter?</h2>
+   <label>Session<select id="day"></select></label>
+  </div>
+  <div class="scenario">
+   <div class="case">
+    <p>For a given date, multiply the proved lower bound by the number of versions, then round up. A breach count has to be a whole number. On all 76 dates, legal tables attain this bound at every tested width.</p>
+    <div id="cells" role="group" aria-label="Width in multiples of 3,270 rows. Underlined cells are new direct constructions."></div>
+    <p class="small">Green underline marks a new best rate for this date. Such a table cannot be made by joining smaller optimal tables. The first table is already available.</p>
+    <div class="nav"><button id="firstExtra">A date that gets worse</button><button id="join">See a joined table</button></div>
+    <p class="small" id="direct"></p>
+   </div>
+   <div class="card proof" aria-live="polite">
+    <div class="tag" id="source"></div>
+    <h3 id="dayTitle"></h3>
+    <p id="rounding"></p>
+    <div id="parts"></div><p id="construction"></p>
+    <p class="small" id="dayChange"></p>
+    <div class="codebox"><div class="tag">Export all weighted schedules</div><code id="command"></code></div>
+   </div>
+  </div>
+ </section>
+ <section id="beyond">
+  <div class="tag">03 &nbsp; / &nbsp; Beyond width 32 &nbsp; · &nbsp; October 4</div>
+  <h2>Can the reversals go on forever?</h2>
+  <div class="scenario">
+   <div class="case">
+    <p>Yes. The shortest table that attains the unrestricted minimum on October 4 has over 17 quintillion rows. It needs just <a href="docs/SHARP-FOUR.md">742 different schedules</a>. Repeat this table any number of times and the rate stays optimal.</p>
+    <p>Add a table of 3,270 rows. The best rate must rise. More generally, append any verified table of width 1 through 32. Its count plus the copies’ count hits the new integer lower bound.</p>
+    <div class="nav">
+     <label for="copies">Copies of optimum</label>
+     <select id="copies"><option value="1">1</option><option value="2">2</option><option value="1000">1,000</option><option value="1000000000000">1 trillion</option></select>
+    </div>
+    <div class="nav">
+     <label for="tail">Added width <span id="added"></span></label>
+     <input id="tail" type="range" min="0" max="32" step="1" value="1">
+    </div>
+    <p class="small">These counts follow from integer arithmetic. The verifier can generate each table in compressed form. <a href="docs/WIDTH-LIMIT.md">Read the proof for all 76 dates.</a></p>
+   </div>
+   <div class="card proof" aria-live="polite">
+    <div class="tag">Exact result · Repeated table plus remainder</div>
+    <h3 id="repeatTitle"></h3>
+    <dl id="large"></dl>
+    <p class="small" id="distance"></p>
+    <div class="codebox"><div class="tag">Reproduce the count</div><code id="computeWidth"></code></div>
+   </div>
+  </div>
+ </section>
+ <section class="closing">
+  <div><h3>What stays fixed?</h3><p>Each row holds nine two-second stalls. A healthy 500 ms refresh separates them. At width <i>q</i>, each retained start appears in exactly 9<i>q</i> rows. Its probability stays 9/3,270.</p></div>
+  <div><h3>What counts as a breach?</h3><p>Price each row on the 36 forecasts that went missing. A row breaches if Tilted’s average half-Brier loss is more than 0.0001 above Average. The lottery is chosen after seeing all losses.</p></div>
+  <div><h3>What is still open?</h3><p>The 2,432 finite results are exact for this family of tables. With unrestricted probabilities the minimum is known on 69 dates. <a href="frequency.html#updates">Seven still have a gap.</a> None of these rates estimates how often a real feed fails.</p></div>
+ </section>
+</main>
+<footer><a href="docs/RESOLUTION.md">Study design</a><a href="results/resolution/report.json">Verified counts</a><a href="verify_resolution.py">Independent verifier</a><a href="docs/REWEIGHT-RESULTS.md">Unrestricted weights</a></footer>
+<noscript>Open <a href="docs/RESOLUTION-RESULTS.md">the report</a> to read all conclusions without JavaScript.</noscript>
+<script>
+"use strict";
+const data={"days":{"2026-10-01":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-02":{"breaches":[8,16,23,31,39,46,54,62,69,77,84,92,100,107,115,123,130,138,145,153,161,168,176,184,191,199,206,214,222,229,237,245],"direct":[3,11,19,27],"lower":"260917923728288457/34206088750166186"},"2026-10-03":{"breaches":[36,72,108,144,180,216,252,288,324,360,396,432,468,504,540,576,612,648,684,720,756,792,828,864,900,936,972,1008,1044,1080,1116,1152],"direct":[],"lower":"36"},"2026-10-04":{"breaches":[22,44,66,88,110,132,154,176,197,219,241,263,285,307,329,351,372,394,416,438,460,482,504,526,547,569,591,613,635,657,679,701],"direct":[9,17,25],"lower":"115502051653061281/5279462573028040"},"2026-10-05":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-06":{"breaches":[10,20,29,39,48,58,67,77,86,96,106,115,125,134,144,153,163,172,182,191,201,211,220,230,239,249,258,268,277,287,297,306],"direct":[3,5,7,9,20],"lower":"96680532049894721/10125129463206894"},"2026-10-07":{"breaches":[24,48,72,96,120,144,168,192,216,240,264,288,312,336,360,384,408,432,456,480,504,528,552,576,600,624,648,672,696,720,744,768],"direct":[],"lower":"24"},"2026-10-08":{"breaches":[10,19,28,38,47,56,65,75,84,93,103,112,121,130,140,149,158,168,177,186,195,205,214,223,233,242,251,260,270,279,288,298],"direct":[2,3,7],"lower":"48499939642170653/5223569662099959"},"2026-10-09":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-10":{"breaches":[13,26,39,52,65,78,91,104,117,130,143,156,169,182,195,208,221,234,247,260,273,286,299,312,325,338,351,364,377,390,403,416],"direct":[],"lower":"13"},"2026-10-11":{"breaches":[21,42,63,84,105,126,147,168,189,210,231,252,273,294,315,336,357,378,399,420,441,462,483,504,525,546,567,588,609,630,651,672],"direct":[],"lower":"21"},"2026-10-12":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-13":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-14":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-15":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-16":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-17":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-10-18":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-19":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-20":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-21":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-22":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-23":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-24":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-25":{"breaches":[13,26,39,52,65,78,91,104,117,130,143,156,169,182,195,208,221,234,247,260,273,286,299,312,325,338,351,364,377,390,403,416],"direct":[],"lower":"13"},"2026-10-26":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-10-27":{"breaches":[11,22,33,44,55,66,77,88,99,110,121,132,143,154,164,175,186,197,208,219,230,241,252,263,274,285,296,307,317,328,339,350],"direct":[15,29],"lower":"55052093703090158/5037075618939031"},"2026-10-28":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-10-29":{"breaches":[15,29,43,58,72,86,101,115,129,143,158,172,186,201,215,229,243,258,272,286,301,315,329,343,358,372,386,401,415,429,443,458],"direct":[2,3,10,17,24,31],"lower":"582499497015534431/40773129726423480"},"2026-10-30":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-10-31":{"breaches":[13,25,38,50,63,75,87,100,112,125,137,149,162,174,187,199,211,224,236,249,261,273,286,298,311,323,335,348,360,373,385,397],"direct":[2,7,12,17,22,27,32],"lower":"47920206893066383/3864261695689271"},"2026-11-01":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-02":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-03":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-04":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-05":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-06":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-07":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-11-08":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-11-09":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-10":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-11":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-12":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-13":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-14":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-15":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-16":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-17":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-18":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-11-19":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-20":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-11-21":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-22":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-23":{"breaches":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"direct":[],"lower":"0"},"2026-11-24":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-25":{"breaches":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"direct":[],"lower":"0"},"2026-11-26":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-11-27":{"breaches":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"direct":[],"lower":"0"},"2026-11-28":{"breaches":[20,39,58,78,97,116,135,155,174,193,212,232,251,270,290,309,328,347,367,386,405,424,444,463,482,502,521,540,559,579,598,617],"direct":[2,3,7,11],"lower":"68387741460432612/3548521832843015"},"2026-11-29":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-11-30":{"breaches":[18,36,54,72,90,108,126,144,162,180,198,216,234,252,270,288,306,324,342,360,378,396,414,432,450,468,486,504,522,540,558,576],"direct":[],"lower":"18"},"2026-12-01":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-02":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-03":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-04":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-05":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-06":{"breaches":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"direct":[],"lower":"0"},"2026-12-07":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-08":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-09":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-10":{"breaches":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"direct":[],"lower":"0"},"2026-12-11":{"breaches":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"direct":[],"lower":"0"},"2026-12-12":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-13":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-14":{"breaches":[9,18,27,36,45,54,63,72,81,90,99,108,117,126,135,144,153,162,171,180,189,198,207,216,225,234,243,252,261,270,279,288],"direct":[],"lower":"9"},"2026-12-15":{"breaches":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"direct":[],"lower":"0"}},"parts":{"2026-10-02":{"10":[1,9],"12":[1,11],"13":[1,12],"14":[3,11],"15":[1,14],"16":[1,15],"17":[3,14],"18":[1,17],"2":[1,1],"20":[1,19],"21":[1,20],"22":[3,19],"23":[1,22],"24":[1,23],"25":[3,22],"26":[1,25],"28":[1,27],"29":[1,28],"30":[3,27],"31":[1,30],"32":[1,31],"4":[1,3],"5":[1,4],"6":[3,3],"7":[1,6],"8":[1,7],"9":[3,6]},"2026-10-04":{"10":[1,9],"11":[1,10],"12":[1,11],"13":[1,12],"14":[1,13],"15":[1,14],"16":[1,15],"18":[1,17],"19":[1,18],"2":[1,1],"20":[1,19],"21":[1,20],"22":[1,21],"23":[1,22],"24":[1,23],"26":[1,25],"27":[1,26],"28":[1,27],"29":[1,28],"3":[1,2],"30":[1,29],"31":[1,30],"32":[1,31],"4":[1,3],"5":[1,4],"6":[1,5],"7":[1,6],"8":[1,7]},"2026-10-06":{"10":[1,9],"11":[1,10],"12":[3,9],"13":[1,12],"14":[5,9],"15":[1,14],"16":[7,9],"17":[1,16],"18":[9,9],"19":[1,18],"2":[1,1],"21":[1,20],"22":[1,21],"23":[3,20],"24":[1,23],"25":[5,20],"26":[1,25],"27":[7,20],"28":[1,27],"29":[9,20],"30":[1,29],"31":[1,30],"32":[3,29],"4":[1,3],"6":[1,5],"8":[1,7]},"2026-10-08":{"10":[3,7],"11":[1,10],"12":[2,10],"13":[3,10],"14":[7,7],"15":[1,14],"16":[2,14],"17":[3,14],"18":[1,17],"19":[2,17],"20":[3,17],"21":[7,14],"22":[1,21],"23":[2,21],"24":[3,21],"25":[1,24],"26":[2,24],"27":[3,24],"28":[7,21],"29":[1,28],"30":[2,28],"31":[3,28],"32":[1,31],"4":[1,3],"5":[2,3],"6":[3,3],"8":[1,7],"9":[2,7]},"2026-10-27":{"10":[1,9],"11":[1,10],"12":[1,11],"13":[1,12],"14":[1,13],"16":[1,15],"17":[1,16],"18":[1,17],"19":[1,18],"2":[1,1],"20":[1,19],"21":[1,20],"22":[1,21],"23":[1,22],"24":[1,23],"25":[1,24],"26":[1,25],"27":[1,26],"28":[1,27],"3":[1,2],"30":[1,29],"31":[1,30],"32":[1,31],"4":[1,3],"5":[1,4],"6":[1,5],"7":[1,6],"8":[1,7],"9":[1,8]},"2026-10-29":{"11":[1,10],"12":[2,10],"13":[3,10],"14":[1,13],"15":[2,13],"16":[3,13],"18":[1,17],"19":[2,17],"20":[3,17],"21":[1,20],"22":[2,20],"23":[3,20],"25":[1,24],"26":[2,24],"27":[3,24],"28":[1,27],"29":[2,27],"30":[3,27],"32":[1,31],"4":[1,3],"5":[2,3],"6":[3,3],"7":[1,6],"8":[2,6],"9":[3,6]},"2026-10-31":{"10":[1,9],"11":[2,9],"13":[1,12],"14":[2,12],"15":[1,14],"16":[2,14],"18":[1,17],"19":[2,17],"20":[1,19],"21":[2,19],"23":[1,22],"24":[2,22],"25":[1,24],"26":[2,24],"28":[1,27],"29":[2,27],"3":[1,2],"30":[1,29],"31":[2,29],"4":[2,2],"5":[1,4],"6":[2,4],"8":[1,7],"9":[2,7]},"2026-11-28":{"10":[3,7],"12":[1,11],"13":[2,11],"14":[3,11],"15":[1,14],"16":[2,14],"17":[3,14],"18":[7,11],"19":[1,18],"20":[2,18],"21":[3,18],"22":[11,11],"23":[1,22],"24":[2,22],"25":[3,22],"26":[1,25],"27":[2,25],"28":[3,25],"29":[7,22],"30":[1,29],"31":[2,29],"32":[3,29],"4":[1,3],"5":[2,3],"6":[3,3],"8":[1,7],"9":[2,7]}},"widths":[{"best_common_q":1,"better":[],"breaches":801,"common_cap":"267/82840","daily_cap":"267/82840","gaps":[],"mean":"267/82840","q":1,"tickets":3270,"worse":[]},{"best_common_q":2,"better":["2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":1598,"common_cap":"799/248520","daily_cap":"799/248520","gaps":[],"mean":"799/248520","q":2,"tickets":6540,"worse":[]},{"best_common_q":3,"better":["2026-10-02","2026-10-06","2026-10-08","2026-10-29","2026-11-28"],"breaches":2394,"common_cap":"7/2180","daily_cap":"4787/1491120","gaps":[],"mean":"7/2180","q":3,"tickets":9810,"worse":["2026-10-31"]},{"best_common_q":3,"better":["2026-10-31"],"breaches":3194,"common_cap":"7/2180","daily_cap":"4787/1491120","gaps":[],"mean":"1597/497040","q":4,"tickets":13080,"worse":["2026-10-02","2026-10-06","2026-10-08","2026-10-29","2026-11-28"]},{"best_common_q":3,"better":["2026-10-06","2026-10-08","2026-10-29","2026-11-28"],"breaches":3991,"common_cap":"7/2180","daily_cap":"23933/7455600","gaps":[],"mean":"3991/1242600","q":5,"tickets":16350,"worse":["2026-10-02","2026-10-31"]},{"best_common_q":6,"better":["2026-10-02","2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":4787,"common_cap":"4787/1491120","daily_cap":"23933/7455600","gaps":[],"mean":"4787/1491120","q":6,"tickets":19620,"worse":["2026-10-06"]},{"best_common_q":7,"better":["2026-10-06","2026-10-08","2026-10-31","2026-11-28"],"breaches":5584,"common_cap":"698/217455","daily_cap":"1861/579880","gaps":[],"mean":"698/217455","q":7,"tickets":22890,"worse":["2026-10-02","2026-10-29"]},{"best_common_q":7,"better":["2026-10-29"],"breaches":6384,"common_cap":"698/217455","daily_cap":"1861/579880","gaps":[],"mean":"7/2180","q":8,"tickets":26160,"worse":["2026-10-02","2026-10-06","2026-10-08","2026-10-31","2026-11-28"]},{"best_common_q":9,"better":["2026-10-02","2026-10-04","2026-10-06","2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":7178,"common_cap":"3589/1118340","daily_cap":"7177/2236680","gaps":[],"mean":"3589/1118340","q":9,"tickets":29430,"worse":[]},{"best_common_q":9,"better":["2026-10-08","2026-10-29","2026-11-28"],"breaches":7976,"common_cap":"3589/1118340","daily_cap":"71767/22366800","gaps":[],"mean":"997/310650","q":10,"tickets":32700,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-31"]},{"best_common_q":9,"better":["2026-10-02","2026-10-31","2026-11-28"],"breaches":8774,"common_cap":"3589/1118340","daily_cap":"5525759/1722243600","gaps":[],"mean":"4387/1366860","q":11,"tickets":35970,"worse":["2026-10-04","2026-10-06","2026-10-08","2026-10-29"]},{"best_common_q":9,"better":["2026-10-06","2026-10-08","2026-10-29","2026-10-31"],"breaches":9571,"common_cap":"3589/1118340","daily_cap":"11051353/3444487200","gaps":[],"mean":"9571/2982240","q":12,"tickets":39240,"worse":["2026-10-02","2026-10-04","2026-11-28"]},{"best_common_q":9,"better":["2026-10-08","2026-10-29","2026-11-28"],"breaches":10369,"common_cap":"3589/1118340","daily_cap":"11051353/3444487200","gaps":[],"mean":"10369/3230760","q":13,"tickets":42510,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-31"]},{"best_common_q":14,"better":["2026-10-02","2026-10-06","2026-10-08","2026-10-31","2026-11-28"],"breaches":11165,"common_cap":"319/99408","daily_cap":"11051353/3444487200","gaps":[],"mean":"319/99408","q":14,"tickets":45780,"worse":["2026-10-04","2026-10-29"]},{"best_common_q":14,"better":["2026-10-27","2026-10-29"],"breaches":11964,"common_cap":"319/99408","daily_cap":"11050429/3444487200","gaps":[],"mean":"997/310650","q":15,"tickets":49050,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-08","2026-10-31","2026-11-28"]},{"best_common_q":14,"better":["2026-10-06","2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":12760,"common_cap":"319/99408","daily_cap":"11050429/3444487200","gaps":[],"mean":"319/99408","q":16,"tickets":52320,"worse":["2026-10-02","2026-10-04","2026-10-27"]},{"best_common_q":17,"better":["2026-10-02","2026-10-04","2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":13555,"common_cap":"2711/844968","daily_cap":"46963303/14639070600","gaps":[],"mean":"2711/844968","q":17,"tickets":55590,"worse":["2026-10-06","2026-10-27"]},{"best_common_q":17,"better":["2026-10-06","2026-11-28"],"breaches":14354,"common_cap":"2711/844968","daily_cap":"46963303/14639070600","gaps":[],"mean":"7177/2236680","q":18,"tickets":58860,"worse":["2026-10-02","2026-10-04","2026-10-08","2026-10-27","2026-10-29","2026-10-31"]},{"best_common_q":17,"better":["2026-10-02","2026-10-08","2026-10-29","2026-10-31"],"breaches":15151,"common_cap":"2711/844968","daily_cap":"446148701/139071170700","gaps":[],"mean":"139/43320","q":19,"tickets":62130,"worse":["2026-10-04","2026-10-06","2026-10-27","2026-11-28"]},{"best_common_q":17,"better":["2026-10-06","2026-10-08","2026-10-29","2026-11-28"],"breaches":15948,"common_cap":"2711/844968","daily_cap":"1189721579/370856455200","gaps":[],"mean":"1329/414200","q":20,"tickets":65400,"worse":["2026-10-02","2026-10-04","2026-10-27","2026-10-31"]},{"best_common_q":17,"better":["2026-10-08","2026-10-31","2026-11-28"],"breaches":16746,"common_cap":"2711/844968","daily_cap":"1189721579/370856455200","gaps":[],"mean":"2791/869820","q":21,"tickets":68670,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-27","2026-10-29"]},{"best_common_q":17,"better":["2026-10-02","2026-10-29","2026-10-31","2026-11-28"],"breaches":17543,"common_cap":"2711/844968","daily_cap":"1189717589/370856455200","gaps":[],"mean":"17543/5467440","q":22,"tickets":71940,"worse":["2026-10-04","2026-10-06","2026-10-08","2026-10-27"]},{"best_common_q":17,"better":["2026-10-06","2026-10-08","2026-10-29"],"breaches":18341,"common_cap":"2711/844968","daily_cap":"1189717589/370856455200","gaps":[],"mean":"18341/5715960","q":23,"tickets":75210,"worse":["2026-10-02","2026-10-04","2026-10-27","2026-10-31","2026-11-28"]},{"best_common_q":17,"better":["2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":19138,"common_cap":"2711/844968","daily_cap":"793142621/247237636800","gaps":[],"mean":"9569/2982240","q":24,"tickets":78480,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-27"]},{"best_common_q":17,"better":["2026-10-02","2026-10-04","2026-10-06","2026-11-28"],"breaches":19935,"common_cap":"2711/844968","daily_cap":"77758851/24238984000","gaps":[],"mean":"1329/414200","q":25,"tickets":81750,"worse":["2026-10-08","2026-10-27","2026-10-29","2026-10-31"]},{"best_common_q":17,"better":["2026-10-08","2026-10-29","2026-10-31"],"breaches":20733,"common_cap":"2711/844968","daily_cap":"77758851/24238984000","gaps":[],"mean":"6911/2153840","q":26,"tickets":85020,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-27","2026-11-28"]},{"best_common_q":27,"better":["2026-10-02","2026-10-06","2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":21528,"common_cap":"299/93195","daily_cap":"331496749/103334616000","gaps":[],"mean":"299/93195","q":27,"tickets":88290,"worse":["2026-10-04","2026-10-27"]},{"best_common_q":27,"better":["2026-10-08","2026-11-28"],"breaches":22327,"common_cap":"299/93195","daily_cap":"331496749/103334616000","gaps":[],"mean":"22327/6958560","q":28,"tickets":91560,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-27","2026-10-29","2026-10-31"]},{"best_common_q":27,"better":["2026-10-06","2026-10-27","2026-10-29","2026-10-31","2026-11-28"],"breaches":23123,"common_cap":"299/93195","daily_cap":"9613378001/2996703864000","gaps":[],"mean":"1217/379320","q":29,"tickets":94830,"worse":["2026-10-02","2026-10-04","2026-10-08"]},{"best_common_q":27,"better":["2026-10-02","2026-10-08","2026-10-29"],"breaches":23921,"common_cap":"299/93195","daily_cap":"9613378001/2996703864000","gaps":[],"mean":"1259/392400","q":30,"tickets":98100,"worse":["2026-10-04","2026-10-06","2026-10-27","2026-10-31","2026-11-28"]},{"best_common_q":27,"better":["2026-10-08","2026-10-29","2026-10-31","2026-11-28"],"breaches":24718,"common_cap":"299/93195","daily_cap":"149007107803/46448909892000","gaps":[],"mean":"12359/3852060","q":31,"tickets":101370,"worse":["2026-10-02","2026-10-04","2026-10-06","2026-10-27"]},{"best_common_q":27,"better":["2026-10-06","2026-10-31","2026-11-28"],"breaches":25516,"common_cap":"299/93195","daily_cap":"1192055131849/371591279136000","gaps":[],"mean":"6379/1988160","q":32,"tickets":104640,"worse":["2026-10-02","2026-10-04","2026-10-08","2026-10-27","2026-10-29"]}]};
+const $=id=>document.getElementById(id);
+const seq=Array.from({length:32},(_,i)=>i+1);
+const dates=Object.keys(data.days).sort();
+const fmt=n=>n.toLocaleString("en-US");
+const fraction=s=>{const [n,d="1"]=s.split("/");return Number(n)/Number(d);};
+const dayText=d=>({"10":"Oct ","11":"Nov ","12":"Dec "})[d.slice(5,7)]+Number(d.slice(8));
+const pct=x=>(x*100).toFixed(7)+"%";
+const limit=dates.reduce((s,d)=>s+fraction(data.days[d].lower),0)/dates.length/3270;
+let q=28;
+const make=(tag,text,className="")=>{
+ const e=document.createElement(tag);e.className=className;e.textContent=text;return e;
+};
+function control(text,f){
+ const b=make("button",text);b.type="button";b.onclick=f;return b;
+}
+const plot=$("plot");
+let hit;
+function graph(){
+ const W=Math.round(plot.getBoundingClientRect().width), H=plot.clientHeight;
+ if(W<100||H<100)return;
+ const L=36, R=W-15, top=13, bottom=H-27;
+ const x=i=>L+(R-L)*(i-1)/31;
+ const y=r=>top+(bottom-top)*(4.2-Math.log2(r))/7.2;
+ hit=coord=>Math.min(32,Math.max(1,Math.round((coord-L)*31/(R-L))+1));
+ const colors=["#a6371c","#006d60"];
+ plot.setAttribute("viewBox",[0,0,W,H].join(" "));plot.replaceChildren();
+ function add(tag,attrs,t){
+  const node=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [a,v] of Object.entries(attrs))node.setAttribute(a,String(v));
+  if(t!==undefined)node.textContent=t;
+  plot.append(node);return node;
+ }
+ function text(x,y,t,anchor="middle",active=false) {
+  add("text",{x,y,"text-anchor":anchor,fill:active?"#102e30":"#496463","font-size":12,"font-weight":active?700:400},t);
+ }
+ for(const r of [.25,.5,1,2,4,8,16]){
+  add("path",{d:"M"+L+" "+y(r)+"H"+R,stroke:"#ccd7d1"});
+  text(L-6,y(r)+4,String(r),"end");
+ }
+ for(const i of W<360?[1,8,16,24,32]:[1,4,8,12,16,20,24,28,32])text(x(i),bottom+17,String(i),"middle",i===q);
+ add("line",{x1:x(q),x2:x(q),y1:top-3,y2:bottom,stroke:"#0a3534","stroke-dasharray":"3 3"});
+ for(const [j,key] of ["mean","common_cap"].entries()){
+  const series=data.widths.map(r=>y(1e6*(fraction(r[key])-limit)));
+  const curve=series.map((v,i)=>i===0?("M"+x(1)+" "+v):j?("H"+x(i+1)+"V"+v):("L"+x(i+1)+" "+v)).join(" ");
+  add("path",{d:curve,fill:"none",stroke:colors[j],"stroke-width":j?2.3:1.65,"stroke-linejoin":"round"});
+  if(!j)series.forEach((v,i)=>{
+   const dot=add("circle",{cx:x(i+1),cy:v,r:q===i+1?5.4:3,stroke:colors[j],"stroke-width":1.5,fill:q===i+1?"#fffefa":colors[j]});
+   const tip=document.createElementNS(dot.namespaceURI,"title");tip.textContent="Width "+(i+1)+" · "+pct(fraction(data.widths[i].mean));dot.append(tip);
+  });
+  if(j)add("circle",{cx:x(q),cy:series[q-1],r:3.2,fill:colors[j],stroke:"#fffefa","stroke-width":1});
+ }
+}
+function row(label,value){
+ const line=make("div","");line.append(make("dt",label),make("dd",value));return line;
+}
+function day(){
+ const d=$("day").value,info=data.days[d],b=info.breaches[q-1],base=info.breaches[0];
+ const direct=info.direct.includes(q),kind=q===1?"Original table":direct?"Direct construction":"Joined tables";
+ $("source").textContent=dayText(d)+", 2026 · Width "+q+" · "+kind;
+ $("dayTitle").textContent=fmt(b)+" breaches in "+fmt(q*3270)+" rows";
+ const raw=fraction(info.lower)*q;
+ const digits=Number.isInteger(raw)?String(raw):"about "+raw.toFixed(6);
+ $("rounding").textContent="The lower bound on this count is "+digits+". "+(digits===String(b)?"It is already a whole number.":"Rounding up requires "+fmt(b)+" breaches.")+" The verified table achieves "+pct(b/(q*3270))+".";
+ $("parts").replaceChildren();
+ $("parts").hidden=direct||q===1;
+ if(q===1)$("construction").textContent="Draw one of 3,270 rows. Every retained start appears exactly nine times.";
+ else if(direct)$("construction").textContent="A new record for this date. No combination of smaller complete tables for the date can match this rate. The certificate supplies a new assignment of starts.";
+ else{
+  const parts=data.parts[d]?.[q]||[1,q-1];
+  parts.forEach((n,i)=>{
+   if(i)$("parts").append(make("span","+"));
+   const button=control("Width "+n,()=>refresh(n));
+   button.setAttribute("aria-label","Inspect width "+n);$("parts").append(button);
+  });
+  const [a,c]=parts;
+  $("construction").textContent="Join these two earlier tables. Their "+fmt(info.breaches[a-1])+" and "+fmt(info.breaches[c-1])+" breaches add up to the required "+fmt(b)+". Each start now occurs "+fmt(q*9)+" times.";
+ }
+ $("direct").textContent=info.direct.length?"Fresh tables required at widths "+info.direct.join(", ")+".":"Repeating the first table attains the unrestricted bound on this date.";
+ let prior=q===1?0:info.breaches[q-2];
+ let diff=b*(q-1)-prior*q;
+ $("dayChange").textContent=q===1?"Use the buttons to compare a wider table.":(diff===0?"Same probability as":diff>0?"Higher probability than":"Lower probability than")+" width "+(q-1)+" ("+fmt(prior)+" in "+fmt(3270*(q-1))+"). "+fmt(q*base-b)+" fewer breaches than repeating the first table "+q+" times.";
+ $("dayChange").className="small "+(diff<0?"good":diff>0?"bad":"");
+ $("command").textContent="python -B -S verify_resolution.py --date "+d+" --q "+q+" --write "+d+"-q"+q+".csv";
+ [...$("cells").children].forEach((btn,i)=>{
+  btn.setAttribute("aria-pressed",String(q===i+1));
+  btn.className=info.direct.includes(i+1)?"direct":i===0?"first":"";
+  btn.title=dayText(d)+" · "+fmt(info.breaches[i])+" in "+fmt((i+1)*3270)+" · "+(i===0?"original":btn.className?"new record":"joined");
+  btn.setAttribute("aria-label","Width "+(i+1)+", "+btn.title);
+ });
+}
+function refresh(w){
+ q=Number(w);
+ $("width").value=q;$("q").textContent=q;
+ $("prev").disabled=q===1;$("next").disabled=q===32;
+ [...$("bits").children].forEach(b=>b.setAttribute("aria-pressed",String(q===Number(b.value))));
+ const item=data.widths[q-1],p=fraction(item.mean),best=item.best_common_q;
+ $("widthTag").textContent="Width "+q+" · "+fmt(item.tickets)+" rows per date";
+ $("rate").textContent=pct(p);
+ $("rows").replaceChildren(
+   row("Breaches across dates",fmt(item.breaches)),
+   row("Rows across dates",fmt(76*item.tickets)),
+   row("Extra per million above bound",((p-limit)*1e6).toFixed(4)),
+   row("Best common width ≤ "+q, String(best)),
+   row("Rate at width "+best,pct(fraction(item.common_cap))),
+   row("Date-specific widths ≤ "+q,pct(fraction(item.daily_cap)))
+ );
+ const cmp=$("comparison");
+ const diff=q===1?0:item.breaches*(q-1)-data.widths[q-2].breaches*q;
+ cmp.className=diff>0?"bad":diff<0?"good":"";
+ cmp.textContent=q===1?"Original table. The mean gives each of the 76 dates the same weight.":(diff===0?"Equal to":diff>0?"Higher than":"Lower than")+" the mean at width "+(q-1)+". "+item.worse.length+" dates got worse, "+item.better.length+" got better and "+(76-item.worse.length-item.better.length)+" tied.";
+ $("width").setAttribute("aria-valuetext","Width "+q+" · "+fmt(item.tickets)+" rows · "+pct(p));
+ graph();day();
+}
+$("bits").append(make("span","Extra bits","tag"));
+for(let j=0;j<=5;j++){
+ const button=control(j,()=>refresh(2**j));button.value=2**j;button.title="Width "+2**j;$("bits").append(button);
+}
+for(const d of dates)$("day").append(new Option(dayText(d)+", 2026",d));
+for(const i of seq)$("cells").append(control(i,()=>refresh(i)));
+$("day").value="2026-10-31";$("day").onchange=day;
+$("firstExtra").onclick=()=>{$("day").value="2026-10-31";refresh(3);};
+$("join").onclick=()=>{$("day").value="2026-10-08";refresh(14);};
+$("width").oninput=e=>refresh(e.target.value);
+$("prev").onclick=()=>refresh(q-1);$("next").onclick=()=>refresh(q+1);
+$("best").onclick=()=>refresh(data.widths.at(-1).best_common_q);
+$("reversal").onclick=()=>refresh(28);
+plot.onclick=e=>{if(hit)refresh(hit(e.clientX-plot.getBoundingClientRect().left));};
+function extended(){
+ const fourth=data.days["2026-10-04"];
+ const [m,d]=fourth.lower.split("/").map(BigInt);
+ const n=BigInt($("copies").value),r=Number($("tail").value);
+ const old=m*n,extra=BigInt(fourth.breaches[r-1]||0);
+ const width=n*d+BigInt(r),count=old+extra,rows=3270n*width;
+ if(count!==(width*m+d-1n)/d)throw new Error("October 4 lower count");
+ const gap=count*d-m*width;
+ $("added").textContent=r;
+ $("repeatTitle").textContent=r?"Higher risk than the repeated table":"The best rate stays at its minimum";
+ $("large").replaceChildren(row("Width",fmt(width)),row("Equally likely rows",fmt(rows)),row("Breaches",fmt(count)),row("Added breaches",fmt(extra)));
+ $("distance").textContent=r?"The minimum breach probability exceeds the unrestricted one by about "+(Number(gap)/Number(d*rows)).toExponential(4)+". The change is positive even when the usual decimal displays agree.":"Every start still has exactly the same inclusion probability. Repetition changes neither the optimum nor the rate.";
+ $("computeWidth").textContent="python -B -S verify_resolution.py --october-four "+width;
+}
+$("tail").oninput=extended;
+$("copies").onchange=extended;
+extended();
+new ResizeObserver(graph).observe(plot);
+refresh(q);
+</script>
+</body>
+</html>

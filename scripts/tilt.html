@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · Nine stalls and a changing distribution</title>
+<style>
+:root{--paper:#f7f7f0;--sheet:#fffefa;--ink:#102e30;--sub:#496463;--line:#cbd8d1;
+ --jade:#006d60;--rust:#a33d24;--mint:#b5f0cf;--purple:#58479b;
+ --mono:Consolas,"Liberation Mono","Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{margin:auto;width:min(1140px,100% - clamp(30px,8vw,150px))}
+header,footer,.logo,.row,nav,.choice,.group,.controls,.keys{display:flex;align-items:center;flex-wrap:wrap;gap:10px 19px}
+header,footer,.row,.controls{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid var(--ink)}
+.logo{font:700 15px var(--mono);gap:12px;letter-spacing:1.5px;text-transform:uppercase}
+nav a{color:inherit;text-decoration:none;font-size:14px}
+a:hover,button.plain:hover{color:var(--jade);text-decoration:underline;text-underline-offset:4px}
+h1,h2,h3,p,figure,ol{margin:0}
+h1,h2,.number,.fraction{font:400 clamp(42px,5.7vw,78px)/1.05 var(--serif);letter-spacing:-.048em;text-wrap:balance}
+h2{font-size:clamp(30px,3.1vw,43px)}
+h3{font-size:18px;line-height:1.25}
+em,.good{color:var(--jade)}.bad{color:var(--rust)}
+.tag{font:700 12px/1.4 var(--mono);color:var(--sub);text-transform:uppercase;letter-spacing:1px}
+.hero .tag{color:var(--jade);margin-bottom:10px}
+.hero{padding:31px 0 24px}
+.lead{max-width:915px;font-size:clamp(16px,1.42vw,18px);margin-top:12px}
+.help,.legend,footer{font-size:14px;color:var(--sub)}
+.help{max-width:1010px;margin-top:12px}
+#verdict{font-size:17px;font-weight:600;max-width:980px;margin-top:11px}
+section,footer{border-top:1px solid var(--ink);padding:28px 0}
+footer{padding:17px 0 32px}
+button,input,select{font:inherit;cursor:pointer;color:inherit}
+button,select,input[type=number]{padding:7px 11px;border-radius:5px;border:1px solid #9bb1a8;background:var(--sheet);font-size:14px}
+button{font-weight:600}button:disabled{opacity:.48;cursor:default}
+button:hover{background:#e3efe7}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.days:focus-visible{outline:3px solid #276acc;outline-offset:3px}
+.choice{padding:3px;gap:2px;background:var(--sheet);border:1px solid #a6b9b2;border-radius:7px}
+.choice button{border:0;padding:6px 12px;border-radius:4px}
+.choice button[aria-pressed=true]{color:white;background:var(--ink)}
+#caps{display:grid;grid-template-columns:repeat(6,1fr)}
+#caps button{font-family:var(--mono)}
+.allocation{margin:21px 0 17px}
+.allocation p{font-size:15px}
+#ruler{height:20px;background:#007164;overflow:hidden;margin:9px 0 5px;display:flex}
+#discard{height:100%;background:repeating-linear-gradient(-55deg,#edceb8 0 6px,#f8e3d3 6px 10px)}
+#edge{height:100%;background:var(--ink)}
+.legend{font-size:13px;gap:3px 9px}
+#inclusion{font-family:var(--mono);font-size:14px}
+.calendar{border-block:1px solid var(--line);padding:14px 0;background:transparent}
+.band{display:grid;align-items:center;grid-template-columns:1.1fr .6fr 2.75fr .8fr .75fr;gap:5px 21px}
+.band+.band{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.period{grid-column:1;grid-row:1/3}
+.period small{display:block;font-size:13px;color:var(--sub)}
+.period .bad{font-size:13px;font-weight:600}
+.policy{font-weight:600;font-size:15px}
+.days{position:relative;cursor:crosshair;height:29px;touch-action:pan-y}
+.days.marked:after{position:absolute;content:"";width:3px;top:-2px;bottom:-2px;left:clamp(0px,var(--where) - 1.5px,100% - 3px);background:white;box-shadow:0 0 0 1px var(--ink);pointer-events:none}
+.days svg{display:block;width:100%;height:100%}
+.count{font:600 18px/1.25 var(--mono);text-align:right}
+.mean{text-align:right;font:15px/1.25 var(--mono)}
+#inspect{font:14px/1.5 var(--mono);color:var(--ink);border-left:3px solid var(--jade);padding-left:11px;margin-top:12px}
+.keys{font-size:14px;color:var(--sub);gap:6px 13px;margin:7px 0}
+.keys i{display:inline-block;vertical-align:middle;margin-right:6px;background:var(--rust);width:10px;height:10px}
+.keys .within i{background:var(--jade)}
+.law{display:grid;grid-template-columns:minmax(0,1fr) 332px;border-radius:9px;overflow:hidden;background:var(--sheet);border:1px solid var(--line);margin:18px 0 12px}
+.chart{padding:21px;min-width:0}
+select{max-width:100%;min-width:0}
+.controls{flex-wrap:nowrap;gap:10px}
+.controls input[type=range]{width:100%;min-width:0;margin:0;accent-color:var(--jade)}
+input[type=number]{font-family:var(--mono);width:78px}
+.controls button{font-size:17px;padding:4px 11px}
+button.plain{text-decoration:underline;text-underline-offset:4px;background:none;color:var(--jade);font-weight:500;padding:4px 0;border:none}
+.actions{gap:5px 17px;margin-top:9px}
+#plot{width:100%;height:182px;display:block;margin:6px 0;cursor:crosshair;touch-action:pan-y}
+aside{padding:24px;background:var(--ink);color:white;min-width:0}
+aside .tag{color:var(--mint);font-size:11px}
+.number{font-size:46px;line-height:1.2;display:block;margin-bottom:13px}
+aside .number:first-of-type{color:var(--mint)}
+aside .help{font-size:14px;color:#d9e9e1;padding-top:12px;border-top:1px solid #537071}
+#ledgerHead{margin-top:18px}
+#ledger{list-style:none;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-block:1px solid var(--line);margin-top:8px}
+#ledger li{text-align:center;font:15px/1.45 var(--mono);padding:10px 1px}
+#ledger li+li{border-left:1px solid var(--line)}
+#ledger small,#ledger b{display:block}
+#ledger small{color:var(--sub);font-size:13px;margin:1px 0}
+#ledger strong{font-size:14px;font-weight:500}
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:19px}
+.prices article{border-top:1px solid var(--ink);padding-top:13px}
+.fraction{font-size:34px;margin:9px 0 0}
+.prices .help{margin:6px 0 12px}
+th,td{padding:7px 0;border-bottom:1px solid var(--line);text-align:right}
+th:first-child{text-align:left}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{font:14px/1.5 var(--mono)}
+thead th{font-size:13px;color:var(--sub)}
+@media(max-width:960px){
+ .band{grid-template-columns:1fr .6fr 2fr .75fr .8fr;gap:6px 13px}
+ .law{grid-template-columns:minmax(0,1fr) 290px}
+ .chart,aside{padding:17px}
+ .prices{gap:20px}
+ #ledger li,#ledger strong{font-size:13px}
+}
+@media(max-width:825px){
+ .law,.prices{grid-template-columns:1fr}
+ .band{grid-template-columns:74px minmax(0,1fr) 84px 90px}
+ .period{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;grid-row:1;grid-column:1/-1}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:5px 14px}
+ aside .help{grid-column:1/-1;margin:0}.number{font-size:39px}
+ #ledger{grid-template-columns:repeat(3,1fr)}#ledger li:nth-child(3n+1){border-left:none}#ledger li:nth-child(n+4){border-top:1px solid var(--line)}
+ #ledger li,#ledger strong{font-size:15px}
+}
+@media(max-width:570px){
+ header{padding:14px 0}.logo{font-size:13px}nav{gap:9px 14px}nav a,footer{font-size:13px}
+ section,.hero{padding:22px 0}h1{font-size:clamp(38px,9.3vw,49px)}
+ #verdict{font-size:15px}.tag{font-size:11px}.help,.keys{font-size:13px}
+ #caps{grid-template-columns:repeat(3,1fr);width:100%}
+ #caps button{padding-inline:7px}
+ .allocation p{font-size:14px}
+ .band{grid-template-columns:1fr auto auto;gap:5px 14px}
+ .days{grid-column:1/-1;height:24px}.band .days:nth-child(3){grid-row:3}.band .days:nth-child(7){grid-row:5}
+ .count{font-size:17px}.mean{font-size:14px}
+ #inspect{font-size:13px}.chart{padding:12px}
+ aside{display:block}.number{font-size:36px}
+ .keys span:last-child{flex:1 0 100%}
+ .group{gap:8px 14px}
+ #ledger li,#ledger strong{font-size:12px}#ledger small{font-size:11px}
+ .controls{gap:6px}.controls .tag{display:none}
+ .controls button{padding-inline:8px}
+ table,tbody,tr{display:block}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr auto;gap:0 12px;border-bottom:1px solid var(--line);padding:6px 0}
+ tbody td,tbody th{border:0;padding:0}td:last-child{grid-column:1/-1;color:var(--sub);font-size:13px}td:last-child:before{content:"95% "}
+}
+@media print{section,.calendar,.law,article{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div>
+ <nav aria-label="Research navigation"><a href="reserve.html">Previous study</a><a href="#example">Nine stalls</a><a href="dependence.html">Same probabilities</a><a href="docs/TILT-RESULTS.md">Full results</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div class="tag">Study 04 &nbsp; / &nbsp; Bybit BTCUSDT &nbsp; / &nbsp; Placement sensitivity</div>
+  <h1>Which nine stalls <em>count?</em></h1>
+  <p class="lead">Nine two-second stalls erase 1% of a half-hour forecast stream. Guarded limits the average loss when each start is equally likely. Tilted protects against a distribution where each start can be up to 10% more likely. What does that extra protection cost?</p>
+  <p id="verdict"></p>
+ </div>
+ <noscript>Enable JavaScript to inspect the schedules or <a href="docs/TILT-RESULTS.md">read the report</a>.</noscript>
+ <section aria-labelledby="sensitivity">
+  <div class="row">
+   <h2 id="sensitivity">Dates over the limit</h2>
+   <div class="choice" id="caps" role="group" aria-label="Maximum inclusion probability relative to uniform"></div>
+  </div>
+  <div class="allocation">
+   <div class="row"><p id="drop"></p><span id="inclusion"></span></div>
+   <div id="ruler" aria-hidden="true"><i id="discard"></i><i id="edge"></i></div>
+   <div class="row legend"><span>Most favorable starts</span><span>Highest losses</span></div>
+  </div>
+  <p class="help">For each policy and date, find the worst <b>expected excess loss per missed decision</b> over Average. The multiplier caps each start’s probability of appearing in a schedule. The limit is +0.0001 half-Brier, or <b>100 millionths</b>. Positive values mean more loss.</p>
+  <div class="keys"><span><i></i>Over 100</span><span class="within"><i></i>Within limit</span><span>Rows show eligible dates in order, breach counts and mean excess in millionths.</span></div>
+  <div id="calendar" class="calendar"></div>
+  <p id="inspect" aria-live="polite"></p>
+  <p class="help">Click a strip or use the arrow keys to inspect a date. Each mark represents one eligible date. The six caps reweight the same historical losses. The rule stays fixed at 1.10×.</p>
+ </section>
+ <section id="example">
+  <div class="row">
+   <h2>From weights to nine starts</h2>
+   <div class="group">
+    <select aria-label="Middle eligible date" id="period"></select>
+    <div class="choice" role="group" aria-label="Policy" id="policy"><button data-name="guarded">Guarded</button><button data-name="tilted">Tilted</button></div>
+   </div>
+  </div>
+  <p class="lead">Fix the cap at <b>1.10×</b>. Drop the 327 starts with the lowest excess loss. Keep the other 3,270 in time order and give each three consecutive tickets. Draw one shift from 0 through 1,089, then take that ticket and every 1,090th ticket after it.</p>
+  <div class="law">
+   <div class="chart">
+    <h3>Realized mean by shift</h3>
+    <div class="keys"><span><i></i>Above 100</span><span class="within"><i></i>At most 100</span><span style="color:var(--purple)">– – Expected mean</span></div>
+    <svg id="plot" role="img" aria-label="Realized excess in millionths across all equally likely schedules. Choose a shift with the slider below."></svg>
+    <div class="controls">
+     <button id="prev" aria-label="Previous shift">←</button>
+     <input type="range" id="shift" min="0" max="1089" step="1" value="0" aria-label="Schedule shift">
+     <button id="next" aria-label="Next shift">→</button>
+     <label class="tag" for="offset">Shift</label>
+     <input type="number" id="offset" min="0" max="1089" step="1" value="0" aria-label="Exact shift">
+    </div>
+    <div class="group actions"><button class="plain" id="zero">Shift 0</button><button class="plain" id="low">Lowest loss</button><button class="plain" id="high">Highest loss</button></div>
+   </div>
+   <aside aria-live="polite" aria-atomic="true">
+    <div><div class="tag">Worst expected excess</div><span class="number" id="expected"></span></div>
+    <div><div class="tag" id="realizedTitle">Selected shift</div><span class="number" id="realized" style="color:white"></span></div>
+    <p class="help" id="detail"></p>
+   </aside>
+  </div>
+  <div id="ledgerHead" class="row"><h3 id="where"></h3><span id="gap" class="legend"></span></div>
+  <ol id="ledger" aria-label="Zero-based start IDs, UTC minute and second, and extra loss in millionths"></ol>
+  <p class="help">Start IDs begin at zero. Each entry shows UTC minute and second after midnight, then excess loss in millionths. At least five half-second slots separate starts, leaving one live refresh after four misses. Every retained start appears in exactly three of the 1,090 schedules.</p>
+  <p class="help">This construction attains the worst allowed expectation on the middle eligible date of each window. A single schedule can exceed the limit. Historical quotes cannot establish how likely these outages are in a live system.</p>
+ </section>
+ <section id="price">
+  <h2>The price in regret</h2>
+  <p class="lead">Regret uses the best single fallback on each policy’s worst nine-stall schedule. The stress scheduler here has no inclusion cap. Savings compare each policy with Average. Positive extra regret means Tilted gives back part of Guarded’s saving.</p>
+  <div id="prices" class="prices"></div>
+  <p class="help">Units are half-Brier per missed decision. Pointwise 95% intervals use 10,000 paired calendar resamples in 14-day blocks. The primary lower endpoint must exceed 0.005. Transfer requires a positive mean and at least 120 eligible dates. The two windows stay separate.</p>
+ </section>
+</main>
+<footer><span>Freeze Budget · Historical stress test</span><nav aria-label="Methods and results"><a href="docs/TILT.md">Protocol</a><a href="docs/TILT-METHOD.md">Proof</a><a href="docs/TILT-RESULTS.md">Results</a><a href="reserve.html">Original reserve</a></nav></footer>
+<script>
+'use strict';
+const data=__TILT__;
+const $=id=>document.getElementById(id);
+const {n,k,gap,caps,limit,panels,shifts,copies}=data;
+const splits=Object.keys(panels),policies=['guarded','tilted'];
+const number=x=>x.toLocaleString('en-US');
+const signed=(v,d=6)=>(v>0?'+':'')+v.toFixed(d).replace('-','−');
+const micro=(v,d=2)=>signed(1e6*v,d);
+const percent=(v,d=2)=>(100*v).toFixed(d)+'%';
+const clamp=(x,max)=>Math.max(0,Math.min(x,max));
+const title=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const coverage=p=>p.dates.length+' of '+p.scheduled+' dates';
+const teal='#006d60',red='#a33d24',purple='#58479b',ink='#102e30';
+const capIndex=caps.indexOf(110);
+let cap=capIndex,selected='tilt',dayIndex=panels.tilt.dates.indexOf(panels.tilt.mid);
+const p0=panels.tilt,p1=panels.bridge;
+$('verdict').innerHTML='At 1.10×, Guarded exceeded the limit on '+p0.stats.guarded.failed[cap]+' of '+p0.dates.length+
+ ' primary dates and Tilted on '+p0.stats.tilted.failed[cap]+'. '+
+ (p0.checks.regret?'':'<span class="bad">Tilted missed the regret target.</span> ')+
+ (p1.checks.coverage?'':'Transfer coverage fell short at '+coverage(p1)+'.');
+
+function press(id,match){
+ for(const b of $(id).querySelectorAll('button')) b.setAttribute('aria-pressed',String(match(b)));
+}
+$('caps').innerHTML=caps.map((c,j)=>'<button data-cap="'+c+'" data-index="'+j+'">'+(c/100).toFixed(2)+'×</button>').join('');
+for(const b of $('caps').querySelectorAll('button')) b.onclick=()=>{cap=Number(b.dataset.index);updateCap();};
+
+function band(split){
+ const p=panels[split];
+ const when=split==='tilt'?'Oct–Dec 2026':'Apr–Aug 2025';
+ return '<div class="band"><div class="period"><h3>'+p.name+'</h3><small>'+when+'</small><small>'+
+   p.dates.length+' / '+p.scheduled+' eligible</small>'+
+   (p.checks.coverage?'':'<span class="bad">Below '+p.minimum+' · descriptive only</span>')+'</div>'+
+   policies.map(name=>{
+     const id=split+'-'+name;
+     return '<div class="policy">'+title(name)+'</div><div id="'+id+'" class="days" role="slider" tabindex="0" aria-label="'+p.name+
+      ' '+title(name)+' date" aria-valuemin="0" aria-valuemax="'+(p.dates.length-1)+'"></div>'+
+      '<div class="count" id="'+id+'-fail"></div><div class="mean" id="'+id+'-mean"></div>';
+   }).join('')+'</div>';
+}
+$('calendar').innerHTML=splits.map(band).join('');
+function inspect(split,index){
+ selected=split;
+ dayIndex=clamp(index,panels[split].dates.length-1);
+ const p=panels[split];
+ for(const s of splits){
+  const panel=panels[s];
+  const j=s===split?dayIndex:panel.dates.indexOf(panel.mid);
+  for(const name of policies){
+   const el=$(s+'-'+name),m=panel.stats[name].daily[j][cap];
+   el.setAttribute('aria-valuenow',j);
+   el.setAttribute('aria-valuetext',panel.dates[j]+', '+micro(m)+' millionths');
+   el.style.setProperty('--where',((j+.5)/panel.dates.length*100)+'%');
+   el.classList.toggle('marked',s===split);
+  }
+ }
+ $('inspect').textContent=p.dates[dayIndex]+' UTC   ·   Guarded '+micro(p.stats.guarded.daily[dayIndex][cap])+
+    '   ·   Tilted '+micro(p.stats.tilted.daily[dayIndex][cap])+' millionths';
+}
+for(const s of splits) for(const name of policies){
+ const el=$(s+'-'+name),count=panels[s].dates.length;
+ const choose=e=>{
+   const box=el.getBoundingClientRect();
+   inspect(s,Math.floor(count*(e.clientX-box.left)/box.width));
+ };
+ el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);choose(e);};
+ el.onpointermove=e=>{if(el.hasPointerCapture(e.pointerId))choose(e);};
+ el.onkeydown=e=>{
+   const i=Number(el.getAttribute('aria-valuenow'));
+   const keys={ArrowLeft:i-1,ArrowRight:i+1,ArrowUp:i+1,ArrowDown:i-1,Home:0,End:count-1};
+   if(e.key in keys){e.preventDefault();inspect(s,keys[e.key]);}
+ };
+ el.onfocus=()=>inspect(s,Number(el.getAttribute('aria-valuenow')));
+}
+function updateCap(){
+ press('caps',b=>Number(b.dataset.index)===cap);
+ const multiplier=caps[cap];
+ const whole=Math.floor(n*100/multiplier),part=n*100%multiplier,excluded=n-whole-Number(part>0);
+ $('drop').innerHTML='<b>'+number(excluded)+' excluded</b> · '+number(whole)+' at the cap'+
+    (part?' · one at '+part+'/'+multiplier+' of the cap':'');
+ $('discard').style.width=100*excluded/n+'%';
+ $('edge').style.width=part?'2px':'0';
+ $('inclusion').textContent='Equal '+percent(k/n,4)+' → cap '+percent(k/n*multiplier/100,4);
+ for(const s of splits) for(const name of policies){
+   const p=panels[s],id=s+'-'+name,r=p.stats[name],fail=r.failed[cap];
+   $(id+'-fail').textContent=fail+'/'+p.dates.length;
+   $(id+'-fail').className='count '+(fail?'bad':'good');
+   $(id+'-mean').textContent=micro(r.means[cap]);
+   $(id).innerHTML='<svg viewBox="0 0 '+r.daily.length*5+' 10" preserveAspectRatio="none" aria-hidden="true">'+
+      r.daily.map((v,i)=>'<rect x="'+(i*5)+'" width="4.1" height="10" fill="'+(v[cap]>limit?red:teal)+'"/>').join('')+'</svg>';
+ }
+ inspect(selected,dayIndex);
+}
+updateCap();
+
+for(const s of splits){
+ const p=panels[s];
+ $('period').add(new Option(p.name+' · '+p.mid,s));
+}
+$('period').value='tilt';
+let policy='tilted',offset=0,path,schedules,view;
+function time(i){
+ const sec=61+i/2;
+ return String(Math.floor(sec/60)).padStart(2,'0')+':'+(sec%60).toFixed(1).padStart(4,'0');
+}
+function draw(){
+ const plot=$('plot'),width=plot.clientWidth,height=plot.clientHeight;
+ const left=49,right=width-12,top=29,bottom=height-25;
+ const values=schedules.map(s=>s.outcome*1e6);
+ const smallest=Math.min(...values),largest=Math.max(...values);
+ const log=smallest>0;
+ const map=log?Math.log10:(x=>Math.asinh(x/10));
+ const a=map(smallest),b=map(largest),pad=Math.max((b-a)*.055,.025);
+ const x=i=>left+(right-left)*i/(shifts-1);
+ const y=v=>bottom-(bottom-top)*(map(v)-a+pad)/(b-a+2*pad);
+ const line=(x1,y1,x2,y2,color,dash='')=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+color+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';
+ const label=(u,v,text,align='start')=>'<text x="'+u+'" y="'+v+'" text-anchor="'+align+'">'+text+'</text>';
+ let html='<g fill="#425f5e" font-family="Segoe UI,Arial,sans-serif" font-size="12">'+
+   label(0,13,log?'Millionths · log scale':'Millionths · asinh scale')+
+   label(left,height-5,'0')+label((left+right)/2,height-5,'Shift','middle')+label(right,height-5,number(shifts-1),'end');
+ let lastY=Infinity;
+ for(const t of [-1000,-100,0,10,25,50,100,200,500,1000,2000,5000,10000]){
+   if(log && t<=0) continue;
+   const yy=y(t);
+   if(yy>bottom+2 || yy<top-2 || lastY-yy<15)continue;
+   lastY=yy;
+   html+=line(left,yy,right,yy,'#d1dfd6')+label(left-6,yy+4,number(t),'end');
+ }
+ html+=values.map((v,i)=>'<circle cx="'+x(i).toFixed(2)+'" cy="'+y(v).toFixed(2)+'" r="1.45" opacity=".68" fill="'+
+   (v>limit*1e6?red:teal)+'"/>').join('');
+ const expY=y(path.expected*1e6);
+ html+=line(left,expY,right,expY,purple,'5 3');
+ plot.innerHTML=html+'</g><g id="active"></g>';
+ view={left,right,mark(i){
+   $('active').innerHTML=line(x(i),top-4,x(i),bottom+3,ink)+
+     '<circle cx="'+x(i)+'" cy="'+y(values[i])+'" r="5" fill="'+ink+'" stroke="white" stroke-width="1.6"/>';
+ }};
+}
+function chooseShift(next){
+ offset=clamp(Math.round(next),shifts-1);
+ const row=schedules[offset],p=panels[$('period').value];
+ $('offset').value=offset;
+ $('shift').value=offset;
+ $('prev').disabled=offset===0;
+ $('next').disabled=offset===shifts-1;
+ view.mark(offset);
+ $('expected').textContent=micro(path.expected);
+ $('realizedTitle').textContent='Realized at shift '+number(offset);
+ $('realized').textContent=micro(row.outcome);
+ $('detail').textContent='Millionths of half-Brier per miss. Equal inclusion gives '+micro(path.uniform)+'. Under the 1.10× law, '+
+   number(path.above)+' of '+number(shifts)+' shifts exceed 100.';
+ const spacing=Math.min(...row.ids.slice(1).map((idx,j)=>idx-row.ids[j]));
+ $('where').textContent=p.mid+' · '+title(policy);
+ $('gap').textContent='Shortest start gap '+spacing+' slots · minimum '+gap+' required';
+ $('ledger').innerHTML=row.ids.map(i=>'<li><b>#'+i+'</b><small>'+time(i)+'</small><strong>'+
+    micro(path.values[i],2)+'</strong></li>').join('');
+}
+function loadLaw(){
+ const p=panels[$('period').value];
+ path=p.paths[policy];
+ press('policy',b=>b.dataset.name===policy);
+ schedules=Array.from({length:shifts},(_,u)=>{
+   const ids=Array.from({length:k},(_,j)=>path.kept[Math.floor((u+j*shifts)/copies)]);
+   return {ids,outcome:ids.reduce((total,i)=>total+path.values[i],0)/k};
+ });
+ draw();
+ chooseShift(offset);
+}
+$('period').onchange=loadLaw;
+for(const b of $('policy').querySelectorAll('button')) b.onclick=()=>{policy=b.dataset.name;loadLaw();};
+$('shift').oninput=e=>chooseShift(Number(e.target.value));
+$('offset').oninput=e=>{
+ const v=e.target.valueAsNumber;
+ if(Number.isInteger(v)&&v>=0&&v<shifts)chooseShift(v);
+};
+$('offset').onchange=e=>chooseShift(Number(e.target.value)||0);
+$('prev').onclick=()=>chooseShift(offset-1);
+$('next').onclick=()=>chooseShift(offset+1);
+$('zero').onclick=()=>chooseShift(0);
+$('low').onclick=()=>chooseShift(path.low);
+$('high').onclick=()=>chooseShift(path.high);
+function seek(e){
+ const pos=e.clientX-$('plot').getBoundingClientRect().left;
+ chooseShift((pos-view.left)*(shifts-1)/(view.right-view.left));
+}
+$('plot').onpointerdown=e=>{$('plot').setPointerCapture(e.pointerId);seek(e);};
+$('plot').onpointermove=e=>{if($('plot').hasPointerCapture(e.pointerId))seek(e);};
+window.addEventListener('resize',()=>{draw();chooseShift(offset);});
+loadLaw();
+
+function contrast(label,e){
+ return '<tr><th scope="row">'+label+'</th><td>'+signed(e.mean)+'</td><td>['+signed(e.lo)+', '+signed(e.hi)+']</td></tr>';
+}
+function prices(p){
+ const status=p.checks.coverage?(p.checks.regret?'Regret passed':'Regret failed'):'Coverage failed · descriptive only';
+ return '<article><div class="row"><h3>'+p.name+'</h3><span class="tag '+(p.checks.coverage&&p.checks.regret?'good':'bad')+'">'+status+'</span></div>'+
+   '<p class="fraction">'+percent(p.stats.guarded.fraction)+' → '+percent(p.stats.tilted.fraction)+'</p>'+
+   '<p class="help">Average proposal share accepted, Guarded to Tilted</p>'+
+   '<table aria-label="'+p.name+' nine-stall regret contrasts"><thead><tr><th>Nine stalls</th><th>Mean</th><th>95% interval</th></tr></thead><tbody>'+
+   contrast('Guarded saved',p.saved.guarded)+contrast('Tilted saved',p.saved.tilted)+contrast('Extra regret',p.extra)+'</tbody></table>'+
+   '<p class="help">Largest upper endpoint for added damage across 1, 9 and 45 stalls was '+signed(Math.max(...p.damage.map(d=>d.hi)))+
+   ' against the +0.0005 limit. Damage compares with fresh forecasts.</p></article>';
+}
+$('prices').innerHTML=splits.map(s=>prices(panels[s])).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="406" viewBox="0 0 1010 406" role="img" aria-labelledby="h d">
+<title id="h">Fixed marginal probabilities can hide larger overruns</title>
+<desc id="d">On all 76 dates, separating starts by loss increases mean overrun and reduces the probability of breaching the limit.</desc>
+<rect width="1010" height="406" fill="#fff"/>
+<g font-family="Arial, sans-serif">
+<text x="6" y="24" font-size="22" text-anchor="start" fill="#122e32" font-weight="700">Expected overrun</text>
+<text x="6" y="48" font-size="16" text-anchor="start" fill="#476262" font-weight="400">One point per day  ·  Both axes in millionths</text>
+<path d="M75.0 71v266 M75 337.0h266" stroke="#d0ded6"/>
+<text x="75.0" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">0</text>
+<text x="65" y="342.0" font-size="16" text-anchor="end" fill="#476262" font-weight="400">0</text>
+<path d="M141.5 71v266 M75 270.5h266" stroke="#d0ded6"/>
+<text x="141.5" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">50</text>
+<text x="65" y="275.5" font-size="16" text-anchor="end" fill="#476262" font-weight="400">50</text>
+<path d="M208.0 71v266 M75 204.0h266" stroke="#d0ded6"/>
+<text x="208.0" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">100</text>
+<text x="65" y="209.0" font-size="16" text-anchor="end" fill="#476262" font-weight="400">100</text>
+<path d="M274.5 71v266 M75 137.5h266" stroke="#d0ded6"/>
+<text x="274.5" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">150</text>
+<text x="65" y="142.5" font-size="16" text-anchor="end" fill="#476262" font-weight="400">150</text>
+<path d="M341.0 71v266 M75 71.0h266" stroke="#d0ded6"/>
+<text x="341.0" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">200</text>
+<text x="65" y="76.0" font-size="16" text-anchor="end" fill="#476262" font-weight="400">200</text>
+<path d="M75 337l266 -266" stroke="#627376" stroke-width="1.5" stroke-dasharray="4 4"/>
+<g transform="translate(19 204.0) rotate(-90)">
+<text x="0" y="0" font-size="17" text-anchor="middle" fill="#122e32" font-weight="400">Separated by loss</text>
+</g>
+<text x="208.0" y="391" font-size="17" text-anchor="middle" fill="#122e32" font-weight="400">Chronological</text>
+<circle cx="98.191" cy="297.813" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-01 · 17.437 to 29.464</title></circle>
+<circle cx="101.616" cy="289.334" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-02 · 20.012 to 35.839</title></circle>
+<circle cx="125.596" cy="270.944" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-03 · 38.042 to 49.666</title></circle>
+<circle cx="107.630" cy="289.075" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-04 · 24.534 to 36.034</title></circle>
+<circle cx="112.996" cy="257.162" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-05 · 28.569 to 60.029</title></circle>
+<circle cx="104.344" cy="286.904" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-06 · 22.063 to 37.666</title></circle>
+<circle cx="106.827" cy="293.302" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-07 · 23.930 to 32.856</title></circle>
+<circle cx="104.491" cy="283.655" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-08 · 22.174 to 40.109</title></circle>
+<circle cx="109.873" cy="271.919" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-09 · 26.221 to 48.933</title></circle>
+<circle cx="99.830" cy="298.623" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-10 · 18.669 to 28.855</title></circle>
+<circle cx="132.144" cy="267.246" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-11 · 42.965 to 52.447</title></circle>
+<circle cx="92.586" cy="308.907" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-12 · 13.223 to 21.122</title></circle>
+<circle cx="166.924" cy="157.621" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-13 · 69.116 to 134.871</title></circle>
+<circle cx="103.496" cy="286.355" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-14 · 21.425 to 38.079</title></circle>
+<circle cx="119.276" cy="236.566" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-15 · 33.290 to 75.514</title></circle>
+<circle cx="104.728" cy="278.040" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-16 · 22.352 to 44.331</title></circle>
+<circle cx="104.633" cy="297.084" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-17 · 22.281 to 30.012</title></circle>
+<circle cx="86.854" cy="319.204" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-18 · 8.912 to 13.380</title></circle>
+<circle cx="112.135" cy="257.102" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-19 · 27.921 to 60.073</title></circle>
+<circle cx="130.130" cy="221.094" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-20 · 41.451 to 87.147</title></circle>
+<circle cx="103.325" cy="283.648" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-21 · 21.297 to 40.115</title></circle>
+<circle cx="110.965" cy="266.680" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-22 · 27.041 to 52.872</title></circle>
+<circle cx="118.474" cy="243.759" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-23 · 32.687 to 70.106</title></circle>
+<circle cx="108.961" cy="273.181" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-24 · 25.535 to 47.985</title></circle>
+<circle cx="96.455" cy="307.429" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-25 · 16.132 to 22.234</title></circle>
+<circle cx="163.764" cy="149.501" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-26 · 66.740 to 140.977</title></circle>
+<circle cx="104.595" cy="284.310" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-27 · 22.252 to 39.617</title></circle>
+<circle cx="104.560" cy="285.544" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-28 · 22.225 to 38.689</title></circle>
+<circle cx="107.861" cy="283.230" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-29 · 24.707 to 40.429</title></circle>
+<circle cx="169.983" cy="153.773" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-30 · 71.416 to 137.764</title></circle>
+<circle cx="97.592" cy="297.672" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-10-31 · 16.986 to 29.570</title></circle>
+<circle cx="94.098" cy="310.412" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-01 · 14.359 to 19.991</title></circle>
+<circle cx="110.960" cy="266.388" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-02 · 27.038 to 53.092</title></circle>
+<circle cx="105.689" cy="278.511" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-03 · 23.075 to 43.977</title></circle>
+<circle cx="137.584" cy="195.903" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-04 · 47.056 to 106.088</title></circle>
+<circle cx="107.931" cy="273.368" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-05 · 24.760 to 47.844</title></circle>
+<circle cx="157.755" cy="170.751" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-06 · 62.222 to 124.999</title></circle>
+<circle cx="93.286" cy="311.732" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-07 · 13.749 to 18.998</title></circle>
+<circle cx="100.350" cy="305.915" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-08 · 19.060 to 23.372</title></circle>
+<circle cx="182.454" cy="116.366" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-09 · 80.793 to 165.890</title></circle>
+<circle cx="106.293" cy="280.265" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-10 · 23.529 to 42.658</title></circle>
+<circle cx="101.640" cy="290.426" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-11 · 20.030 to 35.018</title></circle>
+<circle cx="109.805" cy="262.394" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-12 · 26.169 to 56.094</title></circle>
+<circle cx="109.165" cy="263.582" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-13 · 25.688 to 55.201</title></circle>
+<circle cx="108.439" cy="277.875" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-14 · 25.142 to 44.455</title></circle>
+<circle cx="154.955" cy="167.890" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-15 · 60.117 to 127.151</title></circle>
+<circle cx="122.195" cy="230.528" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-16 · 35.485 to 80.054</title></circle>
+<circle cx="113.956" cy="248.168" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-17 · 29.290 to 66.791</title></circle>
+<circle cx="115.308" cy="253.515" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-18 · 30.307 to 62.771</title></circle>
+<circle cx="121.975" cy="232.206" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-19 · 35.320 to 78.792</title></circle>
+<circle cx="117.053" cy="242.517" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-20 · 31.619 to 71.040</title></circle>
+<circle cx="108.532" cy="268.749" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-21 · 25.212 to 51.317</title></circle>
+<circle cx="107.430" cy="274.547" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-22 · 24.384 to 46.957</title></circle>
+<circle cx="139.531" cy="193.895" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-23 · 48.520 to 107.598</title></circle>
+<circle cx="125.345" cy="219.850" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-24 · 37.853 to 88.082</title></circle>
+<circle cx="125.253" cy="214.380" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-25 · 37.784 to 92.196</title></circle>
+<circle cx="153.813" cy="163.131" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-26 · 59.258 to 130.729</title></circle>
+<circle cx="113.300" cy="262.208" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-27 · 28.797 to 56.234</title></circle>
+<circle cx="100.811" cy="293.463" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-28 · 19.407 to 32.735</title></circle>
+<circle cx="88.339" cy="315.313" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-29 · 10.029 to 16.306</title></circle>
+<circle cx="145.143" cy="190.328" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-11-30 · 52.739 to 110.280</title></circle>
+<circle cx="115.624" cy="248.175" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-01 · 30.545 to 66.786</title></circle>
+<circle cx="113.405" cy="255.435" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-02 · 28.876 to 61.327</title></circle>
+<circle cx="119.282" cy="246.241" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-03 · 33.295 to 68.240</title></circle>
+<circle cx="154.813" cy="164.710" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-04 · 60.010 to 129.541</title></circle>
+<circle cx="165.867" cy="163.857" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-05 · 68.321 to 130.182</title></circle>
+<circle cx="148.289" cy="169.819" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-06 · 55.105 to 125.700</title></circle>
+<circle cx="146.411" cy="183.622" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-07 · 53.692 to 115.322</title></circle>
+<circle cx="156.577" cy="154.907" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-08 · 61.336 to 136.912</title></circle>
+<circle cx="127.422" cy="215.671" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-09 · 39.415 to 91.225</title></circle>
+<circle cx="128.541" cy="210.291" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-10 · 40.256 to 95.270</title></circle>
+<circle cx="150.199" cy="171.328" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-11 · 56.541 to 124.566</title></circle>
+<circle cx="119.886" cy="233.063" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-12 · 33.749 to 78.148</title></circle>
+<circle cx="110.419" cy="263.566" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-13 · 26.631 to 55.214</title></circle>
+<circle cx="122.577" cy="231.722" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-14 · 35.772 to 79.156</title></circle>
+<circle cx="148.324" cy="169.547" r="3.5" fill="#a33920" fill-opacity=".6" stroke="#a33920" stroke-width=".6"><title>2026-12-15 · 55.131 to 125.905</title></circle>
+<text x="364" y="99" font-size="16" text-anchor="start" fill="#122e32" font-weight="700">Mean</text>
+<text x="364" y="136" font-size="16" text-anchor="start" fill="#476262" font-weight="400">Time order</text>
+<text x="364" y="164" font-size="23" text-anchor="start" fill="#122e32" font-weight="700">33.80</text>
+<text x="364" y="214" font-size="16" text-anchor="start" fill="#476262" font-weight="400">Separated</text>
+<text x="364" y="242" font-size="23" text-anchor="start" fill="#a33920" font-weight="700">67.86</text>
+<text x="364" y="296" font-size="19" text-anchor="start" fill="#a33920" font-weight="700">76 of 76</text>
+<text x="364" y="320" font-size="18" text-anchor="start" fill="#a33920" font-weight="400">higher</text>
+<text x="521" y="24" font-size="22" text-anchor="start" fill="#122e32" font-weight="700">Chance of a breach</text>
+<text x="521" y="48" font-size="16" text-anchor="start" fill="#476262" font-weight="400">One point per day  ·  Both axes in percent</text>
+<path d="M590.0 71v266 M590 337.0h266" stroke="#d0ded6"/>
+<text x="590.0" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">0</text>
+<text x="580" y="342.0" font-size="16" text-anchor="end" fill="#476262" font-weight="400">0</text>
+<path d="M656.5 71v266 M590 270.5h266" stroke="#d0ded6"/>
+<text x="656.5" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">15</text>
+<text x="580" y="275.5" font-size="16" text-anchor="end" fill="#476262" font-weight="400">15</text>
+<path d="M723.0 71v266 M590 204.0h266" stroke="#d0ded6"/>
+<text x="723.0" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">30</text>
+<text x="580" y="209.0" font-size="16" text-anchor="end" fill="#476262" font-weight="400">30</text>
+<path d="M789.5 71v266 M590 137.5h266" stroke="#d0ded6"/>
+<text x="789.5" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">45</text>
+<text x="580" y="142.5" font-size="16" text-anchor="end" fill="#476262" font-weight="400">45</text>
+<path d="M856.0 71v266 M590 71.0h266" stroke="#d0ded6"/>
+<text x="856.0" y="360" font-size="16" text-anchor="middle" fill="#476262" font-weight="400">60</text>
+<text x="580" y="76.0" font-size="16" text-anchor="end" fill="#476262" font-weight="400">60</text>
+<path d="M590 337l266 -266" stroke="#627376" stroke-width="1.5" stroke-dasharray="4 4"/>
+<g transform="translate(534 204.0) rotate(-90)">
+<text x="0" y="0" font-size="17" text-anchor="middle" fill="#122e32" font-weight="400">Separated by loss</text>
+</g>
+<text x="723.0" y="391" font-size="17" text-anchor="middle" fill="#122e32" font-weight="400">Chronological</text>
+<circle cx="749.031" cy="296.870" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-01 · 35.872 to 9.052</title></circle>
+<circle cx="743.743" cy="289.955" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-02 · 34.679 to 10.612</title></circle>
+<circle cx="658.330" cy="302.564" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-03 · 15.413 to 7.768</title></circle>
+<circle cx="698.190" cy="296.192" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-04 · 24.404 to 9.205</title></circle>
+<circle cx="760.826" cy="261.891" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-05 · 38.532 to 16.942</title></circle>
+<circle cx="745.777" cy="292.531" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-06 · 35.138 to 10.031</title></circle>
+<circle cx="669.719" cy="304.326" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-07 · 17.982 to 7.370</title></circle>
+<circle cx="746.183" cy="288.464" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-08 · 35.229 to 10.948</title></circle>
+<circle cx="770.587" cy="279.516" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-09 · 40.734 to 12.966</title></circle>
+<circle cx="697.376" cy="297.412" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-10 · 24.220 to 8.930</title></circle>
+<circle cx="628.232" cy="302.293" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-11 · 8.624 to 7.829</title></circle>
+<circle cx="730.321" cy="301.615" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-12 · 31.651 to 7.982</title></circle>
+<circle cx="753.911" cy="240.199" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-13 · 36.972 to 21.835</title></circle>
+<circle cx="751.064" cy="288.735" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-14 · 36.330 to 10.887</title></circle>
+<circle cx="774.654" cy="243.859" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-15 · 41.651 to 21.009</title></circle>
+<circle cx="762.859" cy="278.838" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-16 · 38.991 to 13.119</title></circle>
+<circle cx="668.498" cy="313.003" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-17 · 17.706 to 5.413</title></circle>
+<circle cx="716.086" cy="307.987" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-18 · 28.440 to 6.544</title></circle>
+<circle cx="770.994" cy="259.586" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-19 · 40.826 to 17.462</title></circle>
+<circle cx="774.248" cy="249.825" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-20 · 41.560 to 19.664</title></circle>
+<circle cx="762.046" cy="288.599" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-21 · 38.807 to 10.917</title></circle>
+<circle cx="757.165" cy="279.787" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-22 · 37.706 to 12.905</title></circle>
+<circle cx="763.266" cy="255.112" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-23 · 39.083 to 18.471</title></circle>
+<circle cx="764.080" cy="283.854" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-24 · 39.266 to 11.988</title></circle>
+<circle cx="687.208" cy="310.156" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-25 · 21.927 to 6.055</title></circle>
+<circle cx="753.098" cy="230.437" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-26 · 36.789 to 24.037</title></circle>
+<circle cx="753.911" cy="293.073" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-27 · 36.972 to 9.908</title></circle>
+<circle cx="748.624" cy="293.209" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-28 · 35.780 to 9.878</title></circle>
+<circle cx="736.829" cy="295.378" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-29 · 33.119 to 9.388</title></circle>
+<circle cx="748.624" cy="243.995" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-30 · 35.780 to 20.979</title></circle>
+<circle cx="743.743" cy="295.514" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-10-31 · 34.679 to 9.358</title></circle>
+<circle cx="683.954" cy="301.615" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-01 · 21.193 to 7.982</title></circle>
+<circle cx="762.046" cy="273.550" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-02 · 38.807 to 14.312</title></circle>
+<circle cx="766.520" cy="285.888" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-03 · 39.817 to 11.529</title></circle>
+<circle cx="771.401" cy="235.725" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-04 · 40.917 to 22.844</title></circle>
+<circle cx="757.165" cy="286.159" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-05 · 37.706 to 11.468</title></circle>
+<circle cx="756.352" cy="233.556" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-06 · 37.523 to 23.333</title></circle>
+<circle cx="679.073" cy="303.242" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-07 · 20.092 to 7.615</title></circle>
+<circle cx="633.927" cy="304.055" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-08 · 9.908 to 7.431</title></circle>
+<circle cx="748.217" cy="232.878" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-09 · 35.688 to 23.486</title></circle>
+<circle cx="758.792" cy="292.396" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-10 · 38.073 to 10.061</title></circle>
+<circle cx="740.083" cy="292.396" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-11 · 33.853 to 10.061</title></circle>
+<circle cx="766.520" cy="258.637" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-12 · 39.817 to 17.676</title></circle>
+<circle cx="765.706" cy="263.111" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-13 · 39.633 to 16.667</title></circle>
+<circle cx="755.131" cy="287.786" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-14 · 37.248 to 11.101</title></circle>
+<circle cx="755.945" cy="229.217" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-15 · 37.431 to 24.312</title></circle>
+<circle cx="764.080" cy="227.048" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-16 · 39.266 to 24.801</title></circle>
+<circle cx="772.621" cy="242.232" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-17 · 41.193 to 21.376</title></circle>
+<circle cx="763.673" cy="264.467" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-18 · 39.174 to 16.361</title></circle>
+<circle cx="768.554" cy="241.283" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-19 · 40.275 to 21.590</title></circle>
+<circle cx="776.281" cy="250.774" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-20 · 42.018 to 19.450</title></circle>
+<circle cx="764.080" cy="272.873" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-21 · 39.266 to 14.465</title></circle>
+<circle cx="757.165" cy="283.312" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-22 · 37.706 to 12.110</title></circle>
+<circle cx="763.266" cy="223.523" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-23 · 39.083 to 25.596</title></circle>
+<circle cx="778.722" cy="230.302" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-24 · 42.569 to 24.067</title></circle>
+<circle cx="773.841" cy="216.473" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-25 · 41.468 to 27.187</title></circle>
+<circle cx="763.673" cy="227.319" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-26 · 39.174 to 24.740</title></circle>
+<circle cx="766.113" cy="270.703" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-27 · 39.725 to 14.954</title></circle>
+<circle cx="742.116" cy="302.970" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-28 · 34.312 to 7.676</title></circle>
+<circle cx="714.052" cy="298.225" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-29 · 27.982 to 8.746</title></circle>
+<circle cx="760.419" cy="229.217" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-11-30 · 38.440 to 24.312</title></circle>
+<circle cx="768.147" cy="253.214" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-01 · 40.183 to 18.899</title></circle>
+<circle cx="766.520" cy="264.331" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-02 · 39.817 to 16.391</title></circle>
+<circle cx="762.453" cy="263.111" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-03 · 38.899 to 16.667</title></circle>
+<circle cx="766.927" cy="233.556" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-04 · 39.908 to 23.333</title></circle>
+<circle cx="752.691" cy="243.724" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-05 · 36.697 to 21.040</title></circle>
+<circle cx="772.214" cy="216.880" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-06 · 41.101 to 27.095</title></circle>
+<circle cx="761.639" cy="220.947" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-07 · 38.716 to 26.177</title></circle>
+<circle cx="773.841" cy="228.133" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-08 · 41.468 to 24.557</title></circle>
+<circle cx="772.214" cy="230.302" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-09 · 41.101 to 24.067</title></circle>
+<circle cx="773.841" cy="215.117" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-10 · 41.468 to 27.492</title></circle>
+<circle cx="772.214" cy="217.693" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-11 · 41.101 to 26.911</title></circle>
+<circle cx="773.028" cy="239.250" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-12 · 41.284 to 22.049</title></circle>
+<circle cx="764.486" cy="273.550" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-13 · 39.358 to 14.312</title></circle>
+<circle cx="772.621" cy="243.588" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-14 · 41.193 to 21.070</title></circle>
+<circle cx="760.826" cy="225.014" r="3.5" fill="#00695e" fill-opacity=".6" stroke="#00695e" stroke-width=".6"><title>2026-12-15 · 38.532 to 25.260</title></circle>
+<text x="879" y="99" font-size="16" text-anchor="start" fill="#122e32" font-weight="700">Mean</text>
+<text x="879" y="136" font-size="16" text-anchor="start" fill="#476262" font-weight="400">Time order</text>
+<text x="879" y="164" font-size="23" text-anchor="start" fill="#122e32" font-weight="700">35.59%</text>
+<text x="879" y="214" font-size="16" text-anchor="start" fill="#476262" font-weight="400">Separated</text>
+<text x="879" y="242" font-size="23" text-anchor="start" fill="#00695e" font-weight="700">16.08%</text>
+<text x="879" y="296" font-size="19" text-anchor="start" fill="#00695e" font-weight="700">76 of 76</text>
+<text x="879" y="320" font-size="18" text-anchor="start" fill="#00695e" font-weight="400">lower</text>
+<path d="M499 6V396" stroke="#c7d6d0"/></g></svg>

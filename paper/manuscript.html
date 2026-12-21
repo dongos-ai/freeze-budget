@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When a forecast stops arriving · Freeze Budget</title>
+<style>
+@page{size:letter;margin:0}
+:root{
+ --ink:#122e32;--teal:#00695e;--rust:#a33920;--grey:#456061;
+ --rule:#c7d6d0;--light:#edf5ef;--sand:#f8f6ee;
+ --sans:Arial,"Helvetica Neue",sans-serif;
+ --serif:Georgia,"Times New Roman",serif;
+ --math:"Cambria Math","Times New Roman",serif;
+ --mono:Consolas,"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font:16px/1.36 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums}
+section.page{
+ width:8.5in;height:11in;box-sizing:border-box;
+ position:relative;padding:40px 61px 82px;
+ page-break-after:always;break-after:page;break-inside:avoid;
+ display:flex;flex-direction:column;background:white;
+}
+section.page:last-child{page-break-after:auto;break-after:auto}
+header,footer,.mast{display:flex;align-items:center;justify-content:space-between}
+header{
+ height:35px;flex:0 0 35px;padding-bottom:13px;border-bottom:1px solid var(--ink);
+ letter-spacing:1.3px;text-transform:uppercase;color:var(--grey);
+ font:700 11px/1 var(--sans)
+}
+.mast{gap:10px;font-size:12px;color:var(--ink);letter-spacing:1.8px}
+footer{
+ position:absolute;bottom:32px;left:61px;right:61px;padding-top:10px;
+ border-top:1px solid var(--rule);font:12px/1.25 var(--sans);color:var(--grey)
+}
+footer strong{font:700 13px/1 var(--mono);color:var(--teal)}
+article{margin-top:18px;display:flex;flex-direction:column;justify-content:space-between;flex:1;min-height:0;gap:12px}
+article>*{flex:0 0 auto}
+h1,h2,h3,p,figure,figcaption,table{margin:0}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.07;letter-spacing:-1.4px}
+h1{font-size:47px}
+h2{font-size:36px}
+h3{font:700 17px/1.2 var(--sans);letter-spacing:-.26px;margin:0 0 6px}
+p+p{margin-top:7px}
+strong{font-weight:700}
+a{color:var(--teal);text-decoration:underline;text-decoration-thickness:.7px;text-underline-offset:2px}
+sub,sup{font-size:.72em;line-height:0}
+i{font-family:var(--math)}
+small,figcaption,.note{font:13.1px/1.38 var(--sans);color:var(--grey)}
+figcaption{margin-top:6px}
+.key{font:700 11px/1.25 var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--teal)}
+.lead{font-size:18px;line-height:1.35;margin-top:9px;color:var(--grey)}
+.finding{padding:14px 17px;background:var(--light);border-left:3px solid var(--teal)}
+.finding .key{display:block;margin-bottom:5px}
+.red{color:var(--rust)}
+.green{color:var(--teal)}
+.math{font:18px/1.34 var(--math);white-space:nowrap}
+.eq{
+ display:flex;justify-content:space-between;align-items:center;gap:9px;
+ background:var(--sand);padding:11px 17px
+}
+.eq>div:first-child{flex:1;text-align:center}
+.eq .num{font:12px/1 var(--mono);color:var(--grey)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.two p,.compact{font-size:15.2px;line-height:1.34}
+.fullpic{display:block;width:100%;height:auto}
+table{width:100%;border-collapse:collapse;font:14px/1.25 var(--sans)}
+td,th{text-align:right;border-bottom:1px solid var(--rule);padding:6px 7px}
+td:first-child,th:first-child{text-align:left;padding-left:3px}
+th:last-child,td:last-child{padding-right:4px}
+thead th{font-size:12px;color:var(--grey);border-bottom:1px solid var(--ink)}
+tbody th{font-weight:500}
+tbody tr.focus{background:var(--light)}
+code{font:12px/1.1 var(--mono);white-space:nowrap}
+svg text{font-family:var(--sans)}
+.final{font-size:15px;line-height:1.32} #page-3 article,.final article{gap:9px} #page-3 td,#page-3 th{padding-block:4px} #page-3 img.fullpic,.final img.fullpic{width:96%;margin-inline:auto}
+.theorem{font-size:15px;line-height:1.32}
+.theorem .finding{padding:10px 15px}
+.theorem article{gap:9px}
+.final .finding{padding:11px 14px}
+#page-8 td,#page-8 th{padding-block:4px}
+#page-8 img.fullpic{width:94%}
+#page-9 .eq{margin:7px 0;display:block;text-align:center;font:17px/1.25 var(--math)}
+.stamp{padding-top:10px;border-top:1px solid var(--rule)}
+#page-10 img.fullpic{width:91%}
+@media screen{body{background:#e4e9e6}section.page{margin:18px auto;box-shadow:0 8px 28px #23363319}}
+@media print{html,body{background:white}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<section id="page-1" class="page compact" aria-label="Research note &nbsp; / &nbsp; Market microstructure">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Research note &nbsp; / &nbsp; Market microstructure</span></header>
+<article>
+<div>
+  <h1>When a forecast stops arriving</h1>
+  <p class="lead">Nine two-second stalls erase exactly 1% of a half-hour price forecast stream. Their timing changes the cost to a subscriber.</p>
+</div>
+<div class="finding">
+  <span class="key">Abstract</span>
+  <p>Which forecast survives an outage depends on who gets to pick the missing updates and the benchmark. A fixed blend cut worst regret by 13.35% on paired Binance and Bybit dates yet exceeded its average-loss limit. A later rule protected every nine-stall schedule. Even perfect hindsight along that proposal could not reach the target gain. Moving the input cutoff half a second earlier cut worst regret against each clock’s own experts on all 152 instrument-days. Giving both clocks the same six experts reversed 151 rankings.</p>
+</div>
+<div>
+  <h3>The information available during a stall</h3>
+  <p>Every 500 ms the publisher predicts whether the midpoint will fall, stay flat or rise over the next half-second. A healthy packet supplies the current prediction and four future horizons. At each missed update the subscriber can mix three experts. It can carry the last prediction, use the cached 60-second class frequencies or take the matching future horizon. Average is a calibrated blend.</p>
+</div>
+<figure>
+  <svg class="fullpic" viewBox="0 0 694 104" role="img" aria-label="One healthy packet at i minus one provides four forecasts for the following missed decisions. The next healthy packet can arrive at i plus four.">
+    <rect width="694" height="104" fill="#f8f6ee"/>
+    <g font-size="13" font-weight="700" text-anchor="middle">
+      <text x="74" y="21" fill="#00695e">Last packet</text>
+      <text x="347" y="21" fill="#a33920">Two seconds without an update</text>
+      <text x="620" y="21" fill="#00695e">Refresh</text>
+    </g>
+    <path d="M75 38V30H510V38M184 38V30M293 38V30M402 38V30" fill="none" stroke="#00695e" stroke-width="1.3"/>
+    <g fill="#00695e"><rect x="22" y="40" width="105" height="31" rx="2"/><rect x="567" y="40" width="105" height="31" rx="2"/></g>
+    <g fill="#f3ded4"><rect x="131" y="40" width="105" height="31" rx="2"/><rect x="240" y="40" width="105" height="31" rx="2"/><rect x="349" y="40" width="105" height="31" rx="2"/><rect x="458" y="40" width="105" height="31" rx="2"/></g>
+    <g text-anchor="middle" font-size="13.5" font-weight="700" fill="#85341d">
+      <text x="74" y="60" fill="#fff">Live</text><text x="184" y="60">Age 1</text><text x="293" y="60">Age 2</text><text x="402" y="60">Age 3</text><text x="511" y="60">Age 4</text><text x="620" y="60" fill="#fff">Live</text>
+    </g>
+    <g text-anchor="middle" font-size="13" fill="#395658">
+      <text x="74" y="91">i − 1</text><text x="184" y="91">i</text><text x="293" y="91">i + 1</text><text x="402" y="91">i + 2</text><text x="511" y="91">i + 3</text><text x="620" y="91">i + 4</text>
+    </g>
+  </svg>
+  <figcaption><b>Figure 1.</b> The publisher keeps observing quotes. A live update separates stalls. Index <i>i</i> counts possible starts from zero. The original study begins at slot 121.</figcaption>
+</figure>
+<div>
+  <h3>Three different questions about loss</h3>
+  <p>Score a distribution <i>p</i> against class <i>c</i> by half-Brier loss ℓ(<i>p</i>, <i>c</i>) = ½‖<i>p</i> − <i>e</i><sub>c</sub>‖², where <i>e</i><sub>c</sub> is the class indicator vector. Let <i>L</i><sub>S</sub>(<i>q</i>) average this loss for policy <i>q</i> on the missed decisions of schedule <i>S</i>. Maximize over exactly <i>k</i> starts at least five slots apart.</p>
+</div>
+<div class="eq">
+  <div class="math"><i>R</i><sub>k</sub>(<i>q</i>) = max<sub>S</sub> [<i>L</i><sub>S</sub>(<i>q</i>) − min<sub>j</sub> <i>L</i><sub>S</sub>(<i>j</i>)] &emsp; <i>D</i><sub>k</sub>(<i>q</i>) = max<sub>S</sub> [<i>L</i><sub>S</sub>(<i>q</i>) − <i>L</i><sub>S</sub>(fresh)]</div>
+  <span class="num">(1)</span>
+</div>
+<p><b>Regret</b> uses the best single expert <i>j</i> on the entire schedule. <b>Damage</b> uses the current forecast the subscriber missed. Each maximum gets its own schedule. <b>Uniform loss</b> <i>U</i> gives equal weight to all 3,597 possible four-slot starts. All three measure loss per missed decision.</p>
+<p class="note stamp">Related work includes <a href="https://user.eng.umd.edu/~ulukus/papers/conf/infocom2022.pdf">Banerjee and Ulukus on blocked updates</a> and <a href="https://www.jmlr.org/papers/v10/vovk09a.html">Vovk and Zhdanov on Brier aggregation</a>. Holding the age histogram fixed isolates exposure to the timing of missing forecasts.</p>
+</article>
+<footer><span>Bybit and Binance &nbsp; · &nbsp; BTCUSDT and ETHUSDT perpetual futures</span><strong>01 / 21</strong></footer>
+</section>
+<section id="page-2" class="page compact" aria-label="Optimization &nbsp; / &nbsp; Exact placement">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Optimization &nbsp; / &nbsp; Exact placement</span></header>
+<article>
+<div>
+ <h2>Certifying the worst schedule</h2>
+ <p class="lead">Worst regret is the largest of three schedule optima, one per fixed expert. Damage needs one solve against the fresh forecast.</p>
+</div>
+<p>In the first scheduler, round start <i>i</i>’s four-slot mean excess loss to an integer <i>w</i><sub>i</sub> in units of 10<sup>−7</sup>. Let <i>F</i>(<i>k</i>) be the best sum for exactly <i>k</i> starts. The usual dynamic program tracks every count and costs <i>O</i>(<i>nk</i>) time for <i>n</i> starts. A price λ per start removes the count from each pass. Let <i>V</i><sub>t</sub> be the best priced sum over the first <i>t</i> candidates, with <i>V</i><sub>t</sub> = 0 for <i>t</i> ≤ 0. Omit the take branch at a forbidden start.</p>
+<div class="eq">
+ <div class="math"><i>V</i><sub>t</sub> = max { <i>V</i><sub>t−1</sub>, &nbsp;<i>V</i><sub>t−5</sub> + <i>w</i><sub>t−1</sub> − λ } &emsp;&emsp; <i>F</i>(<i>k</i>) ≤ <i>V</i><sub>n</sub> + λ<i>k</i></div>
+ <span class="num">(2)</span>
+</div>
+<div>
+ <h3>Why some integer price attains equality</h3>
+ <p>Merge optimal schedules of sizes <i>k</i> − 1 and <i>k</i> + 1, retaining duplicate starts. Among any three consecutive entries, two came from the same schedule. The triple therefore spans at least five slots. Taking alternate entries gives two feasible schedules of size <i>k</i>, preserving their combined score. Hence 2<i>F</i>(<i>k</i>) ≥ <i>F</i>(<i>k</i> − 1) + <i>F</i>(<i>k</i> + 1).</p>
+</div>
+<figure>
+ <svg class="fullpic" viewBox="0 0 694 101" role="img" aria-label="Sorted starts 0, 3, 5, 10, 13, 15 can be split alternately into 0, 5, 13 and 3, 10, 15.">
+ <rect width="694" height="101" fill="#f0f5f1"/>
+ <g fill="#274746" font-size="14" font-weight="700"><text x="15" y="29">Merge 2 and 4 starts</text><text x="15" y="82">Split into 3 and 3</text></g>
+ <g stroke="#abbeb4" stroke-width="1.6"><path d="M220 34v33M302 34v33M384 34v33M466 34v33M548 34v33M630 34v33"/></g>
+ <g fill="#265a78"><circle cx="220" cy="24" r="15"/><circle cx="384" cy="24" r="15"/><circle cx="466" cy="24" r="15"/><circle cx="630" cy="24" r="15"/></g>
+ <g fill="#95421e"><circle cx="302" cy="24" r="15"/><circle cx="548" cy="24" r="15"/></g>
+ <g fill="#00695e"><circle cx="220" cy="77" r="15"/><circle cx="384" cy="77" r="15"/><circle cx="548" cy="77" r="15"/></g>
+ <g fill="#594782"><circle cx="302" cy="77" r="15"/><circle cx="466" cy="77" r="15"/><circle cx="630" cy="77" r="15"/></g>
+ <g fill="#fff" font-weight="700" text-anchor="middle" font-size="13">
+  <text x="220" y="29">0</text><text x="302" y="29">3</text><text x="384" y="29">5</text><text x="466" y="29">10</text><text x="548" y="29">13</text><text x="630" y="29">15</text>
+  <text x="220" y="82">0</text><text x="302" y="82">3</text><text x="384" y="82">5</text><text x="466" y="82">10</text><text x="548" y="82">13</text><text x="630" y="82">15</text>
+ </g></svg>
+ <figcaption><b>Figure 2.</b> Numbers are candidate indices in sorted order. Each color is a feasible schedule within a row. After the split, the first schedule takes {0, 5, 13} and the second takes {3, 10, 15}.</figcaption>
+</figure>
+<p>The integer marginal <i>F</i>(<i>k</i>) − <i>F</i>(<i>k</i> − 1) is a supporting price. Concavity also holds on every prefix, so optimal counts at any price fill an interval. Binary search finds the largest price whose highest optimal count reaches <i>k</i>. A final pass stores tie ranges for backtracking. A checker recomputes (2) and requires a feasible witness attaining its bound. Rounding can cost at most 10<sup>−7</sup> in mean loss, allowing half a unit each on the selected and optimal schedules.</p>
+<div class="two">
+ <div><h3>An independent bound</h3>
+ <p>Write <i>P</i><sub>t</sub> for prefix counts. Eligibility, spacing and total count are difference inequalities <i>P</i><sub>b</sub> − <i>P</i><sub>a</sub> ≤ <i>d</i><sub>ab</sub>. A nonnegative flow on these arcs whose net inflows match the coefficients of ∑ <i>w</i><sub>i</sub>(<i>P</i><sub>i+1</sub> − <i>P</i><sub>i</sub>) proves an upper bound by summing the weighted inequalities.</p></div>
+ <div><h3>What the check covers</h3>
+ <p>Flow and pricing matched on 72 of 72 cases across 12 paired dates, two venues and three counts. Each tape kept its nine-stall comparator. Limiting starts to two per five-minute bucket reduced the nine-stall optimum in 22 of 24 cases. The allowed schedules matter.</p></div>
+</div>
+<p class="note stamp">The <a href="https://usaco.guide/adv/lagrange?lang=cpp">cardinality pricing method</a> needs one linear pass per search step. Unequal durations can break this exchange proof. Integer checks certify the supplied scores and constraints. They cannot validate the forecast inputs.</p>
+</article>
+<footer><span>Schedule certificate &nbsp; · &nbsp; Equal duration, fixed separation, signed scores</span><strong>02 / 21</strong></footer>
+</section>
+<section id="page-3" class="page compact" aria-label="Out-of-period evidence &nbsp; / &nbsp; Fixed blends">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Out-of-period evidence &nbsp; / &nbsp; Fixed blends</span></header>
+<article>
+<div><h2>Why the calibrated fallback failed</h2>
+ <p class="note" style="margin-top:9px">Replay <a href="https://data.binance.vision/?prefix=data/futures/um/daily/bookTicker/BTCUSDT/">Binance</a> and <a href="https://bybit-exchange.github.io/docs/v5/websocket/public/orderbook">Bybit</a> in file order. Require the running maximum exchange timestamp (ms) strictly before each edge. Receiver times are unknown. Score 3,600 slots from 00:01:01 UTC. Require 98% validity.</p></div>
+<div class="two">
+ <div>
+  <h3>Train in June 2023, fit in July</h3>
+  <p>Fit five boosted models per venue. Average minimizes mean <i>U</i>. Envelope minimizes the worst mean regret ratio to Average at 1, 9 and 45 stalls, capping mean increases at .0001 for <i>U</i> and .0005 for each <i>D</i><sub>k</sub>.</p>
+ </div>
+ <div>
+  <h3>Freeze and carry forward</h3>
+  <p>Weight both venues equally on 213 of 244 dates in Aug 2023–Mar 2024. Binance had one missing archive and 30 near-empty sessions. Test Bybit unchanged on all 365 dates in Apr 2024–Mar 2025.</p>
+ </div>
+</div>
+<figure>
+ <img class="fullpic" src="../results/venues/figure.svg" alt="Envelope saved .028984 and .036437 in nine-stall regret. Extra uniform loss was .000451 and .002296, exceeding .0001 in both panels.">
+ <figcaption><b>Figure 3.</b> Nine-stall regret fell 13.35% on paired dates and 12.55% later. Both lower endpoints cleared .005, and both individual venue means improved. Both uniform-loss intervals lie entirely above .0001.</figcaption>
+</figure>
+<div>
+ <h3>Change in worst damage, Envelope minus Average</h3>
+ <table aria-label="Mean additional worst damage and pointwise 95 percent intervals">
+  <thead><tr><th>Stalls</th><th>Paired mean</th><th>95% interval</th><th>Later mean</th><th>95% interval</th></tr></thead>
+  <tbody>
+   <tr><th>1</th><td>+.000743</td><td class="red"><b>[−.000295, +.001641]</b></td><td>−.004623</td><td>[−.005964, −.003235]</td></tr>
+   <tr><th>9</th><td>−.001714</td><td>[−.002788, −.000774]</td><td>−.008241</td><td>[−.009190, −.007359]</td></tr>
+   <tr><th>45</th><td>−.002039</td><td>[−.003253, −.000960]</td><td>−.008580</td><td>[−.009559, −.007652]</td></tr>
+  </tbody>
+ </table>
+</div>
+<p>The paired one-stall upper bound also exceeded .0005. Guard, a nine-stall fit, beat Envelope by .013612 on paired nine-stall regret, then lost to Average by .009532 at 45 stalls on later Bybit. The trailing rate alone had the lowest later uniform loss, .17021 against Average’s .17323. <b>Reject the fixed switch.</b></p>
+<p class="note stamp">Each fixed schedule gives a convex quadratic in age-specific weights. Tangents bound the maximum from below in <a href="https://doi.org/10.1137/0108053">Kelley’s cutting-plane method</a>. July numerical regret-ratio gaps were below .00082.</p>
+</article>
+<footer><span>First test &nbsp; · &nbsp; Positive savings favor Envelope. Positive increases favor Average.</span><strong>03 / 21</strong></footer>
+</section>
+<section id="page-4" class="page theorem" aria-label="Adaptive fallback &nbsp; / &nbsp; Delayed outcomes">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Adaptive fallback &nbsp; / &nbsp; Delayed outcomes</span></header>
+<article>
+<div>
+ <h2>A reserve for outcomes still unknown</h2>
+ <p class="lead">Guarded reserves once per unresolved outcome, even when forecasts overlap.</p>
+</div>
+<div>
+ <h3>Propose a causal move</h3>
+ <p>For candidate <i>i</i> (original grid 121 + <i>i</i>), the packet is built at <i>i</i> − 1. Only labels through <i>i</i> − 2 are known. Fit a fraction from Average toward trailing frequencies on up to 240 completed starts through <i>i</i> − 5. Minimize summed four-age mean loss plus .025 times the squared fraction.</p>
+ <p>At each age let <i>a</i><sub>j</sub> denote expert <i>j</i>’s probability vector. Regret against the best expert for class <i>c</i> has a minimax center on the probability simplex Δ.</p>
+</div>
+<div class="eq">
+ <div class="math"><i>u</i><sub>c</sub> = max<sub>j</sub> ( <i>a</i><sub>jc</sub> − ½‖<i>a</i><sub>j</sub>‖² ) &emsp; <i>z</i> = proj<sub>Δ</sub>(<i>u</i>) &emsp; <i>r</i><sub>c</sub>(<i>q</i>) = ½‖<i>q</i>‖² − <i>q</i><sub>c</sub> + <i>u</i><sub>c</sub></div>
+ <span class="num">(3)</span>
+</div>
+<p>The projection puts mass only on classes attaining max<sub>c</sub> <i>r</i><sub>c</sub>(<i>z</i>). Averaging <i>r</i><sub>c</sub>(<i>q</i>) under <i>z</i> gives that maximum plus ½‖<i>q</i> − <i>z</i>‖², proving minimax optimality. Move from <i>z</i> toward the trailing fit until worst regret reaches the greater of .20 and its value at <i>z</i>, or take the full step if feasible. Then shrink toward equal class probabilities as needed to cap each class loss at the greater of .50 and Average’s loss for that class. This second operation can undo the first ceiling.</p>
+<div>
+ <h3>Charge overlapping starts to one outcome</h3>
+ <p>Round Average and the proposal on a simplex grid of 10<sup>7</sup> ticks. At trial level <i>m</i> of <i>M</i> = 16,384, interpolate the rounded endpoints by <i>m</i>/<i>M</i>. Charge one quarter of each age’s excess loss over rounded Average. Sum settled charges in <i>P</i>. For each pending target slot <i>v</i>, sum all its overlapping charges conditional on class <i>c</i> in <i>B</i><sub>vc</sub>(<i>m</i>). Up to five labels remain unresolved, from <i>i</i> − 1 through <i>i</i> + 3.</p>
+</div>
+<div class="eq">
+ <div class="math"><i>C</i><sub>i</sub>(<i>m</i>) = <i>P</i> + ∑<sub>v pending</sub> max<sub>c</sub> <i>B</i><sub>vc</sub>(<i>m</i>) &nbsp; ≤ &nbsp; (<i>i</i> + 1) × 0.000099</div>
+ <span class="num">(4)</span>
+</div>
+<p>Choose the largest affordable integer level. Settlement replaces a maximum by one component, so zero remains feasible. Each conditional charge is convex quadratic in <i>m</i>. Sums and maxima preserve convexity, making feasible levels an initial interval. Scale by 8(10<sup>7</sup><i>M</i>)² for exact integer comparisons. Check the chosen level and its successor independently.</p>
+<div class="finding">
+ <span class="key">What follows for every prefix</span>
+ <p>For any completion of pending labels, cumulative excess is at most <i>C</i><sub>i</sub>. Each one-hot loss has coordinate derivatives bounded by one on the simplex. Allowing 3.01 × 10<sup>−7</sup> for reference rounding keeps mean excess below .0001 against original Average. This protects a uniform mean over all starts so far. A targeted subset can still lose more.</p>
+</div>
+<p class="note stamp"><a href="https://proceedings.mlr.press/v48/wu16.html">Wu et al.</a> study conservative exploration under baseline constraints. Here the publisher needs uninterrupted feedback and settles every hypothetical start. Only the current step is maximal.</p>
+</article>
+<footer><span>Second test &nbsp; · &nbsp; Uniform weighting over potential starts, with a fresh account each day</span><strong>04 / 21</strong></footer>
+</section>
+<section id="page-5" class="page final" aria-label="Held-out year &nbsp; / &nbsp; Deployment decision">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Held-out year &nbsp; / &nbsp; Deployment decision</span></header>
+<article>
+<h2>A narrower gain in a new year</h2>
+<p>After the preceding tests and a ten-day September 2025 pilot, the design was frozen locally. All 365 Bybit dates from October 2025 through September 2026 qualified. Guarded reduced nine-stall regret from .254182 to .247841, saving .006340 [.005063, .007808]. It won on 348 dates. The lower bound narrowly exceeded .005.</p>
+<figure>
+ <img class="fullpic" src="../results/reserve/figure.svg" alt="First scored minute of 1 April 2026 and full-year tests. The prefix and regret checks passed. The damage upper endpoint was .000513, above .0005.">
+ <figcaption><b>Figure 4.</b> The opening minute of the middle date illustrates how negative settled excess frees credit. The checks at right use the entire year. All 1,312,905 prefix decisions passed an independent integer check.</figcaption>
+</figure>
+<div>
+ <h3>What the guarantee leaves exposed</h3>
+ <p>Uniform loss rose by .00000347 on average and worsened on 338 dates. A constant 25% move cut nine-stall regret further to .227329 but breached the prefix limit on 361 dates. At 45 stalls Guarded added .000123 damage [−.000204, +.000513]. The interval includes zero and leaves too much downside for the .0005 rule.</p>
+</div>
+<div class="two">
+ <div><h3>Measured delivery</h3>
+ <p>At 500 ms cadence, all 256 unforced local requests per venue met a 20 ms deadline from ready features. Replaying accelerated bursts on later Bybit raised Envelope’s loss by .000293 versus Average across all slots. Live failures may track market activity.</p></div>
+ <div><h3>Would timing pay?</h3>
+ <p>Use the last quote strictly before order time + 100 ms. Waiting 500 ms on adverse signals saved Guarded .0000415 bp per affected obligation [−.000319, +.000502] over Average. At 2 bp fees plus .1 bp per leg, round trips lost .9515 bp per trial versus .9011, counting abstentions. <b class="red">Reject deployment.</b></p></div>
+</div>
+<p class="note stamp"><b>Inference.</b> These 95% intervals use 10,000 circular resamples in 14-calendar-day blocks. Missing dates get zero weight. Sampling near midnight limits transfer. Freezes lack external timestamps. <a href="https://arxiv.org/abs/1610.00261">Lehalle and Mounjid</a> discuss execution latency. Displayed quotes cannot establish actual fills or market impact.</p>
+</article>
+<footer><span>Local designs &nbsp; · &nbsp; VENUES.md and RESERVE.md &nbsp; · &nbsp; Checks in verify_venues.py and verify_reserve.py</span><strong>05 / 21</strong></footer>
+</section>
+<section id="page-6" class="page theorem" aria-label="Distribution stress test">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Follow-up &nbsp; / &nbsp; Placement probabilities</span></header>
+<article>
+<div><h2>Which 327 starts protect the average?</h2>
+<p class="lead">Keep exactly nine stalls. Cap each start’s inclusion probability at 110% of equal inclusion, with no lower bound. Under the worst such law, Guarded’s expected excess over Average exceeded .0001 on all 76 new dates.</p></div>
+<figure>
+<svg class="fullpic" viewBox="0 0 694 193" role="img" aria-label="Worst expected excess in millionths of half-Brier rises past 100 at just a 1% increase in inclusion probabilities for Guarded. Tilted remains below 100 at 10% but exceeds the limit at 25%.">
+<rect width="694" height="193" fill="#f8f8f3"/>
+<g fill="#122e32" font-size="13.2">
+<g font-weight="600" font-size="12.4"><text x="16" y="21">Cap</text><text x="96" y="21">Limit 100</text><text x="563" y="21" fill="#9a341f" text-anchor="end">Guarded</text><text x="657" y="21" fill="#00695e" text-anchor="end">Tilted</text></g>
+<path d="M96 32V185" stroke="#a1afa7"/>
+<text x="35" y="55" text-anchor="middle">1.00×</text><rect x="96" y="41" width="1.1" height="8" fill="#ad452a" rx="2"/><rect x="96" y="52" width="5.5" height="8" fill="#00695e" rx="2"/><text x="563" y="55" fill="#9a341f" text-anchor="end">3.46</text><text x="657" y="55" fill="#00695e" text-anchor="end">17.28</text>
+<text x="35" y="85" text-anchor="middle">1.01×</text><rect x="96" y="71" width="68.3" height="8" fill="#ad452a" rx="2"/><rect x="96" y="82" width="13.5" height="8" fill="#00695e" rx="2"/><text x="563" y="85" fill="#9a341f" text-anchor="end">213.36</text><text x="657" y="85" fill="#00695e" text-anchor="end">42.24</text>
+<text x="35" y="115" text-anchor="middle">1.05×</text><rect x="96" y="101" width="182.5" height="8" fill="#ad452a" rx="2"/><rect x="96" y="112" width="24.7" height="8" fill="#00695e" rx="2"/><text x="563" y="115" fill="#9a341f" text-anchor="end">570.32</text><text x="657" y="115" fill="#00695e" text-anchor="end">77.28</text>
+<text x="35" y="145" text-anchor="middle">1.10×</text><rect x="96" y="131" width="262.2" height="8" fill="#ad452a" rx="2"/><rect x="96" y="142" width="31.6" height="8" fill="#00695e" rx="2"/><text x="563" y="145" fill="#9a341f" text-anchor="end">819.47</text><text x="657" y="145" fill="#00695e" text-anchor="end">98.67</text>
+<text x="35" y="175" text-anchor="middle">1.25×</text><rect x="96" y="161" width="396.6" height="8" fill="#ad452a" rx="2"/><rect x="96" y="172" width="42.1" height="8" fill="#00695e" rx="2"/><text x="563" y="175" fill="#9a341f" text-anchor="end">1,239.51</text><text x="657" y="175" fill="#00695e" text-anchor="end">131.45</text>
+<path d="M128 29V185" stroke="#142d30" stroke-width="1.3" stroke-dasharray="3,3"/>
+</g></svg>
+<figcaption><b>Figure 5.</b> Mean worst expected excess over Average per missed decision, in millionths of half-Brier. Dates run from 1 October to 15 December 2026. At the planned 1.01× sensitivity, Guarded breached on 72 dates. At 1.25× both rules breached on all 76.</figcaption></figure>
+<div><h3>Why the worst distribution is attainable</h3>
+<p>Normalize inclusion probabilities by nine. They sum to one and each is at most 1.10/3,597 = 1/3,270. To maximize expected excess, give equal weight to the 3,270 largest values. This deletes the 327 most favorable ones. Keep the remaining starts in chronological order.</p>
+<p>Give each retained start a half-open interval of length three. Draw an integer offset from 0 to 1,089. Select the intervals containing that point and its next eight increments of 1,090. Every retained start appears three times among the 1,090 schedules. Five consecutive positions span at most 15 units, so each stall has room for its required refresh.</p></div>
+<div><h3>Protecting the mean under unequal probabilities</h3>
+<p>Tilted caps favorable credit at ten times the per-start allowance, keeping zero intervention feasible. It checks each prefix for all pending outcomes. Its mean interpolation level was 12.31%, down from Guarded’s 24.03%. Regret rose by .004676 versus Guarded and fell by .000967 [.000688, .001366] versus Average. <b class="red">The .005 materiality test failed.</b></p></div>
+<div class="finding"><span class="key">A single customer can still lose more</span>On 8 November the worst supported expected excess for Tilted was 98.30 millionths. Offset zero produced 108.76 millionths. That individual placement is compatible with the bound on the average. There is no evidence that actual outages obey the cap.</div>
+<p class="note stamp"><b>Coverage.</b> A separate April–August 2025 check retained 119 of 153 dates, one below the required minimum. Its results are descriptive only. See <a href="https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf">Rockafellar and Uryasev</a> on upper-tail risk and <a href="https://www.insee.fr/en/statistiques/fichier/3635545/imet131-n-chapitre-10.pdf#page=12">INSEE</a> on systematic sampling.</p>
+</article>
+<footer><span>AI-assisted local study &nbsp; · &nbsp; TILT.md and TILT-METHOD.md &nbsp; · &nbsp; Check in verify_tilt.py</span><strong>06 / 21</strong></footer>
+</section>
+<section id="page-7" class="page theorem" aria-label="Sensitivity to the timing model">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Exploratory &nbsp; / &nbsp; Common outages</span></header>
+<article>
+<div><h2>Winning 68 dates and losing on average</h2>
+<p class="lead">Now apply the same stalls to both rules. Restrict each start’s probability to between 99% and 101% of equal inclusion. The lower limit matters.</p></div>
+<figure><img class="fullpic" src="../results/placement/figure.svg" alt="Four very large positive dates outweigh 68 small negative dates. With one common law, mean loss favors Guarded."/>
+<figcaption><b>Figure 6.</b> Each daily mark spans the attainable differences over all allowed distributions. The two lower bars compare period means under one common time-of-day law and a law allowed to change each day. The ranges are conditional on these 76 tapes. They do not quantify sampling uncertainty.</figcaption></figure>
+<div><h3>What is held fixed?</h3>
+<p>Let <i>T</i><sub>d</sub> and <i>G</i><sub>d</sub> be the two vectors of costs on date <i>d</i>. With <i>w</i> equal to inclusion probabilities divided by nine, the difference in millionths is <i>w</i>ᵀ(<i>T</i><sub>d</sub> − <i>G</i><sub>d</sub>). To maximize it, give each start its probability floor, then fill the largest differences up to the ceiling. To require the same weights on every date, average the vectors first.</p>
+<p>Tilted cost less for every allowable <i>w</i> on 68 dates and more on eight. The median daily endpoints were −58.58 and −54.30. On four dates even the smallest cost increase exceeded +984. Every distribution held fixed over the period favored Guarded. The earlier 119 dates show the same direction on the fixed mean, subject to their failed coverage test.</p></div>
+<div class="finding"><span class="key">How much did the stress test know?</span>Restore the original 110% ceiling and remove the floor. On the 75 dates with an eligible previous day, an adversary who saw the current tape could break Guarded’s limit 75 times. Reusing yesterday’s maximizing law broke it 27 times. Mean extra loss fell from 827.19 to 10.81 millionths.</div>
+<p class="note stamp"><b>Opening records.</b> A separate rule treated a lone snapshot 1–3 ms early as the initial state. That admitted 27 more dates in the earlier window. At 1.10, Guarded failed on all 146 and Tilted on none. This post hoc change cannot repair the frozen coverage decision or identify a causal timing effect.</p>
+</article>
+<footer><span>Common distributions &nbsp; · &nbsp; PLACEMENT-RESULTS.md &nbsp; · &nbsp; verify_placement.py and verify_opening.py</span><strong>07 / 21</strong></footer>
+</section>
+<section id="page-8" class="page final" aria-label="Joint distributions and sharp overrun bounds">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Exploratory &nbsp; / &nbsp; Dependence between stalls</span></header>
+<article>
+<div><h2>Fewer breaches, twice the overrun</h2>
+<p class="lead">Grouping by sign relative to the limit instead of by time doubled mean overrun from 33.80 to 67.86 millionths. For Tilted at the cap, breach risk fell on every date.</p></div>
+<figure><img class="fullpic" src="../results/dependence/figure.svg" alt="Pairing high-loss starts with one another increases overrun and lowers incidence on all 76 dates."/>
+<figcaption><b>Figure 7.</b> Overrun equals max(0, schedule loss increase − 100) in millionths of half-Brier per miss. Each pair has the same mean loss increase. The dashed line marks equality.</figcaption></figure>
+<div><h3>The full range of mean overrun on 8 November</h3>
+<p>Include each of the 3,270 retained starts with probability 9/3,270. The bounds apply to all legal distributions with these marginals. Each example uses 3,270 equally likely tickets.</p></div>
+<table>
+<thead><tr><th>Grouping rule</th><th>Mean overrun</th><th>Breaches</th><th>Probability</th></tr></thead>
+<tbody><tr><td>Offset the largest losses</td><td><b>16.251810</b></td><td>99</td><td>3.03%</td></tr>
+<tr><td>Chronological</td><td>19.060034</td><td>324</td><td>9.91%</td></tr>
+<tr><td>Separate starts by loss</td><td><b>23.372229</b></td><td>243</td><td>7.43%</td></tr></tbody>
+</table>
+<div><h3>Why no other grouping beats these endpoints</h3>
+<p>Subtract the limit from each start’s cost. An upper bound on mean overrun is the sum of positive entries divided by 3,270. Group positives and nonpositives separately. Systematic sampling within each group achieves equality and respects the spacing rule on this tape.</p>
+<p>For a lower bound, look at tickets hitting at least one of the eleven largest entries. Each such entry can have at most eight companions. Even the 88 most favorable retained entries, used at full marginal probability, cannot offset all eleven. Sum those 99 signed costs and divide by 3,270. The first construction attains that lower bound exactly. Mixing the endpoints fills the interval.</p></div>
+<p class="note stamp"><b>Scope.</b> The bounds optimize expected overrun. Breach probabilities describe the three examples. All 780 combinations of date, policy and support attained their upper bound in this hypothetical outage study.</p>
+</article>
+<footer><span>Exact midpoint certificate &nbsp; · &nbsp; scripts/joint_certificate.py &nbsp; · &nbsp; DEPENDENCE-RESULTS.md</span><strong>08 / 21</strong></footer>
+</section>
+<section id="page-9" class="page final" aria-label="Certificates across all forward dates">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Finite optimization &nbsp; / &nbsp; All forward tapes</span></header>
+<article>
+<div><h2>Can every schedule stay below the limit?</h2>
+<p class="lead">On each of 76 dates the mean loss increase was below 100 millionths. On 69 dates every legal grouping still left a positive chance of exceeding 100.</p></div>
+<figure><img class="fullpic" src="../results/lower/figure.svg" alt="Across 76 dates the smallest attainable mean overrun was 3.49. The chronological construction gave 33.80 and the largest possible was 67.86."/>
+<figcaption><b>Figure 8.</b> Bars span attainable expected overruns in millionths of half-Brier per miss. Dots mark chronological grouping. Each date keeps its own 3,270 starts and inclusion probabilities.</figcaption></figure>
+<div><h3>When the cheapest starts are too close together</h3>
+<p>The counting bound on the previous page ignores spacing among companions. On 19 October two of the cheapest companions were only one slot apart. The largest start must occur with probability 9/3,270. Forcing it into a schedule and minimizing the remaining eight costs by interval dynamic programming raises the lower bound from 0.093052 to 0.093931 millionths.</p></div>
+<div><h3>A price for every start</h3>
+<p>For 29 October, let <i>x<sub>i</sub></i> be the loss increase at start <i>i</i> minus the limit. Give each retained start a price <i>y<sub>i</sub></i>. The following inequality for every legal schedule <i>A</i> proves a lower bound by taking expectations.</p>
+<div class="eq">∑<sub>i∈A</sub> <i>y<sub>i</sub></i> ≤ max(0, ∑<sub>i∈A</sub> <i>x<sub>i</sub></i>) &emsp; ⇒ &emsp; mean overrun ≥ ∑<sub>i</sub> <i>y<sub>i</sub></i> / 3,270</div>
+<p>The independent checker uses signs, spacing and a count of discounted companions to verify this inequality. The refined lower bound improves by only 0.00000314 millionths. That difference is enough to rule out equality at the old bound.</p></div>
+<p class="note stamp"><b>Certificate.</b> Each of 248,520 tickets has nine legal starts. Every retained start occurs nine times per date. All 76 integer totals match their bounds exactly. The construction was refined on these same tapes. See <a href="https://arxiv.org/abs/1709.00641">Bartl et al.</a> for related work on dependence and transport duality.</p>
+</article>
+<footer><span>Conditional extrema &nbsp; · &nbsp; verify_lower.py &nbsp; · &nbsp; LOWER-RESULTS.md</span><strong>09 / 21</strong></footer>
+</section>
+<section id="page-10" class="page final" aria-label="How rare can breaches be?">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Finite optimization &nbsp; / &nbsp; Breach probability</span></header>
+<article>
+<div><h2>Fewer breaches, bigger misses</h2>
+<p class="lead">On 8 November the minimum-overrun lottery had 99 breaches. A second lottery had just 18. On those 18, the mean overrun was 6.57 times as large.</p></div>
+<figure><img class="fullpic" src="../results/breach/figure.svg" alt="The first lottery has 99 breaches with mean conditional overrun 536.80. The second has 18 with mean conditional overrun 3,527.84."/>
+<figcaption><b>Figure 9.</b> Both give the same 98.30 mean increase and the same probability to each start. Mean overrun across all tickets rises from 16.25 to 19.42 millionths. Neither lottery is required to optimize both objectives.</figcaption></figure>
+<div><h3>Two starts force at least 18 breaches</h3>
+<p>Force one start at a time into a schedule and compute its cheapest legal completion. Eleven starts exceed the limit even with the best possible companions. Two of them, 2805 and 2807, are too close to occur together. Their probabilities add. The second lottery attains the bound of 18/3,270 even allowing arbitrary probability weights.</p></div>
+<div><h3>When no single start forces a breach</h3>
+<p>On 2 October every start had a safe completion. Some completions needed the same scarce companions. Give each start a signed cost <i>x</i> above the limit and a price <i>y</i> = max(0, <i>x</i> − 8<i>t</i>) − max(0, −<i>x</i> − <i>t</i>) for <i>t</i> ≥ 0. Every safe ticket has nonpositive total price. A positive-price start gives up 8<i>t</i>, enough to cover the most its eight companions can gain.</p>
+<p>Each start appears nine times in expectation per 3,270 draws. Divide nine times total price by the sum of the nine largest prices. This bounds expected breaches below by 7.6278. For equal weights we need eight. Repeating the same nine high-cost starts eight times attains it.</p></div>
+<div class="finding"><span class="key">All 76 dates</span>
+<p>The minimum with 3,270 equal tickets per day was 801 breaches over 248,520 tickets, or <b>0.322308%</b>. The first bounds for arbitrary weights were <b>0.320790% and 0.322309%</b>. Eight dates remained open. Pages 11–13 refine these bounds.</p></div>
+<p class="note stamp"><b>Scope.</b> Each date uses a support selected from its observed losses. These are hypothetical outage probabilities. The offline checker tests both ticket archives, all sizes and gaps, exact overrun totals and the price inequalities.</p>
+</article>
+<footer><span>Check the frequencies &nbsp; · &nbsp; verify_breach.py &nbsp; · &nbsp; BREACH-RESULTS.md</span><strong>10 / 21</strong></footer>
+</section>
+<section id="page-11" class="page final" aria-label="Why unequal weights help">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Finite optimization &nbsp; / &nbsp; Ticket weights</span></header>
+<article>
+<div><h2>The price of equal weights</h2>
+<p class="lead">A lower bound of 7.6278 breaches per 3,270 draws forces at least eight on a list of 3,270 equal entries. How much does unequal weighting buy?</p></div>
+<div><h3>A six-start example</h3>
+<p>Choose three of six well-separated starts. A, B and C cost +1 each. D, E and F cost −1. Each start must appear half the time. A positive sum breaches. A safe schedule contains at most one positive and a breach at most three. To average 1.5 positives, at least a quarter of schedules must breach.</p>
+<p>Six equal tickets require at least two breaches. Four tickets <b>ABC, AEF, BDF, CDE</b> achieve exactly one in four. Every letter appears twice. The inclusion probabilities stay the same.</p></div>
+<figure><img class="fullpic" src="../results/fractional/figure.svg" alt="All eight open dates have fewer breaches under the new weighted schedules. The right column gives the largest further improvement consistent with the lower bound."/>
+<figcaption><b>Figure 10.</b> All eight dates left open on page 10. Numbers are 3,270 times the breach probability. The first column of costs is optimal for equal tickets. The fractions are attained by weighted tickets. The gap bounds how much better another weighting could do. The other 68 optima are unchanged.</figcaption></figure>
+<div><h3>Every row can be checked without trusting the optimizer</h3>
+<p>Give the starts identical total weights. Try a rational budget for breaches. Assign the most expensive remaining starts eight companions each. To rebalance a pair of tickets, connect conflicting starts. In a legal two-coloring, each connected component can only keep its colors or swap them as a unit. Split the free components in half and match subsets with opposite changes in size. This minimizes the imbalance for that pair with the two expensive starts fixed.</p></div>
+<div class="finding"><span class="key">What the check establishes</span>
+<p>The first weighted search narrowed the minimum mean to <b>[0.32079012%, 0.32079772%]</b>. Marginals stayed fixed. Checking 35,075 distinct weighted schedules cut the width by 99.50%. Eight dates still had gaps. One more closes on page 13.</p></div>
+<p class="note stamp">Run <b>python -S verify_all.py</b> from the accompanying Freeze Budget folder. See docs/RELATED.md for the permutation interpretation. Codex generated and ran this work at the owner’s request. No external review is claimed.</p>
+</article>
+<footer><span>Fixed marginals &nbsp; · &nbsp; verify_fractional.py &nbsp; · &nbsp; FRACTIONAL-RESULTS.md</span><strong>11 / 21</strong></footer>
+</section>
+<section id="page-12" class="page final" aria-label="An optimal lottery for every cap">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Finite optimization &nbsp; / &nbsp; Risk limits</span></header>
+<article>
+<div><h2>What if there is a limit on breaches?</h2>
+<p class="lead">Suppose a service permits 18 breaches per 3,270 draws. On November 8, the lottery on page 10 meets this limit. Can another lottery meet it at lower average cost?</p></div>
+<figure><img class="fullpic" src="../results/frontier/figure.svg" alt="A curve below the straight line between the two original lotteries. Their equal mixture costs 17.84 millionths. The optimum is 17.26."/>
+<figcaption><b>Figure 11.</b> Each start keeps the same chance of appearing. The dashed line mixes the two earlier lotteries. The green curve is the smallest attainable expected overrun at each limit. At 18, regrouping lowers overrun by 5.85%. Conditional severity is still over six times as high as at 99.</figcaption></figure>
+<div><h3>Where the bends come from</h3>
+<p>Eleven starts always force a breach. Two of them are too close to share a ticket, so each needs nine separate appearances in expectation per 3,270 draws. On any ticket with a forced start, the cheapest companions help offset the loss. They are scarce. Each start has the same expected count, and at most one start in any five adjacent positions can occupy a ticket. The first bend occurs when the limit reaches 153/8.</p></div>
+<div><h3>A proof in two parts</h3>
+<p>Put a price on the total space available for companions and on each five-position window. Add the unavoidable loss and subtract the greatest offset these prices permit. That gives a line below every feasible answer. Find two actual lotteries on this line. Their mixtures attain the whole segment.</p></div>
+<div class="finding"><span class="key">All 20 dates selected from earlier results</span>
+<p>Exact checks cover <b>1,133 segments</b> and improve the original minimum-frequency example on 16 dates. With <i>f</i> forced starts, the earlier minimum-overrun lottery had 9<i>f</i> breaches, strictly more than the minimum for 3,270 equal tickets. These are conditional statements about measured loss tapes.</p></div>
+<p class="note">Try 117/2 in <b>scripts/frontier_ticket.py</b>. The exported 6,540 tickets include 117 breaches. Each retained start occurs 18 times. Integer weights compress repeated tickets.</p>
+</article>
+<footer><span>Breach limits &nbsp; · &nbsp; verify_frontier.py &nbsp; · &nbsp; FRONTIER-PROOF.md</span><strong>12 / 21</strong></footer>
+</section>
+<section id="page-13" class="page final" aria-label="How many tickets make an optimum?">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Finite optimization &nbsp; / &nbsp; A sharp probability</span></header>
+<article>
+<div><h2>742 rows, more than 17 quintillion tickets</h2>
+<p class="lead">On October 4 the best lottery of 3,270 equal draws had 22 breaches. With arbitrary weights the true minimum is 21.877615… per 3,270. Why does it take such a long list to remove this last fraction?</p></div>
+<div class="eq"><div class="math"><i>b</i><sub>*</sub> = 3,270 Pr(breach) = 115,502,051,653,061,281 / 5,279,462,573,028,040</div></div>
+<div><h3>A price for every unlisted schedule</h3>
+<p>Give each retained start a price at most one. Suppose every safe ticket has nonpositive total price. Then the expected sum is at most nine times the breach probability. Each start appears with probability 9/3,270, so the sum of all prices is a lower bound on <i>b</i>. The prices in the certificate sum to the fraction above.</p>
+<p>Only 31 starts have positive prices. For new prices <i>w</i> the checker verifies <i>sw</i><sub>i</sub> ≤ <i>y</i><sub>i</sub> + <i>t</i> with <i>s</i> positive and <i>y</i> from page 10. Two or more positive prices on a safe ticket imply ∑<i>y</i> ≤ −9<i>t</i>, hence ∑<i>w</i> ≤ 0. Of the possible single positive starts, 21 are unsafe even with the eight cheapest companions. For each of the other ten, allow the 72 negative-price starts and eight cheap zero-price substitutes free of conflicts. Split the companions into two quartets. Sort the right quartets by cost. Find the highest compatible price among those cheap enough to make the ticket safe. The independent integer sweep finds no violation.</p></div>
+<div><h3>Matching the price with a real lottery</h3>
+<p>A numerical search selected an 81-column basis. Exact elimination recovers weights and prices. After restoring the remaining starts, 742 distinct tickets have the required marginals, all gaps are legal, and their weighted breach count meets the lower bound exactly. Verifying the result requires no trust in the numerical search.</p></div>
+<div class="finding"><span class="key">The shortest list of equal draws</span>
+<p>If there are <i>N</i> copies, each start appears 3<i>N</i>/1,090 times, so <i>N</i> = 1,090<i>r</i> for an integer <i>r</i>. With <i>B</i> breaches, <i>b</i><sub>*</sub> = 3<i>B</i>/<i>r</i>. The reduced numerator above is coprime to three. Thus <i>r</i> must be divisible by three times the denominator. The archived multiplicities sum to exactly <b>17,263,842,613,801,690,800</b>. That is the shortest equal list. Minimum distinct support is open.</p></div>
+<div><h3>What remains unresolved</h3>
+<p>The exact count is now <b>69 of 76 dates</b>. On the other seven, a restricted sparse program reweighted safe tickets and added pairs of nearly complementary quartets. Integer rounding, completion and rescoring yielded 36,866 distinct schedules. The equal-date mean minimum is in <b>[0.320790123992%, 0.320790123994%]</b>, rounded outwards. The extra precision describes optimization on stored numbers.</p></div>
+<p class="note stamp">The seven remaining gaps are strictly positive. The largest is below 6.34 × 10<sup>−10</sup> breaches per 3,270. See SHARP-FOUR.md for the pricing relaxation and REWEIGHT-PROOF.md for integer completion.</p>
+</article>
+<footer><span>Unequal weights &nbsp; · &nbsp; verify_sharp_four.py &nbsp; · &nbsp; verify_reweight.py</span><strong>13 / 21</strong></footer>
+</section>
+<section id="page-14" class="page final" aria-label="When equal prices disagree">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Numerical audit &nbsp; / &nbsp; Midpoint arithmetic</span></header>
+<article>
+<div><h2>When equal prices disagree</h2>
+<p class="lead">The bid and ask moved. Their midpoint stayed at 83,415.05. One implementation said the price had risen by 1.46 × 10<sup>−11</sup>. Two tree comparisons amplified this into a 2.72 percentage point move in a forecast.</p></div>
+<div><h3>Two distinct effects of arithmetic</h3>
+<p>For 1,483 retained venue sessions, reconstruct best prices in integer cents. Compare bid plus ask directly, keeping half-cent midpoint resolution. The original binary64 calculation made six false nonzero direction labels on evaluation data. Correcting only the labels and their trailing frequencies changed 720 feature rows. Using integer differences throughout changed 2,327 binary32 cells across 729 nontraining origins relative to the original. All 215,751 model fitting rows matched.</p></div>
+<div class="finding"><span class="key">A separate feature change &nbsp; · &nbsp; Bybit BTC &nbsp; · &nbsp; 14 October 2026</span>
+<p>At bin 2,202 the quote was 83,415.00 / 83,415.10. Four bins earlier it was 83,414.90 / 83,415.20. The feature comparing these two midpoints changed from tiny positive to zero. It was the only changed input cell that day. Trees 35 and 38 split at zero. At start 2,082 Carry’s up probability fell from .209190 to .182024. The other four forecast heads stayed fixed.</p>
+<p>This observation entered the rolling fit at 2,087 and left after 2,326. Guarded changed 252 start losses, Tilted 295. Even after the changed observation left the window, Tilted still had 166 differences. A policy carries its account forward.</p></div>
+<div><h3>Can one lottery attain both minima?</h3>
+<p>The same 3,270 starts survive both calculations on this date. Each retains probability 9/3,270. The table shows mean overrun in millionths and the larger gap to the two respective minima.</p></div>
+<table><thead><tr><th>Lottery</th><th>Original</th><th>Cents</th><th>Larger gap</th></tr></thead>
+<tbody><tr><td>Best on Original</td><td>.618462708</td><td>.621986912</td><td>.001727261</td></tr>
+<tr><td>Best on Cents</td><td>.621507443</td><td>.620259651</td><td>.003044735</td></tr>
+<tr><td>Best common compromise</td><td>.619037094</td><td>.620834037</td><td>.000574386</td></tr></tbody></table>
+<p>Weight the two excesses over the minima. Convexity of positive part bounds their maximum below by the companion bound on the mixed costs less the weighted minima. At 45.9267% on Original, the bound is positive. Mixing two certified lotteries attains the exact bound. There is no common optimum, yet the penalty is just <b>5.74 × 10<sup>−10</sup></b> in loss units.</p>
+<p class="note stamp">No deployment conclusion changed. Pages 3–13 preserve the original arithmetic. Pages 15–19 use Cents. The appendix returns to the original tapes. See COMMON-RESULTS.md for the rational weights and integer proof.</p>
+</article>
+<footer><span>Arithmetic &nbsp; · &nbsp; verify_midpoint.py &nbsp; · &nbsp; verify_common.py</span><strong>14 / 21</strong></footer>
+</section>
+<section id="page-15" class="page final" aria-label="An account for every legal schedule">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Ticket &nbsp; / &nbsp; Per-schedule protection</span></header>
+<article>
+<div><h2>An account for every legal schedule</h2>
+<p class="lead">Let an adversary select nine stalls after seeing the day. How far can a forecast move from Average while limiting extra loss to .0001 per miss?</p></div>
+<div><h3>Ticket, a locally maximal update</h3>
+<p>Use the same rounded base, proposal and 16,385 levels as on page 4. Measure excess in millionths. Reserve 0 ≤ <i>r</i> ≤ 99 for each empty slot. A schedule with <i>k</i> starts may spend at most 891 − (9 − <i>k</i>)<i>r</i> against rounded Average. Nine starts give 99 per miss, with a margin for rounding. The account resets daily.</p>
+<p>At start <i>i</i>, a compatible predecessor ends no later than <i>i</i> − 2. Its four classes have settled. Let <i>H</i><sub>j</sub> be the largest realized total for <i>j</i> such predecessors, with <i>H</i><sub>0</sub> = 0. Skip infeasible counts. Use a count-indexed interval dynamic program. If <i>W</i><sub>i</sub>(<i>u</i>) is the worst four-age excess over all possible classes, choose the largest integer level satisfying</p></div>
+<div class="eq"><div class="math"><i>W</i><sub>i</sub>(<i>u</i>) + max<sub>0 ≤ j ≤ 8</sub> [<i>H</i><sub>j</sub> + (8 − <i>j</i>)<i>r</i>] ≤ 891.</div></div>
+<p>At the primary reserve 49, one start can use 499. Spending more early leaves less later. At 99, the condition reduces to a per-start cap. The guarantee against unrounded Average is for schedules of exactly nine.</p>
+<div><h3>A separate instrument on the same 76 dates</h3>
+<p>Fit Bybit ETH separately in June and July 2023. Evaluate from October 1 through December 15, 2026. The local plan preceded ETH acquisition. BTC was known. Both share dates and venue. Columns are mean daily worst excess, dates over 100, and mean worst-regret savings versus Average, in millionths per miss.</p></div>
+<table><thead><tr><th>ETH</th><th>Excess</th><th>Over</th><th>Saved</th><th>95% interval for saving</th></tr></thead>
+<tbody><tr><td>Guarded</td><td>49,094.070</td><td>76</td><td>12,276.942</td><td>[9,171.630, 15,652.924]</td></tr>
+<tr><td>Tilted</td><td>6,012.876</td><td>76</td><td>2,708.033</td><td>[1,861.110, 3,679.888]</td></tr>
+<tr><td>Ticket 0</td><td>99.023</td><td>0</td><td>12.467</td><td>[4.113, 21.887]</td></tr>
+<tr><td><b>Ticket 49</b></td><td>99.003</td><td>0</td><td><b>124.398</b></td><td>[113.433, 135.403]</td></tr>
+<tr><td>Ticket 99</td><td>99.000</td><td>0</td><td>241.567</td><td>[220.029, 261.243]</td></tr></tbody></table>
+<div class="finding"><span class="key">Keep Average</span>
+<p>The primary reduced regret on 74 of 76 days. Its lower endpoint had to exceed <b>5,000</b>. Even the simpler cap beat it on 73 dates. Use separate maximizing schedules for each metric and rule. Intervals use 10,000 paired calendar resamples in seven-day blocks.</p></div>
+<p class="note stamp">All 1,640,232 choices were checked for affordability and maximality across three reserves and both assets.</p>
+</article>
+<footer><span>Robust accounting &nbsp; · &nbsp; TICKET-PROOF.md &nbsp; · &nbsp; verify_ticket.py</span><strong>15 / 21</strong></footer>
+</section>
+<section id="page-16" class="page final" aria-label="Could a better selector reach the target?">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Ticket &nbsp; / &nbsp; An impossibility certificate</span></header>
+<article>
+<div><h2>Could a better selector reach the target?</h2>
+<p class="lead">After the ETH failure, give the selector the realized future. Even the most favorable day on either instrument falls short of the 5,000-millionth target. The obstruction is the set of forecasts the rule can issue.</p></div>
+<div><h3>Turn the guarantee into a one-start constraint</h3>
+<p>At any start, the empty predecessor schedule gives the necessary condition <i>W</i><sub>i</sub>(<i>u</i>) ≤ 891 − 8<i>r</i>. Both the worst charge and the realized squared loss are quadratic in the interpolation level. The quadratic coefficient is shared. The worst charge takes the largest linear term at each age. Solve for the last feasible integer level, then clip the nearest integer to the realized minimum into this interval. Break ties down.</p>
+<p>Can these individually best levels coexist? Level zero always fits. The hindsight minimum at each start therefore has nonpositive realized excess over the rounded base. At every future choice the empty predecessor set is still a maximizer in the account on page 15. This makes all those levels feasible together. Lowering every start loss can only help every schedule against every fixed expert.</p></div>
+<div class="finding"><span class="key">A short witness that no selector can clear the target</span>
+<p>Let <i>m</i><sub>i</sub> be any lower bound on the attainable loss at start <i>i</i>. One legal set <i>A</i> of nine starts and one expert <i>e</i> bound the gain of every allowed selector <i>p</i>.</p>
+<div class="math" style="margin:10px 0 5px;text-align:center"><i>R</i><sub>9</sub>(Average) − <i>R</i><sub>9</sub>(<i>p</i>) ≤ <i>R</i><sub>9</sub>(Average) − ⅑ ∑<sub>i ∈ A</sub> [<i>m</i><sub>i</sub> − <i>L</i><sub>i</sub>(<i>e</i>)]</div>
+<p>The checker optimizes Average independently. The right side needs only nine start bounds. To include real levels, set reserve to zero, relax the cap to the next grid point, minimize on the expanded interval and round loss down.</p></div>
+<table><thead><tr><th>Saving in millionths</th><th>ETH mean</th><th>ETH best</th><th>BTC mean</th><th>BTC best</th></tr></thead>
+<tbody><tr><td>Grid oracle, reserve 99</td><td>244.981</td><td>441.041</td><td>247.274</td><td>428.997</td></tr>
+<tr><td>Grid oracle, reserve 49</td><td>1,204.819</td><td>2,155.149</td><td>1,249.014</td><td>2,134.768</td></tr>
+<tr><td>Grid oracle, reserve 0</td><td>2,109.867</td><td>3,824.243</td><td>2,208.138</td><td>3,698.105</td></tr>
+<tr><td><b>Continuous upper bound</b></td><td>2,115.289</td><td><b>3,831.037</b></td><td>2,215.758</td><td><b>3,706.496</b></td></tr></tbody></table>
+<p>Each of the 152 individual ceilings is below the target, so every resampled mean must be too. An online policy can still improve on Ticket 49. Reaching the target on these tapes would require changing the proposal family or the constraints.</p>
+<p class="note stamp">Post hoc. This certifies the stated endpoints, one shared level across four ages and a nonnegative reserve with the same issue-time constraint. A different direction, contract or data set needs a fresh analysis.</p>
+</article>
+<footer><span>One legal schedule per bound &nbsp; · &nbsp; verify_ceiling.py &nbsp; · &nbsp; CEILING-RESULTS.md</span><strong>16 / 21</strong></footer>
+</section>
+<section id="page-17" class="page final" aria-label="The clock inside the guarantee">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Ticket &nbsp; / &nbsp; Streaming implementation</span></header>
+<article>
+<div><h2>The clock inside the guarantee</h2>
+<p class="lead">An update takes about a hundred nanoseconds once the probabilities and due class arrive. A report for the right time slot can still be wrong. The guarantee depends on whether the class is final.</p></div>
+<div><h3>Measure what the implementation does</h3>
+<p>Feed a C++20 account the quantized probability endpoints and one settled class when due. Before timing, compare the level, settled value, debit and next-level rejection for 64,746 choices. Reset for each day. Repeat 18 streams 20 times, giving 1,294,920 updates per pass.</p></div>
+<table><thead><tr><th>One CPU thread</th><th>Observation</th></tr></thead><tbody>
+<tr><td>Account object / mutable state</td><td>1,280 / 1,264 bytes</td></tr>
+<tr><td>Median / p99 latency including clock</td><td>110 / 131 ns</td></tr>
+<tr><td>Median adjacent pair of clock reads</td><td>20 ns</td></tr>
+<tr><td>Throughput, separate timing pass</td><td>11.43 million updates/s</td></tr>
+</tbody></table>
+<p class="note">Ryzen 7 9800X3D, WSL2 Linux, GCC 13.3, −O3 −DNDEBUG. The separate pass includes checks and a checksum. Parsing, forecasting, quantization, network transfer and time waiting for labels are excluded.</p>
+<div class="finding"><span class="key">A constructed failure with one possible schedule</span>
+<p>With 41 possible starts the only way to fit nine starts is 0, 5, …, 40. Treat a provisional class for the fourth outcome as final, then score against the corrected class. Excess reaches <b>110.889</b> millionths against rounded Average, past the 99 limit. Settling correctly, waiting or charging the unknown class conservatively each yields <b>60.889</b>. The example is executable in C++.</p></div>
+<div><h3>Delay settlement, keep the proposals fixed</h3>
+<p>Until a class arrives, charge its worst possible value. Up to four extra slots of delay leave at most one unresolved compatible predecessor per schedule. On 608 policy-days, the ordinary, one-slot, four-slot and never-settle accounts all stayed below the 100 limit. Checks covered 2,186,976 choices. On ETH, four extra slots changed 13,061 choices. Of those, 11,572 went <em>up</em>. Less information shrinks the feasible set at fixed history. Earlier small choices can leave more credit later.</p></div>
+<div><h3>How much did a probability move?</h3>
+<p>On ETH the mean Ticket 49 interpolation level was 30.596%. On 67,373 starts the rounded endpoints coincided. Weight levels by the available absolute probability change instead. Only <b>0.804%</b> of that change survived. A high fraction of a negligible proposal can give a misleading impression of activity.</p></div>
+<p class="note stamp">The delay check changes only what the account knows. The proposal still uses the most recent label. Page 18 moves the entire information cutoff, including the forecast model.</p>
+</article>
+<footer><span>Live account &nbsp; · &nbsp; results/ticket/stream.json &nbsp; · &nbsp; examples/late_settlement.cpp &nbsp; · &nbsp; verify_late.py</span><strong>17 / 21</strong></footer>
+</section>
+<section id="page-18" class="page final" aria-label="One bin earlier, two opposite rankings">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Forecast lead time &nbsp; / &nbsp; The choice of benchmark</span></header>
+<article>
+<div><h2>One bin earlier, two opposite rankings</h2>
+<p class="lead">Early won all 152 instrument-days against separate experts and just once against the same six. Only the benchmark changed.</p></div>
+<div><h3>A half second to prepare</h3>
+<p>Here <i>i</i> is the first missed grid slot, starting at 122. Ordinary observes the grid through <i>i</i> − 1 and outcomes through <i>i</i> − 2. Early moves both cutoffs one slot back, from features to account. Train separate banks at horizons 0–4 and 1–5 to cover the same targets. Compare the two reserve-49 forecasts on 3,596 common starts per day. The 500 ms is nominal exchange-grid time. Network arrival times are unavailable.</p></div>
+<figure><img class="fullpic" style="width:95%" src="../results/lead/benchmark.svg" alt="Early minus ordinary regret. On BTC and ETH, changing from each side’s own experts to all six changes the mean from negative to positive. ETH’s own mean falls outside the common range."/>
+<figcaption><b>Figure 12.</b> A lower value favors Early. The bands span all possible differences against a shared set of experts, even allowing hindsight. ETH on October 29 has the greatest shortfall below the band.</figcaption></figure>
+<div><h3>What survives another choice of reference?</h3>
+<p>With the ordinary experts, Early wins once. With the early experts, it wins on 73 BTC and 74 ETH dates. With all six, ETH on November 8 is the sole early win. The losses stay fixed. The worst schedules can change.</p></div>
+<div class="finding"><span class="key">A bound for every common comparison</span>
+<p>Put <i>d</i>(<i>S</i>) = <i>L</i><sub>early</sub>(<i>S</i>) − <i>L</i><sub>ordinary</sub>(<i>S</i>). Score Early on Ordinary’s maximizing schedule and expert. Its maximum is at least that large. Subtract Ordinary’s maximum and the expert cancels. Reverse the roles for the other side.</p>
+<div class="math" style="margin:8px 0;text-align:center">min<sub>S</sub> <i>d</i>(<i>S</i>) ≤ <i>R</i><sub>early</sub>(<i>E</i>) − <i>R</i><sub>ordinary</sub>(<i>E</i>) ≤ max<sub>S</sub> <i>d</i>(<i>S</i>)</div>
+<p>On October 29, even the nine stalls most favorable to Early on ETH give −.08335. Separate experts give −.26109. No common set can explain it. This happens on <b>29 of 76 BTC</b> and <b>59 of 76 ETH</b> dates.</p></div>
+<p class="note stamp">The union comparison followed the first paired results. A second implementation produced 1,824 expert schedules in reverse time. A forward search independently checked optimality.</p>
+</article>
+<footer><span>Paired clocks &nbsp; · &nbsp; verify_cross.py &nbsp; · &nbsp; scripts/lead_envelope.py &nbsp; · &nbsp; LEAD-BOUND.md</span><strong>18 / 21</strong></footer>
+</section>
+<section id="page-19" class="page final" aria-label="Does the reversal survive a cleaner start?">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Forecast lead time &nbsp; / &nbsp; Falsification and limits</span></header>
+<article>
+<div><h2>Does the reversal survive a cleaner start?</h2>
+<p class="lead">Before the first quote, the grid stores zeros. A direction count or 120-bin price difference can then include a false jump. Dropping the first three starts on every date and refitting the blends leaves the 151 reversals intact.</p></div>
+<div><h3>Change the history, then recalibrate</h3>
+<p>Original evaluation starts span slots 122 through 3,717. A quote strictly before the end of bin 3 was available on every retained day. Early looks back two positions, then 120 more, so require <i>i</i> ≥ 125. Check every window. First trim only the schedules. Then calibrate both blends again in July 2023, restart the rolling fits and accounts at 125, and evaluate each on exactly 3,593 starts. All six expert loss sequences match their original suffixes.</p></div>
+<table><thead><tr><th>Early minus ordinary</th><th>Mean loss</th><th>Lower days</th><th>Own regret</th><th>Same six</th><th>Flips</th></tr></thead>
+<tbody>
+<tr><td>BTC, original</td><td>−.0017952</td><td>67</td><td>−.109733</td><td>+.095896</td><td>76</td></tr>
+<tr><td>BTC, trim only</td><td>−.0017985</td><td>67</td><td>−.109658</td><td>+.095742</td><td>76</td></tr>
+<tr class="focus"><td>BTC, recalibrate</td><td>−.0018019</td><td>67</td><td>−.109691</td><td>+.095753</td><td>76</td></tr>
+<tr><td>ETH, original</td><td>+.0003301</td><td>13</td><td>−.113109</td><td>+.083894</td><td>75</td></tr>
+<tr><td>ETH, trim only</td><td>+.0003299</td><td>13</td><td>−.113025</td><td>+.083877</td><td>75</td></tr>
+<tr class="focus"><td>ETH, recalibrate</td><td>+.0003311</td><td>12</td><td>−.113087</td><td>+.083833</td><td>75</td></tr></tbody></table>
+<p class="note">Each row gives equal weight to 76 days. “Lower days” counts early wins on mean loss across eligible starts. “Flips” counts dates when the two regret comparisons disagree on the winner. ETH’s mean-loss sign changed on November 26.</p>
+<div><h3>Try to make the past respond to the future</h3>
+<p>At three cutoffs per instrument-day and clock, change the grid beginning at the first unseen observation. In all 912 probes the next available target changed. Every prior base, proposal and issued level through the cutoff stayed identical. At the next decision every base and proposal changed, and 704 levels changed. The intervention reached the intended dependency.</p></div>
+<div class="finding"><span class="key">What to take into a decision</span>
+<p>Keep Average under the chosen targets. Choose a reference set before comparing systems. A safety limit on one account says little about the cost of changing the clock or its experts. The median update time measures the account alone. An end-to-end publisher would still have to meet a real arrival deadline.</p></div>
+<p class="note stamp">These are hypothetical outages and forecast scores on public quote data. No returns, fills or network performance are inferred. The two instruments share venue and dates. Local plans lack independent timestamps. Codex generated the implementation, experiments and text. No independent human replication is claimed.</p>
+</article>
+<footer><span>Reproduction &nbsp; · &nbsp; verify_lead.py --exact &nbsp; · &nbsp; verify_warmup.py &nbsp; · &nbsp; docs/CHECKS.md</span><strong>19 / 21</strong></footer>
+</section>
+<section id="page-20" class="page final" aria-label="When a wider table increases risk">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Appendix &nbsp; / &nbsp; Equal-weight implementation</span></header>
+<article>
+<div><h2>When a wider table increases risk</h2>
+<p class="lead">On October 31 the best table of 6,540 equally likely tickets has 25 breaches. Expand it to 9,810 rows and the best rate rises from 0.3823% to 0.3874%. The new minimum is 38 breaches.</p></div>
+<div><h3>Require a specific table length</h3>
+<p>Return to the original 76 Tilted tapes on page 10. Pick one of 3,270 rows and one of <i>q</i> versions, both uniformly. Keep each start on exactly 9<i>q</i> tickets across this whole table. Check every width from 1 to 32. Let <i>L</i> be a lower bound for 3,270 times the breach probability under arbitrary weights. At width <i>q</i>, at least <i>C</i>(<i>q</i>) = ⌈<i>qL</i>⌉ tickets must breach. Every one of the 2,432 minima attains that count here.</p></div>
+<figure><img class="fullpic" src="../results/resolution/figure.svg" alt="The best common width is 27. An exact width can increase the breach rate. A higher cap permits the old choice."/>
+<figcaption><b>Figure 13.</b> Each date has its own assignment at a common width. The vertical axis measures extra breaches per million draws above the equal-date lower bound. Width 27 beats width 32 by just 0.168 per million.</figcaption></figure>
+<div><h3>Why 34 new assignments suffice</h3>
+<p>If <i>C</i>(<i>i</i>)/<i>i</i> ≤ <i>C</i>(<i>q</i>)/<i>q</i> for an earlier width <i>i</i>, then the integer <i>C</i>(<i>q</i>) − <i>C</i>(<i>i</i>) is at least (<i>q</i> − <i>i</i>)<i>L</i>. Rounding gives at least <i>C</i>(<i>q</i> − <i>i</i>). Ceiling subadditivity gives equality. Join the two shorter certified tables on that date. Conversely, a weighted average of earlier rates cannot set a strict new low. Only strict records need a fresh table, assuming the smaller counts were attained.</p></div>
+<div class="finding"><span class="key">Exact length versus a cap</span>
+<p>Across the 2,356 adjacent pairs the minimum rose 110 times and fell 116. Doubling never hurts because the old table can be repeated. A maximum size permits every smaller choice. Seven unrestricted optima remain open.</p></div>
+<p class="note stamp">The verifier checks the 34 new assignments, earlier schedules, integer weights and every join. Other uniform lengths outside the 3,270<i>q</i> family are excluded. No actual outage distribution was measured.</p>
+</article>
+<footer><span>Finite resolution &nbsp; · &nbsp; resolution.html &nbsp; · &nbsp; verify_resolution.py</span><strong>20 / 21</strong></footer>
+</section>
+<section id="page-21" class="page final" aria-label="Reversals at arbitrarily large widths">
+<header><span class="mast"><svg aria-hidden="true" width="31" height="21" viewBox="0 0 31 21" fill="none"><path d="M0 17H7V5H13M18 5H23V13H31" stroke="#00695e" stroke-width="3.4"/><path d="M15.5 0V21" stroke="#122e32" stroke-dasharray="2 2"/></svg>Freeze Budget</span><span>Appendix &nbsp; / &nbsp; Rational widths</span></header>
+<article>
+<div><h2>Reversals at arbitrarily large widths</h2>
+<p class="lead">All 13 rises and 18 falls in the mean recur. Twenty-two daily ties become strict rises. At the same time the best probability at any width <i>q</i> lies within 1/<i>q</i> of its unrestricted minimum.</p></div>
+<div><h3>Why an exact width exists</h3>
+<p>Set <i>M</i> = 3,270. Each column of the incidence matrix <i>A</i> has nine ones. At an optimum vertex of <i>A</i>π = (9/<i>M</i>)<b>1</b>, π ≥ 0, the columns carrying positive weight are independent. Otherwise a small perturbation in both directions would be feasible. There are at most <i>M</i> of them. A square nonsingular minor on these columns has integer determinant of magnitude <i>d</i>. Cramer’s rule gives integer row counts <i>Md</i>π. Thus some finite table is optimal. Take a common multiple <i>t</i> of the 76 attaining widths.</p></div>
+<div><h3>Which changes recur?</h3>
+<p>Let <i>H</i> be the sum of 3,270 times the unrestricted rate on each date. At width <i>r</i> write <i>C</i><sub>r</sub> for total breaches across the 76 best tables. The prices and width 32 give 797 &lt; <i>H</i> ≤ 25,516/32 &lt; 798. The integer lower bounds on page 20 still match when we append width <i>r</i> to the width-<i>t</i> optimum. The new count is <i>tH</i> + <i>C</i><sub>r</sub>. Write Δ = <i>C</i><sub>r+1</sub> − <i>C</i><sub>r</sub>. The sign of the rate change is the sign of</p></div>
+<div class="eq"><div class="math">(<i>r</i>Δ − <i>C</i><sub>r</sub>) + <i>t</i>(Δ − <i>H</i>).</div></div>
+<p>The first term gives the observed direction. Each rise added at least 798 breaches. Each fall added at most 797. The second term always agrees. The per-date argument uses each date’s price interval. A tie above the unrestricted rate becomes a rise. The seven missing prices do not affect these signs.</p>
+<div><h3>How close can a resized table get?</h3>
+<p>Floor <i>Mq</i>π at an optimal vertex. The fractional remainders sum to an integer <i>R</i> &lt; <i>M</i>. Each start still needs a whole number of appearances. In any five consecutive positions their deficits total at most <i>R</i> since a ticket hits that window once at most. If <i>R</i> &gt; 0, sort the 9<i>R</i> missing IDs with repetitions. Take every <i>R</i>th ID from each of the first <i>R</i> positions. No ticket contains two conflicting starts. These <i>R</i> tickets add at most <i>R</i> breaches. The probability gap is below 1/<i>q</i>.</p></div>
+<div class="finding"><span class="key">Exact join or feasible approximation?</span>
+<p>On October 4, add 3,270 rows to the shortest optimal list on page 13. Exactly 22 more breaches are necessary. Just 790 distinct tickets implement the new list. At width 1,000,000,007 the rounding procedure repacks 285 rows and finishes 63 breaches above the lower bound. Optimality there remains open.</p></div>
+<p class="note stamp">Every argument is conditional on the archived tapes. The signs recur after every common attaining width. The whole curve need not repeat. See WIDTH-LIMIT.md for the exact denominators and export commands.</p>
+</article>
+<footer><span>Post-study theorem &nbsp; · &nbsp; scripts/width_limit.py &nbsp; · &nbsp; scripts/resize_lottery.py</span><strong>21 / 21</strong></footer>
+</section>
+</body>
+</html>

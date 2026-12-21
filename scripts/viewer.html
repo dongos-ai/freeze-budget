@@ -44,11 +44,14 @@ select{width:100%;background:#193f40;color:#fff;border:1px solid #577975;border-
 @media(max-width:850px){.clocklab{grid-template-columns:1fr;gap:16px}.timing{padding:15px 12px}.costrow{font-size:14px;gap:6px}.costrow b{font-size:15px}}
 @media(max-width:540px){nav a[href="#method"],nav a[href="#clock"]{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.follow{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 19px;font-size:14px;border-bottom:1px solid var(--line);padding:13px 0}.follow span{color:var(--muted);margin-right:auto}.follow a{color:var(--teal);font-weight:600;text-underline-offset:4px}.follow a:hover{text-decoration-thickness:2px}@media(max-width:790px){.follow{font-size:13px;gap:7px 14px}.follow span{width:100%}}
 </style>
 </head>
 <body>
 <header><div class="brand"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div><nav><a href="#results">Results</a><a href="#solve">Try the solver</a><a href="#clock">Deadlines</a><a href="#method">Method</a></nav></header>
 <main>
+<div class="follow"><span>Original study · Deribit BTC and ETH</span><a href="paper/manuscript.pdf">Latest paper</a><a href="tilt.html">Outage probabilities</a><a href="frequency.html">Breach costs</a><a href="reserve.html">Streaming fallback</a></div>
+
 <section class="hero"><div><div class="tiny overline">Market microstructure &nbsp; / &nbsp; Offline experiment</div><h1>What should replace<br>a <em>stale forecast?</em></h1></div><p class="intro">Every half second, a service predicts whether the next midpoint will rise, fall or stay flat. When updates stop for two seconds, how much does the timing of those stalls matter?</p></section>
 <div class="bar" id="results"><div class="choices"><div><span class="tiny">Market</span><div class="switch" id="asset" aria-label="Market"><button>BTC</button><button>ETH</button></div></div><div><span class="tiny">Miss rate</span><div class="switch" id="budget" aria-label="Missed updates"><button data-k="43">0.1%</button><button data-k="432">1%</button><button data-k="2160">5%</button></div></div></div><span id="count"></span></div>
 <section class="dashboard" aria-label="Worst regret comparison">

@@ -9,7 +9,10 @@ import numpy as np
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
-from fetch import SPLITS
+if __package__:
+    from .fetch import SPLITS
+else:
+    from fetch import SPLITS
 
 SEED = 820014
 PARAM = dict(

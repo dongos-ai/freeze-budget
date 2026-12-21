@@ -103,11 +103,45 @@ def lag(x, k):
     return np.r_[np.repeat(x[0], k), x[:-k]]
 
 
-def features(grid):
-    """Return features at t, target on [t,t+0.5s), trailing frequencies, activity, validity."""
+def _cent_units(value, units, name):
+    """Require a lossless conversion. Prices are cents, path lengths half cents."""
+    if not np.isfinite(value).all() or np.any(value < 0) or np.any(value >= 10**10):
+        raise ValueError(f"invalid {name}")
+    ticks = np.rint(value * units).astype(np.int64)
+    if not np.array_equal(ticks / units, value):
+        raise ValueError(f"off-grid {name}")
+    return ticks
+
+
+def features(grid, *, basis="binary64"):
+    """Features, next direction, recent frequency, activity and validity.
+
+    The recorded studies used binary64. For the two sensitivity replays,
+    directions uses exact price sums for labels and their derived features.
+    cents also uses exact spreads and midpoint changes. That mode requires
+    the corresponding intrabin travel reconstructed from integer prices.
+    """
+    if basis not in ("binary64", "directions", "cents"):
+        raise ValueError("unknown price basis")
     a, ask, bid, b, age, count, travel = grid.T
     mid = (ask + bid) / 2
-    past_sign = np.sign(mid - lag(mid, 1)).astype(int) + 1
+    spread = ask - bid
+    unit = 1
+    if basis == "binary64":
+        direction = mid
+    else:
+        cents = _cent_units(grid[:, 1:3], 100, "price")
+        direction = cents.sum(axis=1)
+        if basis == "cents":
+            mid = direction
+            unit = 200
+            spread = (cents[:, 0] - cents[:, 1]) / 100
+            travel = _cent_units(travel, unit, "travel")
+            # total() uses binary64 prefix sums. This integer bound makes
+            # every prefix and subtraction exact, even on long sessions.
+            if len(travel) * int(travel.max()) >= 2**53:
+                raise ValueError("travel would exceed exact summation range")
+    past_sign = np.sign(direction - lag(direction, 1)).astype(int) + 1
     target = np.r_[past_sign[1:], 1]
     available = (age >= 0) & (age <= 30_000_000)
     # A usable decision has 60s of valid history and an observed label endpoint.
@@ -122,7 +156,7 @@ def features(grid):
         np.abs(imbalance),
         np.log1p(a),
         np.log1p(b),
-        ask - bid,
+        spread,
         age / 1e6,
         rate[:, 1],
         rate[:, 2] - rate[:, 0],
@@ -130,9 +164,9 @@ def features(grid):
     for window in (1, 4, 20, 120):
         f.extend(
             (
-                mid - lag(mid, window),
+                (mid - lag(mid, window)) / unit,
                 total(count, window),
-                total(travel, window),
+                total(travel, window) / unit,
                 total(changes, window),
                 total(imbalance, window) / window,
             )

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="416" viewBox="0 0 1060 416" role="img" aria-labelledby="title desc">
+<title id="title">Using the same six experts reverses both mean rankings</title>
+<desc id="desc">Early minus ordinary regret in half-Brier per miss. BTC mean. Own below on 29/76 days. Own −0.10973, all six +0.09590. Shared bounds −0.12388 to +0.14627. ETH mean. Own below on 59/76 days. Own −0.11311, all six +0.08389. Shared bounds −0.07060 to +0.10994. ETH · 29 Oct 2026. Largest daily shortfall. Own −0.26109, all six +0.10637. Shared bounds −0.08335 to +0.15485.</desc>
+<rect width="1060" height="416" fill="#fff"/>
+<rect y="283" width="1060" height="93" fill="#fbf5ec"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="19" fill="#122e32">
+<text x="18" y="32" fill="#122e32" text-anchor="start" font-weight="700" font-size="28">Using the same six experts reverses both mean rankings</text>
+<text x="1042" y="31" fill="#435f60" text-anchor="end" font-weight="700" font-size="19">Bybit  /  R49</text>
+<text x="18" y="60" fill="#122e32" text-anchor="start" font-weight="400" font-size="19">Early minus ordinary regret in half-Brier loss per missed forecast. Negative favors early.</text>
+<path d="M30 76l12 12 -12 12 -12 -12Z" fill="#a33920" stroke="white" stroke-width="2"/>
+<text x="51" y="95" fill="#a33920" text-anchor="start" font-weight="700" font-size="19">Own three experts per clock</text>
+<circle cx="357" cy="88" r="10" fill="#00695e" stroke="white" stroke-width="2"/>
+<text x="377" y="95" fill="#00695e" text-anchor="start" font-weight="700" font-size="19">All six experts for both</text>
+<path d="M655 88H703" stroke="#bfd5cf" stroke-width="16"/><path d="M655 76v24M703 76v24" stroke="#435f60" stroke-width="3"/>
+<text x="719" y="95" fill="#435f60" text-anchor="start" font-weight="700" font-size="19">Bounds for any shared set</text>
+<path d="M16 108H1044M16 283H1044M16 376H1044" stroke="#b7c8c5"/>
+<path d="M260 109V376" stroke="#d6dfdd" stroke-dasharray="4 5"/>
+<text x="260" y="402" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">−0.30</text>
+<path d="M410 109V376" stroke="#d6dfdd" stroke-dasharray="4 5"/>
+<text x="410" y="402" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">−0.20</text>
+<path d="M560 109V376" stroke="#d6dfdd" stroke-dasharray="4 5"/>
+<text x="560" y="402" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">−0.10</text>
+<path d="M710 109V376" stroke="#738b86" stroke-width="2"/>
+<text x="710" y="402" fill="#435f60" text-anchor="middle" font-weight="700" font-size="19">0</text>
+<path d="M860 109V376" stroke="#d6dfdd" stroke-dasharray="4 5"/>
+<text x="860" y="402" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">+0.10</text>
+<path d="M1010 109V376" stroke="#d6dfdd" stroke-dasharray="4 5"/>
+<text x="1010" y="402" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">+0.20</text>
+<g id="btc">
+<text x="18" y="149" fill="#122e32" text-anchor="start" font-weight="700" font-size="22">BTC mean</text>
+<text x="18" y="175" fill="#a33920" text-anchor="start" font-weight="400" font-size="18">Own below on 29/76 days</text>
+<path d="M524.182 151H929.406" stroke="#bfd5cf" stroke-width="16"/><path d="M524.182 139v24M929.406 139v24" stroke="#435f60" stroke-width="3"/>
+<path d="M545.401 139l12 12 -12 12 -12 -12Z" fill="#a33920" stroke="white" stroke-width="2"/>
+<circle cx="853.844" cy="151" r="10" fill="#00695e" stroke="white" stroke-width="2"/>
+<text x="545.401" y="134" fill="#a33920" text-anchor="middle" font-weight="700" font-size="21">−0.10973</text>
+<text x="853.844" y="134" fill="#00695e" text-anchor="middle" font-weight="700" font-size="21">+0.09590</text>
+<text x="524.182" y="183" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">−0.12388</text>
+<text x="929.406" y="183" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">+0.14627</text>
+</g>
+<g id="eth">
+<text x="18" y="236" fill="#122e32" text-anchor="start" font-weight="700" font-size="22">ETH mean</text>
+<text x="18" y="262" fill="#a33920" text-anchor="start" font-weight="400" font-size="18">Own below on 59/76 days</text>
+<path d="M540.336 238H604.099" stroke="#a33920" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M604.099 238H874.914" stroke="#bfd5cf" stroke-width="16"/><path d="M604.099 226v24M874.914 226v24" stroke="#435f60" stroke-width="3"/>
+<path d="M540.336 226l12 12 -12 12 -12 -12Z" fill="#a33920" stroke="white" stroke-width="2"/>
+<circle cx="835.841" cy="238" r="10" fill="#00695e" stroke="white" stroke-width="2"/>
+<text x="540.336" y="221" fill="#a33920" text-anchor="middle" font-weight="700" font-size="21">−0.11311</text>
+<text x="835.841" y="221" fill="#00695e" text-anchor="middle" font-weight="700" font-size="21">+0.08389</text>
+<text x="604.099" y="270" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">−0.07060</text>
+<text x="874.914" y="270" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">+0.10994</text>
+</g>
+<g id="example">
+<text x="18" y="326" fill="#122e32" text-anchor="start" font-weight="700" font-size="22">ETH · 29 Oct 2026</text>
+<text x="18" y="352" fill="#a33920" text-anchor="start" font-weight="400" font-size="18">Largest daily shortfall</text>
+<path d="M318.371 328H584.976" stroke="#a33920" stroke-width="2" stroke-dasharray="5 4"/>
+<path d="M584.976 328H942.278" stroke="#bfd5cf" stroke-width="16"/><path d="M584.976 316v24M942.278 316v24" stroke="#435f60" stroke-width="3"/>
+<path d="M318.371 316l12 12 -12 12 -12 -12Z" fill="#a33920" stroke="white" stroke-width="2"/>
+<circle cx="869.562" cy="328" r="10" fill="#00695e" stroke="white" stroke-width="2"/>
+<text x="318.371" y="311" fill="#a33920" text-anchor="middle" font-weight="700" font-size="21">−0.26109</text>
+<text x="869.562" y="311" fill="#00695e" text-anchor="middle" font-weight="700" font-size="21">+0.10637</text>
+<text x="584.976" y="360" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">−0.08335</text>
+<text x="942.278" y="360" fill="#435f60" text-anchor="middle" font-weight="400" font-size="19">+0.15485</text>
+<rect x="369.673" y="315" width="164" height="26" fill="#fbf5ec"/>
+<text x="451.673" y="335" fill="#a33920" text-anchor="middle" font-weight="700" font-size="19">0.17774 below</text>
+</g>
+</g></svg>

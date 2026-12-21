@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · Can fewer breaches cost more?</title>
+<style>
+:root{--paper:#f7f7f0;--sheet:#fffefa;--ink:#102e30;--sub:#496463;--line:#cbd8d1;--jade:#006d60;--rust:#a33d24;--mint:#b5f0cf;--mono:Consolas,"Liberation Mono","Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1140px,100% - clamp(30px,8vw,150px));margin:auto}
+header,footer,nav,.logo,.row,.links,.legend,.track{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+header,footer,.row,.track{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:18px 0}
+.logo,.tag{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1px}
+.logo{font-size:15px;gap:12px;letter-spacing:1.5px}
+.tag{color:var(--sub)}
+nav a{color:inherit;text-decoration:none;font-size:14px}
+a{color:var(--jade);text-underline-offset:4px}
+a:hover{color:var(--jade);text-decoration:underline}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,.metric,.selected{font:400 clamp(43px,5.5vw,75px)/1.05 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(30px,3.2vw,45px)}
+h3{font-size:17px;line-height:1.3}
+em,.good{color:var(--jade)}
+.bad{color:var(--rust)}
+.hero{padding:30px 0 23px}
+.hero .tag{color:var(--jade);margin-bottom:10px}
+.lead{font-size:clamp(16px,1.45vw,19px);max-width:970px;margin-top:12px}
+.help,footer,.legend,.links{font-size:14px;color:var(--sub)}
+.help{max-width:1010px;margin-top:10px}
+section,footer{border-top:1px solid var(--ink);padding:26px 0}
+footer{padding:18px 0 34px}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{font-size:14px;background:var(--sheet);border:1px solid #9bb1a8;border-radius:5px;min-height:36px;padding:6px 11px;font-weight:600}
+button:hover{background:#e0eee4}
+button[aria-pressed=true]{color:var(--sheet);background:var(--ink);border-color:var(--ink)}
+:focus-visible{outline:3px solid #276acc;outline-offset:3px;z-index:2}
+input[type=range]{accent-color:var(--jade);width:100%;margin:0;height:34px;display:block}
+input#mix{accent-color:var(--rust)}
+.controls,.proof,.readout{display:grid;grid-template-columns:1fr 1fr;gap:22px 34px}
+.controls{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.controls .row{gap:6px 12px;min-height:32px}
+.selected{font-size:28px;letter-spacing:-.035em}
+.controls .row label{font-size:13px}
+#weight{font:700 17px/1.5 var(--mono);color:var(--rust)}
+.links,.track{gap:5px}
+.links button,.track button{font-size:13px;flex-grow:1;padding:5px 7px}
+#compare{padding-top:20px}
+.readout{grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);align-items:start;margin-top:24px}
+.legend{font-size:13px;gap:5px 15px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:12px;display:inline-block;border:1.7px solid var(--jade);background:#c8e8d8}
+.legend .second{background:transparent;border:1.7px dashed var(--ink)}
+.legend .active{background:#ecc1a7;border-color:var(--rust)}
+#chart{display:block;width:100%;height:258px;overflow:visible;margin:10px 0 4px}
+#chart text{font:12px var(--mono);fill:var(--sub)}
+#chart .axis{font:600 13px "Segoe UI",Arial,sans-serif}
+#chart .empty{font:normal 22px var(--serif);fill:var(--ink)}
+figcaption{font-size:14px;color:var(--sub);max-width:78ch}
+figcaption strong{color:var(--ink)}
+.metrics{border-top:1px solid var(--ink)}
+.metrics>div{position:relative;padding:10px 0 12px 33px;border-bottom:1px solid var(--line)}
+.metrics>div:last-child{border-top:1px solid var(--ink);border-bottom:none}
+.metrics>div:before{position:absolute;left:2px;top:32px;color:var(--sub);font:26px/1 var(--serif)}
+.metrics>div:nth-child(2):before{content:"×"}
+.metrics>div:last-child:before{content:"="}
+.metrics.undefined>div:before{content:none}
+.metrics dt{font-weight:600;font-size:15px}
+.metric{font-size:clamp(32px,3.3vw,41px);line-height:1.15;display:block;color:var(--rust)}
+.metrics small{font:13px/1.45 var(--mono);display:block;color:var(--sub);margin-top:4px}
+#finding{background:var(--ink);color:var(--sheet);padding:14px 20px;margin-top:18px;font-size:clamp(16px,1.5vw,19px);border-radius:6px}
+#finding b{color:var(--mint)}
+#ledger{margin-top:20px;width:100%;border-collapse:collapse;font-size:15px}
+caption{text-align:left;padding:0 0 9px;font-weight:600}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:right;vertical-align:middle}
+thead{font-size:13px;color:var(--sub)}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+tbody td{font-family:var(--mono)}
+tbody th span{display:inline-block;min-width:1.4em}
+.proof{margin-top:20px}
+.proof article{border-top:2px solid var(--jade);padding-top:12px}
+.proof .metric{color:var(--ink);font-size:clamp(27px,3vw,36px);margin:6px 0 10px}
+.proof .open{border-color:var(--rust)}
+.proof .open .metric{color:var(--rust)}
+#bounds .tag{margin-bottom:10px}
+#bounds .row{align-items:baseline}
+#bounds details{margin-top:20px}
+#updates{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:13px 18px}
+#updates summary{line-height:1.5}
+#updates .row{align-items:center;justify-content:flex-start;margin-top:14px}
+#latestDate{max-width:100%;font:inherit;color:var(--ink);background:var(--sheet);border:1px solid #90a9a2;border-radius:4px;padding:6px}
+#latestDay{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px 28px;margin-top:15px}
+#latestDay[hidden]{display:none}
+#latestDay p{margin:0}
+#latestDay .selected{line-height:1.25;margin-top:3px;font-size:clamp(22px,2.3vw,28px);letter-spacing:-.025em}
+#latestDay .help{margin-top:7px}
+#latestDay .receipt{font:13px/1.5 var(--mono);margin-top:5px;overflow-wrap:anywhere}
+#latestDay>div{border-top:2px solid var(--jade);padding-top:10px}
+summary{color:var(--jade);font-weight:600;cursor:pointer}
+details p{max-width:93ch;margin-top:9px}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;padding:0;width:1px;height:1px}
+@media(max-width:980px){
+ .readout{grid-template-columns:1.2fr 1fr;gap:20px}
+ .controls{gap:18px;padding:14px}
+ .track button,.links button{padding-inline:6px}
+ .metrics>div{padding-left:26px}
+ th,td{padding-inline:8px}
+}
+@media(max-width:785px){
+ .controls,.proof,.readout,#latestDay{grid-template-columns:1fr}
+ .controls{gap:14px}
+ .controls>div+div{border-top:1px solid var(--line);padding-top:12px}
+ .metrics{display:grid;grid-template-columns:repeat(3,1fr)}
+ .metrics>div{padding:12px 10px 0 20px;border:none}
+ .metrics>div:first-child{padding-left:0}
+ .metrics>div:last-child{border:none;padding-right:0}
+ .metrics>div:before{font-size:19px;left:0;top:57px}
+ .metrics dt{font-size:14px;min-height:3em}
+ .metric{font-size:29px}
+ .metrics small{font:12px/1.4 "Segoe UI",Arial,sans-serif}
+ #ledger{font-size:14px}
+ thead{font-size:12px}
+ .legend{gap:5px 12px}
+}
+@media(max-width:590px){
+ header,footer,nav{gap:10px 14px}
+ .hero{padding:20px 0}
+ .help{font-size:13px}
+ .controls{padding:11px 12px}
+ #updates{padding:11px 12px}
+ #latestDay .selected{font-size:23px}
+ .controls .row label{font-size:12px}
+ .selected{font-size:25px}
+ .links button,.track button{font-size:12px;padding-inline:4px}
+ .track{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
+ #chart{height:222px}
+ .metrics{display:block}
+ .metrics>div,.metrics>div:first-child,.metrics>div:last-child{display:grid;align-items:baseline;grid-template-columns:1fr auto;gap:5px;padding:10px 0;border-bottom:1px solid var(--line)}
+ .metrics>div:before{display:none}
+ .metrics dt{min-height:0;line-height:1.25}
+ .metrics dd{display:contents}
+ .metrics small{grid-column:1/-1;font-size:13px;margin:0}
+ .metric{font-size:28px}
+ #finding{padding:13px 15px}
+ #ledger{display:block}
+ #ledger caption{display:block}
+ #ledger thead{position:absolute;clip-path:inset(50%);overflow:hidden;white-space:nowrap;width:1px;height:1px}
+ #ledger tbody{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+ #ledger th,#ledger td{display:block;text-align:left;padding:7px 0}
+ #ledger th{min-height:4em;line-height:1.35;border-top:2px solid var(--ink)}
+ #ledger td:before{display:block;content:attr(data-label);color:var(--sub);font:13px/1.4 "Segoe UI",Arial,sans-serif;margin-bottom:3px}
+ #ledger td{font-size:14px}
+}
+@media(max-width:410px){
+ .links button{flex-basis:28%}
+ .track button{font-size:12px}
+ .legend{font-size:12px;gap:6px 8px}
+}
+@media print{
+ *{print-color-adjust:exact}
+ input,button,nav{display:none!important}
+ .controls,.readout,table,.proof{break-inside:avoid}
+}
+
+#weights h2{margin:5px 0 14px}
+#weights h3{margin:14px 0 4px}
+#weights .row{margin:16px 0}
+.toy-note{margin:10px 0 14px;max-width:85ch}
+#toyCompare{margin:18px 0}
+#toyCompare h3{margin:0 0 12px}
+#toyCompare ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#toyCompare li{border:1px solid var(--line);border-top:3px solid var(--jade);padding:9px 4px;text-align:center;border-radius:4px;background:var(--sheet)}
+#toyCompare li.out{border-top-color:var(--rust);background:#fff4ec}
+#toyCompare small{display:block;font:600 13px/1.4 var(--mono);color:var(--jade);margin-top:6px}
+#toyCompare li.out small{color:var(--rust)}
+#toyCompare b{font:600 17px/1.6 var(--mono);display:inline-block;padding:0 5px}
+#toyCompare b.found{background:var(--ink);color:white;border-radius:2px}
+#weightedDays,#pickStart{gap:6px}
+#pickStart button{min-width:35px}
+#weights button[aria-pressed="true"]{color:var(--sheet);background:var(--ink)}
+@media(max-width:500px){#toyCompare ol{grid-template-columns:1fr 1fr}}
+
+#frontier h2{margin:6px 0 12px}
+#frontier .controls{margin-top:18px}
+#frontDate{display:block;margin:8px 0 12px;width:100%;padding:5px 9px;background:var(--sheet);color:var(--ink);border:1px solid #90a9a2;border-radius:4px;font:17px "Segoe UI",Arial,sans-serif}
+#frontMatch:disabled{opacity:.55;cursor:default;background:var(--sheet)}
+#frontPlot{display:block;width:100%;height:272px;margin:8px 0}
+#frontPlot text{font:12px var(--mono);fill:var(--sub)}
+#frontPlot .axis{font:600 13px "Segoe UI",Arial,sans-serif}
+#frontier i.edge,#frontier i.chord{height:0;width:22px;border:0;border-top:3px solid var(--jade);background:none}
+#frontier i.chord{border-top:2px dashed var(--rust)}
+#frontBill>div:nth-child(2):before{content:"−"}
+#frontBill>div:last-child:before{content:"="}
+#newBill,#savingBill{color:var(--jade)}
+#frontText{font-size:16px;color:var(--ink);max-width:90ch}
+@media(max-width:590px){#frontPlot{height:234px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div>
+ <nav aria-label="Research navigation"><a href="dependence.html#calendar">Overrun calendar</a><a href="#frontier">Best trade-off</a><a href="#bounds">Proof by date</a><a href="#weights">Six-start puzzle</a><a href="docs/BREACH-RESULTS.md">Full results</a><a href="paper/manuscript.pdf">Paper</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div class="tag">Bybit BTCUSDT &nbsp; / &nbsp; Tilted at 1.10× &nbsp; / &nbsp; 76 dates</div>
+  <h1>Can fewer breaches <em>cost more?</em></h1>
+  <p class="lead">On 8 November, regrouping the same two-second stalls cuts breaches from <strong>99 to 18</strong> in 3,270 tickets. Yet average overrun rises from <strong>16.25 to 19.42</strong>. Each ticket still has nine stalls in half an hour. Each start keeps exactly the same chance of inclusion.</p>
+  <p class="help">A ticket breaches when its mean increase in loss over Average exceeds 100. Only the part above 100 counts as overrun. Scores are millionths of half-Brier loss per missed forecast. These hypothetical schedules use each date’s known losses.</p>
+ </div>
+ <noscript>Enable JavaScript for the interactive comparison or read the <a href="docs/BREACH-RESULTS.md">results</a>.</noscript>
+ <section id="compare" aria-label="Compare two lotteries and their mixtures">
+  <div class="controls">
+   <div>
+    <div class="row"><label for="date" class="tag">Loss date</label><output for="date" id="dateText" class="selected"></output></div>
+    <input id="date" type="range" min="0" max="75" value="38" step="1">
+    <div class="links" role="group" aria-label="Example dates at the fewest-breaches endpoint">
+     <button type="button" id="november" data-day="2026-11-08">8 Nov · Example</button>
+     <button type="button" id="october" data-day="2026-10-02">2 Oct · Open bound</button>
+     <button type="button" id="clear" data-day="2026-11-23">23 Nov · Zero</button>
+    </div>
+   </div>
+   <div>
+    <div class="row"><label for="mix" class="tag">Lottery mix</label><output for="mix" id="weight"></output></div>
+    <input id="mix" type="range" min="0" max="100" value="100" step="1" aria-describedby="mixGuide">
+    <div class="track" role="group" aria-label="Lottery presets">
+     <button type="button" data-mix="0">A · Least overrun</button>
+     <button type="button" data-mix="50">Half each</button>
+     <button type="button" data-mix="100">B · Fewest breaches</button>
+    </div>
+   </div>
+  </div>
+  <p id="mixGuide" class="help">This first study uses 3,270 equally likely tickets per lottery. The slider sets the chance of drawing from B, which minimizes breaches at that list size. <a href="#bounds">Compare later results with unrestricted weights.</a></p>
+  <div class="readout">
+   <figure>
+    <div class="legend" aria-hidden="true">
+     <span><i></i>A · Least overrun</span><span><i class="second"></i>B · Fewest breaches</span><span class="bad"><i class="active"></i>Current mix</span>
+    </div>
+    <svg id="chart" role="img" aria-labelledby="chartTitle chartDesc"></svg>
+    <figcaption><strong>Width × height = expected overrun.</strong> Width shows how often a breach occurs. Height shows the average amount over the limit when it does. The dotted curve connects the mixtures when the two lotteries differ. The axes stay fixed as you mix.</figcaption>
+   </figure>
+   <dl class="metrics" id="metrics" aria-label="Selected lottery mix">
+    <div><dt>Breach probability</dt><dd><span class="metric" id="probability"></span><small id="tickets"></small></dd></div>
+    <div><dt>Mean overrun on a breach</dt><dd><span class="metric" id="severity"></span><small id="severityNote"></small></dd></div>
+    <div><dt>Expected overrun</dt><dd><span class="metric" id="expected"></span><small id="meanNote"></small></dd></div>
+   </dl>
+  </div>
+  <p id="finding"></p>
+  <p role="status" id="announcement" class="sr"></p>
+  <table id="ledger">
+   <caption id="caption"></caption>
+   <thead><tr><th scope="col">Lottery</th><th scope="col">Breaching tickets</th><th scope="col">Breach chance</th><th scope="col">On a breach</th><th scope="col">Expected overrun</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table>
+  <p class="help"><strong id="panelResult"></strong> Expected overrun averages over every ticket, including zeroes. The conditional average uses only breaches. Mixing these two lotteries may miss better tradeoffs. Other lotteries with the same minimum breach count may have different costs.</p>
+ </section>
+ <section id="frontier" aria-labelledby="frontTitle">
+  <div class="tag">Exact trade-offs · 20 selected dates</div>
+  <h2 id="frontTitle">Can another lottery beat that mix?</h2>
+  <p class="lead">Hold the chance of a breach fixed. The dashed line mixes A and B above. The solid curve gives the smallest possible expected overrun at the same probability. Each bend comes with a schedule distribution and a proof that no other one can do better.</p>
+  <div class="controls">
+   <div>
+    <label class="tag" for="frontDate">Loss date</label>
+    <select id="frontDate"></select>
+    <div class="links">
+     <button type="button" id="frontMatch">Use mix above</button>
+     <button type="button" id="frontMax">Largest gap on this date</button>
+    </div>
+   </div>
+   <div>
+    <div class="row"><label for="frontCap" class="tag">Breach probability</label><output for="frontCap" id="frontValue" class="selected"></output></div>
+    <input id="frontCap" type="range" min="0" max="1000" step="1" value="500" aria-describedby="frontNote">
+    <div class="track"><button type="button" data-cap="0">Rarest</button><button type="button" data-cap="500">Half each</button><button type="button" data-cap="1000">Least overrun</button></div>
+   </div>
+  </div>
+  <div class="readout">
+   <figure>
+    <div class="legend" aria-hidden="true"><span><i class="edge"></i>Optimal</span><span><i class="chord"></i>Mix A and B</span></div>
+    <svg id="frontPlot" role="img" aria-labelledby="frontSvgTitle frontDesc"></svg>
+    <figcaption id="frontNote">The horizontal axis counts expected breaches per 3,270 draws. Fractional counts use unequal weights. Between two adjacent bends, mixing those two solutions is optimal.</figcaption>
+   </figure>
+   <dl class="metrics" id="frontBill" aria-live="polite" aria-atomic="true">
+    <div><dt>Mix A and B</dt><dd><span class="metric" id="oldBill"></span><small id="frontParts"></small></dd></div>
+    <div><dt>Smallest attainable overrun</dt><dd><span class="metric" id="newBill"></span><small id="frontPart"></small></dd></div>
+    <div><dt>Overrun avoided</dt><dd><span class="metric" id="savingBill"></span><small>Millionths of half-Brier per miss</small></dd></div>
+   </dl>
+  </div>
+  <p class="help" id="frontText"></p>
+  <p class="help">A forced start breaches even with its best companions. The selected dates had a minimum-overrun solution with nine times as many breaches as forced starts, and a distinct minimum breach count. <a href="docs/FRONTIER-RESULTS.md">Read the results</a> or <a href="scripts/frontier_ticket.py">build an optimal lottery</a>.</p>
+ </section>
+ <section id="bounds" aria-labelledby="boundTitle">
+  <div class="tag">What the evidence proves</div>
+  <div class="row"><h2 id="boundTitle" tabindex="-1">How low can the chance go?</h2><span id="boundDate" class="selected"></span></div>
+  <div class="proof">
+   <article>
+    <h3>First study · 3,270 equally likely tickets</h3>
+    <p class="metric" id="discrete"></p>
+    <p id="rounding"></p>
+    <p class="help"><strong>Exact on 76 of 76 dates.</strong> Every minimum is attained by a checked lottery. Repeated tickets are allowed.</p>
+   </article>
+   <article id="continuous">
+    <h3>First weighted search · Any distribution</h3>
+    <p class="metric" id="range"></p>
+    <p id="certainty"></p>
+    <p class="help"><strong>Exact on 68 of 76 dates.</strong> The first weighted search left eight minima unresolved. Every start kept its original inclusion probability.</p>
+   </article>
+  </div>
+  <details id="updates" hidden>
+   <summary>Later results · 4 October solved and seven intervals narrowed</summary>
+   <p id="latestPanel" class="help"></p>
+   <div class="row">
+    <label for="latestDate" class="tag">Revisited date</label>
+    <select id="latestDate"><option value="" disabled>Choose one of eight dates</option></select>
+    <span id="latestNote" class="help"></span>
+   </div>
+   <div id="latestDay" hidden aria-live="polite" aria-atomic="true">
+    <div>
+     <p class="tag" id="latestTitle"></p>
+     <p class="selected good" id="latestRange"></p>
+     <p class="help" id="latestGain"></p>
+     <p class="receipt" id="latestB"></p>
+    </div>
+    <div>
+     <p class="tag">Lottery attaining the upper endpoint</p>
+     <p id="latestMass" class="receipt"></p>
+     <p id="latestCost" class="help"></p>
+    </div>
+   </div>
+   <p class="help">The later search keeps the same starts, spacing and inclusion chances. It uses fully observed losses. <a href="docs/SHARP-FOUR.md">4 October proof</a> · <a href="docs/REWEIGHT.md">Seven-date design</a> · <a href="verify_reweight.py">Check the schedules</a></p>
+   <p class="help"><a href="resolution.html">Try a fixed number of rows.</a> For 32 choices of table width on each date, a later proof gives the exact minimum with equally likely rows.</p>
+  </details>
+  <details>
+   <summary>How did the first study bound this date?</summary>
+   <p id="why"></p>
+   <p>For each date, retain the 3,270 starts with the largest losses relative to Average. Each has probability 9/3,270 of appearing and every other start has probability zero. A valid ticket uses nine starts separated by at least five half-second positions.</p>
+   <p>These are comparisons after observing the loss data. They do not estimate the real frequency or severity of outages. <a href="docs/BREACH-RESULTS.md">Read the bounds</a> or <a href="verify_breach.py">inspect the verifier</a>.</p>
+  </details>
+ </section>
+ <section id="weights" aria-labelledby="toyTitle">
+  <div class="tag">A six-start puzzle · constructed example</div>
+  <h2 id="toyTitle">Why can four tickets beat six?</h2>
+  <p class="toy-note">Each ticket contains three starts. A, B and C add one unit of loss each. D, E and F each subtract one. A positive sum breaches the limit. Choose a start and check that both lotteries include it exactly half the time.</p>
+  <div class="row">
+   <div class="links" role="group" id="pickStart" aria-label="Trace a start through both lotteries"></div>
+   <p id="whereStart" class="help" aria-live="polite"></p>
+  </div>
+  <div class="proof" id="toyCompare"></div>
+  <p class="toy-note">Each ticket contains 1.5 costly starts on average. A safe ticket has at most one and a breach has at most three. To average 1.5, at least a quarter of the tickets must breach. With six equally likely tickets, one quarter would be one and a half tickets. The count has to round up to two.</p>
+  <h3>Now try the market data</h3>
+  <p class="toy-note help">On each of these eight dates a weighted lottery beats every lottery with exactly 3,270 equal tickets. Each start keeps the same inclusion probability. Select a date to compare the first weighted search with the later results. These witnesses use historical losses with hindsight.</p>
+  <div id="weightedDays" class="links" role="group" aria-label="Select a date with a weighted improvement"></div>
+  <p class="help toy-note"><a href="docs/FRACTIONAL-PROOF.md">Read the proof</a> · <a href="docs/FRACTIONAL-RESULTS.md">First eight certificates</a> · <a href="verify_fractional.py">Check the rows</a></p>
+ </section>
+</main>
+<footer>
+ <span>Freeze Budget · Fixed losses and hypothetical stalls</span>
+ <nav aria-label="Evidence"><a href="dependence.html#calendar">All 76 dates</a><a href="docs/BREACH-RESULTS.md">Results</a><a href="paper/manuscript.pdf">Manuscript</a><a href="verify_breach.py">Verifier</a></nav>
+</footer>
+<script>
+"use strict";
+const data = __DATA__;
+const M=3270, days=data.days;
+const get=id=>document.getElementById(id);
+const put=(id,text)=>{get(id).textContent=text};
+const worse=days.filter(d=>d.count<d.refCount&&d.sum>d.refSum).length;
+put("panelResult","On "+worse+" of "+days.length+" dates, B breaches less often and has higher expected overrun.");
+const dayName=iso=>new Date(iso+"T00:00:00Z").toLocaleDateString("en-GB",
+  {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
+const num=(x,n=2)=>x.toLocaleString("en-US",{maximumFractionDigits:n,minimumFractionDigits:n});
+const pct=(p,n=3)=>num(p*100,n)+"%";
+const loss=x=>x===null?"Undefined":x===0?"0":num(x,x<1?4:2);
+const chance=(count,mean)=>({count,mean,p:count/M,severity:count>0?mean*M/count:null});
+function combine(a,b,t){
+  // Average total overrun first. A direct average of conditional means gives
+  // too much weight to the lottery with fewer breaches.
+  return chance(a.count+(b.count-a.count)*t,a.mean+(b.mean-a.mean)*t);
+}
+function describe(x){
+  return pct(x.p)+" breach chance, "+loss(x.mean)+" expected overrun, "+
+    (x.severity===null?"no conditional mean":loss(x.severity)+" on a breach");
+}
+function svgNode(parent,tag,attributes={},text){
+  const child=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [name,value] of Object.entries(attributes))child.setAttribute(name,value);
+  if(text!==undefined)child.textContent=text;
+  parent.append(child);
+  return child;
+}
+function ceiling(x){
+  const step=10**Math.floor(Math.log10(x))/2;
+  return Math.ceil(x/step)*step;
+}
+function draw(a,b,c){
+  const svg=get("chart"),w=svg.clientWidth,h=svg.clientHeight;
+  if(!w||!h)return;
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const node=(tag,attrs,text)=>svgNode(svg,tag,attrs,text);
+  const label=(x,y,text,anchor="start",cls="")=>
+    node("text",{x,y,"text-anchor":anchor,class:cls},text);
+  node("title",{id:"chartTitle"},"Breach chance and mean overrun on a breach");
+  node("desc",{id:"chartDesc"},"Each rectangle’s area represents expected overrun. A has "+
+    describe(a)+". B has "+describe(b)+". Current mix has "+describe(c)+".");
+  if(c.severity===null){
+    node("rect",{x:1,y:4,width:w-2,height:h-8,fill:"#e9f1e8",rx:5});
+    label(w/2,h/2-6,"No tickets breach","middle","empty");
+    label(w/2,h/2+21,"Conditional mean undefined","middle");
+    return;
+  }
+  const left=58,top=28,base=h-43,right=w-22;
+  const maxP=ceiling(Math.max(a.p,b.p)*100)/100;
+  const maxS=ceiling(Math.max(a.severity,b.severity));
+  const x=p=>left+(right-left)*p/maxP;
+  const y=s=>base-(base-top)*s/maxS;
+  label(0,13,"Mean overrun on a breach","start","axis");
+  label((left+right)/2,h-3,"Breach probability","middle","axis");
+  node("rect",{x:left,y:top,width:right-left,height:base-top,fill:"#fffefa"});
+  const line=(x1,y1,x2,y2,stroke)=>node("line",{x1,y1,x2,y2,stroke});
+  const ticks=w<380?2:4;
+  const compact=v=>Number(v.toPrecision(4)).toLocaleString("en-US",{maximumFractionDigits:5});
+  for(let j=0;j<=ticks;j++){
+    const xx=x(maxP*j/ticks),yy=y(maxS*j/ticks);
+    line(left,yy,right,yy,j?"#dbe4dc":"#496463");
+    line(xx,base,xx,top,j?"#dbe4dc":"#496463");
+    label(left-7,yy+4,compact(maxS*j/ticks),"end");
+    label(xx,base+18,compact(maxP*100*j/ticks)+"%","middle");
+  }
+  const box=(r,fill,stroke,dash)=>node("rect",{x:left,y:y(r.severity),
+    width:x(r.p)-left,height:base-y(r.severity),fill,stroke,
+    "stroke-dasharray":dash,"stroke-width":1.7,"fill-opacity":.63});
+  box(a,"#b0deca","#006d60","none");
+  box(c,"#f0b698","#a33d24","none");
+  box(b,"none","#102e30","4 4");
+  // Mark the attainable segment for these two lotteries only.
+  if(a.p>b.p&&b.p>0){
+    const path=[];
+    for(let i=0;i<=96;i++){
+      const p=a.p*(b.p/a.p)**(i/96);
+      const r=combine(a,b,(a.p-p)/(a.p-b.p));
+      path.push((i?"L":"M")+x(p)+" "+y(r.severity));
+    }
+    node("path",{d:path.join(" "),stroke:"#496463",fill:"none","stroke-dasharray":"2 4","stroke-width":1.3});
+  }
+  for(const [r,color] of [[a,"#006d60"],[b,"#102e30"]]){
+    node("circle",{cx:x(r.p),cy:y(r.severity),r:4,fill:color});
+  }
+  node("circle",{cx:x(c.p),cy:y(c.severity),r:5.2,fill:"#a33d24",stroke:"#fffefa","stroke-width":1.7});
+}
+function ledger(a,b,date){
+  put("caption","Both fixed lotteries on "+date);
+  get("rows").replaceChildren();
+  const headings=["Breaching tickets","Breach chance","On a breach","Expected overrun"];
+  for(const [id,name,v] of [["A","Least overrun",a],["B","Fewest breaches",b]]){
+    const tr=document.createElement("tr");
+    const th=document.createElement("th");
+    th.scope="row";
+    th.textContent=id+" · "+name;
+    tr.append(th);
+    [num(v.count,0)+" / 3,270",pct(v.p),loss(v.severity),loss(v.mean)].forEach((s,i)=>{
+      const td=document.createElement("td");
+      td.textContent=s;
+      td.dataset.label=headings[i];
+      tr.append(td);
+    });
+    get("rows").append(tr);
+  }
+}
+function showLatest(day,date){
+  if(!data.latest)return;
+  const law=data.latest.laws[day.date];
+  get("latestDate").value=law?day.date:"";
+  get("latestDay").hidden=!law;
+  put("latestNote",law?"":date+" was already exact in the first study.");
+  if(!law)return;
+  put("latestTitle",law.exact?"Exact minimum · rounded display":"Minimum still open · rounded outwards");
+  put("latestRange",law.exact?"≈ "+law.highPct:law.lowPct+" to "+law.highPct);
+  put("latestGain",law.exact?
+    "A matching lower bound proves optimality. The exact expected breaches per 3,270 draws are":
+    "The new lottery reduces the interval to "+law.remainingPct.toPrecision(4)+"% of its first width. The exact bounds in expected breaches per 3,270 draws are");
+  put("latestB",law.exact?law.upper:law.lower+" to "+law.upper);
+  put("latestMass",law.breaching+" of "+law.copies+" equal copies breach.");
+  put("latestCost",num(law.rows,0)+" distinct schedules. "+(law.exact?
+    "This is the shortest possible equal-weight list, counting repeats. ":"")+
+    "This lottery’s mean overrun is "+loss(law.cost)+" millionths per miss, rising to "+loss(law.severity)+" on breaches.");
+}
+function explain(day,date){
+  put("boundDate",date);
+  showLatest(day,date);
+  for(const btn of get("weightedDays").children)btn.setAttribute("aria-pressed",String(btn.dataset.weighted===day.date));
+  put("discrete",day.count+" of 3,270 · "+pct(day.count/M,4));
+  put("rounding",day.exact?
+    "Lottery B attains the lower bound. No lottery with the same start probabilities can have fewer breaching tickets of equal weight.":
+    "The lower bound, rounded down, is "+num(Math.floor(day.lo*1e4)/1e4,4)+" tickets. A count must be a whole number. Rounding up gives "+day.count+", exactly what lottery B attains.");
+  get("continuous").classList.toggle("open",!day.exact);
+  if(day.exact){
+    put("range",pct(day.count/M,4)+" · Exact");
+    put("certainty","Removing the equal-ticket restriction cannot reduce this date’s breach probability. The lower bound and the lottery agree.");
+  }else{
+    const w=day.weighted;
+    put("range",num(w.low,7)+"% to "+num(w.high,7)+"%");
+    put("certainty","The first weighted lottery had "+num(w.numerator,0)+" breaches in "+num(w.denominator,0)+" equal parts. Its conditional severity was "+loss(w.severity)+" millionths and its mean overrun was "+loss(w.cost)+". This earlier interval is rounded outwards.");
+  }
+  const spacing=9*day.occupancy;
+  const parts=[];
+  if(day.forced){
+    parts.push(day.forced===1?"One retained start forces a breach with every valid set of companions.":
+      day.forced+" retained starts each force a breach, whatever their valid companions. Each appears on nine tickets and a ticket holds at most nine starts.");
+    parts.push("Within one five-position window there "+(day.occupancy===1?"is one such start":"are "+day.occupancy+" such starts")+
+      ". A ticket can include at most one of them, so at least "+spacing+" tickets must breach. The same argument bounds the probability under unequal weights.");
+    if(day.date==="2026-11-08")parts.push("In particular, starts 2805 and 2807 are too close together to share a ticket. Their nine appearances each require 18 distinct tickets.");
+    if(day.forced>spacing)parts.push("Counting all forced appearances also requires at least "+day.forced+" breaching tickets.");
+  }else{
+    parts.push("No single retained start forces a breach with every set of valid companions.");
+  }
+  if(day.lo>Math.max(day.forced,spacing)){
+    parts.push("A stronger bound assigns each start a score so a safe ticket’s total cannot be positive. The positive total across all tickets has to fit into the breaches. This raises the lower bound to approximately "+pct(day.lo/M,5)+".");
+  }else if(!day.count){
+    parts.push("Lottery B demonstrates that every ticket can meet the limit.");
+  }
+  put("why",parts.join(" "));
+}
+function insight(a,b,c,t){
+  const finding=get("finding");
+  finding.replaceChildren();
+  const start=document.createElement("b");
+  finding.append(start);
+  if(c.severity===null){
+    start.textContent="No breaches under either lottery. ";
+    finding.append("The expected overrun is zero at every mix. With no breaches to average, severity is undefined.");
+    return;
+  }
+  const r=t===0?b:c;
+  const who=t===0?"Moving from A to B":t===1?"Switching from A to B":"Moving from A to this mix";
+  if(a.count===r.count){
+    start.textContent="The breach rate stays the same. ";
+    finding.append(a.mean===r.mean?"These lotteries also give the same expected overrun.":
+      who+" raises expected overrun from "+loss(a.mean)+" to "+loss(r.mean)+".");
+    return;
+  }
+  start.textContent=who+" cuts the breach rate by "+pct(1-r.p/a.p,1)+". ";
+  finding.append("The average breach costs "+num(r.severity/a.severity,2)+" times as much. "+
+    (a.mean===r.mean?"Expected overrun stays the same.":"Expected overrun rises by "+pct(r.mean/a.mean-1,1)+"."));
+}
+let lastDay=-1;
+function update(){
+  const index=Number(get("date").value),weight=Number(get("mix").value);
+  const d=days[index],date=dayName(d.date),t=weight/100;
+  const a=chance(d.refCount,d.refSum),b=chance(d.count,d.sum);
+  const c=t===1?b:t===0?a:combine(a,b,t);
+  if(index!==lastDay){
+    put("dateText",date);
+    get("date").setAttribute("aria-valuetext",date+", day "+(index+1)+" of 76");
+    ledger(a,b,date);
+    explain(d,date);
+    get("frontMatch").disabled=!data.curves[d.date];
+    put("frontMatch",data.curves[d.date]?"Use mix above":"No curve for date above");
+    lastDay=index;
+  }
+  put("weight",(100-weight)+"% A · "+weight+"% B");
+  get("mix").setAttribute("aria-valuetext",weight+" percent lottery B, "+(100-weight)+" percent lottery A");
+  for(const button of document.querySelectorAll("[data-mix]")){
+    button.setAttribute("aria-pressed",String(Number(button.dataset.mix)===weight));
+  }
+  for(const button of document.querySelectorAll("[data-day]")){
+    button.setAttribute("aria-pressed",String(d.date===button.dataset.day&&weight===100));
+  }
+  put("probability",pct(c.p));
+  put("tickets",t===1||t===0?num(c.count,0)+" of 3,270 tickets":
+    num(c.count)+" expected breaches per 3,270 draws");
+  put("severity",loss(c.severity));
+  put("severityNote",c.severity===null?"No breaches to average":"Only tickets above the limit");
+  put("expected",loss(c.mean));
+  put("meanNote","All tickets, including zero overruns");
+  get("metrics").classList.toggle("undefined",c.severity===null);
+  draw(a,b,c);
+  insight(a,b,c,t);
+  put("announcement",date+". "+weight+" percent B. "+describe(c)+".");
+}
+function chooseLetter(name){
+  get("toyCompare").replaceChildren();
+  for(const tickets of [["ABC","ABD","AEF","BEF","CDE","CDF"],["ABC","AEF","BDF","CDE"]]){
+    const block=document.createElement("article"), title=document.createElement("h3"),list=document.createElement("ol");
+    let exceed=0;
+    for(const ticket of tickets){
+      const row=document.createElement("li"), label=document.createElement("small");
+      let result=0;
+      for(const letter of ticket){
+        const ch=document.createElement("b");
+        ch.textContent=letter;
+        if(letter===name)ch.className="found";
+        result+="ABC".includes(letter)?1:-1;
+        row.append(ch);
+      }
+      if(result>0){
+        row.className="out";
+        exceed++;
+      }
+      label.textContent=result>0?"+"+result+" · Breach":"−"+(-result)+" · Safe";
+      row.append(label);list.append(row);
+    }
+    title.textContent=tickets.length+" tickets · "+exceed+" of "+tickets.length+" breach · "+pct(exceed/tickets.length,2);
+    block.append(title,list);get("toyCompare").append(block);
+  }
+  for(const b of get("pickStart").children)b.setAttribute("aria-pressed",String(b.textContent===name));
+  put("whereStart",name+" appears in 3 of 6 and 2 of 4 tickets.");
+}
+for(const letter of "ABCDEF"){
+  const b=document.createElement("button");
+  b.type="button";b.textContent=letter;b.setAttribute("aria-label","Trace start "+letter);
+  b.addEventListener("click",()=>chooseLetter(letter));get("pickStart").append(b);
+}
+chooseLetter("A");
+if(data.latest){
+  get("updates").hidden=false;
+  put("latestPanel","Exact on 69 of 76 dates. Giving every date equal weight, the mean minimum breach probability lies between "+data.latest.lowPct+" and "+data.latest.highPct+" (rounded outwards).");
+  for(const [date,law] of Object.entries(data.latest.laws)){
+    get("latestDate").add(new Option(dayName(date)+(law.exact?" · Exact":""),date));
+  }
+  get("latestDate").addEventListener("change",event=>{
+    get("date").value=days.findIndex(day=>day.date===event.target.value);
+    update();
+  });
+}
+days.forEach((day,i)=>{
+  if(!day.weighted)return;
+  const b=document.createElement("button");
+  b.type="button";b.textContent=dayName(day.date).split(" 2026")[0];b.dataset.weighted=day.date;
+  b.addEventListener("click",()=>{
+    get("date").value=i;get("mix").value=100;update();
+    if(data.latest)get("updates").open=true;
+    get("boundTitle").focus({preventScroll:true});get("bounds").scrollIntoView();
+  });
+  get("weightedDays").append(b);
+});
+for(const id of ["date","mix"])get(id).addEventListener("input",update);
+for(const button of document.querySelectorAll("[data-day]")){
+  button.addEventListener("click",()=>{
+    get("date").value=days.findIndex(d=>d.date===button.dataset.day);
+    get("mix").value=100;
+    update();
+  });
+}
+for(const button of document.querySelectorAll("[data-mix]")){
+  button.addEventListener("click",()=>{
+    get("mix").value=button.dataset.mix;
+    update();
+  });
+}
+if("ResizeObserver" in window)new ResizeObserver(update).observe(get("chart"));
+else window.addEventListener("resize",update);
+update();
+const frontDays=days.filter(d=>data.curves[d.date]);
+for(const d of frontDays){
+  const option=document.createElement("option");
+  option.value=d.date;
+  option.textContent=dayName(d.date);
+  option.selected=d.date==="2026-11-08";
+  get("frontDate").append(option);
+}
+function lineBill(day,q){
+  const fraction=(q-day.count)/(day.refCount-day.count);
+  return day.sum*(1-fraction)+day.refSum*fraction;
+}
+function interpolate(curve,q){
+  const j=curve.findIndex(p=>p[0]>=q-1e-10);
+  if(j<0)return [curve[curve.length-1][1],curve.length-1,0];
+  if(!j||Math.abs(q-curve[j][0])<1e-10)return [curve[j][1],j,0];
+  const prev=curve[j-1],t=(q-prev[0])/(curve[j][0]-prev[0]);
+  return [prev[1]+t*(curve[j][1]-prev[1]),j-1,t];
+}
+function drawFront(day,curve,q,old,best){
+  const svg=get("frontPlot"),w=svg.clientWidth,h=svg.clientHeight;
+  if(!w||!h)return;
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 "+w+" "+h);
+  const node=(tag,attrs,text)=>svgNode(svg,tag,attrs,text);
+  const label=(x,y,text,anchor="start",cls="")=>node("text",{x,y,"text-anchor":anchor,class:cls},text);
+  node("title",{id:"frontSvgTitle"},"Smallest overrun at each breach probability");
+  node("desc",{id:"frontDesc"},dayName(day.date)+". At "+num(q,3)+" breaches per 3,270, overrun is "+num(old,4)+" for the old mix and "+num(best,4)+" at the optimum.");
+  const left=w<380?63:73,right=w-18,top=28,base=h-44;
+  const x=t=>left+(right-left)*(t-day.count)/(day.refCount-day.count);
+  const y=v=>base-(base-top)*(v-day.refSum)/(day.sum-day.refSum);
+  node("rect",{x:left,y:top,width:right-left,height:base-top,fill:"#fffefa"});
+  const tick=w<420?2:4;
+  label(0,14,"Expected overrun · millionths","start","axis");
+  label((left+right)/2,h-3,w<400?"Breaches per 3,270":"Expected breaches per 3,270 draws","middle","axis");
+  for(let i=0;i<=tick;i++){
+    const xx=left+(right-left)*i/tick,yy=base-(base-top)*i/tick;
+    node("path",{d:"M"+xx+" "+base+" V"+top+" M"+left+" "+yy+" H"+right,stroke:i?"#dce4de":"#90a9a2"});
+    const amount=day.refSum+(day.sum-day.refSum)*i/tick;
+    const precision=Math.max(2,Math.min(6,1-Math.floor(Math.log10((day.sum-day.refSum)/tick))));
+    label(left-6,yy+4,num(amount,precision),"end");
+    label(xx,base+18,String(day.count+(day.refCount-day.count)*i/tick),"middle");
+  }
+  const path=curve.map(([b,v],i)=>(i?"L":"M")+x(b)+" "+y(v)).join(" ");
+  node("path",{d:path+" L"+x(day.count)+" "+y(day.sum)+"Z",fill:"#cbe6d8","fill-opacity":.7});
+  node("path",{d:"M"+left+" "+top+" L"+right+" "+base,stroke:"#a33d24","stroke-width":2,"stroke-dasharray":"5 4",fill:"none"});
+  node("path",{d:path,fill:"none",stroke:"#006d60","stroke-width":2.5});
+  node("path",{d:"M"+x(q)+" "+base+" V"+y(old),stroke:"#102e30","stroke-dasharray":"2 3"});
+  node("path",{d:"M"+x(q)+" "+y(best)+" V"+y(old),stroke:"#102e30","stroke-width":2});
+  for(const [v,c] of [[old,"#a33d24"],[best,"#006d60"]])node("circle",{cx:x(q),cy:y(v),r:5,fill:c,stroke:"#fffefa","stroke-width":1.5});
+}
+let frontRatio=.5;
+function updateFront(ratio=frontRatio){
+  frontRatio=ratio;
+  const d=frontDays.find(d=>d.date===get("frontDate").value);
+  const curve=data.curves[d.date];
+  const q=d.count+(d.refCount-d.count)*ratio;
+  const [value,lo,t]=interpolate(curve,q);
+  const old=lineBill(d,q),delta=Math.max(0,old-value);
+  const places=delta>0.00000001?Math.max(3,Math.min(7,1-Math.floor(Math.log10(delta)))):4;
+  const budget=num(q,3)+" per 3,270";
+  put("frontValue",pct(q/M,4));
+  get("frontCap").value=Math.round(1000*ratio);
+  get("frontCap").setAttribute("aria-valuetext",budget);
+  put("oldBill",num(old,places));
+  put("frontParts",pct(ratio,2)+" A and "+pct(1-ratio,2)+" B");
+  put("newBill",num(value,places));
+  put("frontPart",t===0?"Certified point "+(lo+1)+" of "+curve.length:
+      "Mix points "+(lo+1)+" and "+(lo+2)+" of "+curve.length);
+  put("savingBill",num(delta,places));
+  put("frontText",dayName(d.date)+" · "+budget+". "+
+    (delta<1e-9?"At this probability the simple mix is already optimal.":
+    "The same breach probability is attainable with "+pct(delta/old,2)+" less expected overrun.")+" "+
+    (t===0?"This point has its own schedule certificate.":"An optimal choice takes "+pct(1-t,2)+" at "+num(curve[lo][0],3)+" and "+pct(t,2)+" at "+num(curve[lo+1][0],3)+" breaches per 3,270."));
+  for(const btn of document.querySelectorAll("[data-cap]"))btn.setAttribute("aria-pressed",String(Math.abs(+btn.dataset.cap-1000*ratio)<1e-8));
+  drawFront(d,curve,q,old,value);
+}
+get("frontDate").addEventListener("change",()=>updateFront(.5));
+get("frontCap").addEventListener("input",e=>updateFront(Number(e.target.value)/1000));
+get("frontMax").addEventListener("click",()=>{
+  const d=frontDays.find(d=>d.date===get("frontDate").value);
+  const gap=p=>lineBill(d,p[0])-p[1];
+  const peak=data.curves[d.date].reduce((a,b)=>gap(a)>=gap(b)?a:b);
+  updateFront((peak[0]-d.count)/(d.refCount-d.count));
+});
+get("frontMatch").addEventListener("click",()=>{
+  const d=days[Number(get("date").value)];
+  if(!data.curves[d.date])return;
+  get("frontDate").value=d.date;
+  updateFront(1-Number(get("mix").value)/100);
+});
+for(const btn of document.querySelectorAll("[data-cap]"))btn.addEventListener("click",()=>updateFront(+btn.dataset.cap/1000));
+if("ResizeObserver" in window)new ResizeObserver(()=>updateFront()).observe(get("frontPlot"));
+else window.addEventListener("resize",()=>updateFront());
+updateFront();
+
+</script>
+</body>
+</html>

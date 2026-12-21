@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · One bin earlier</title>
+<style>
+:root{--paper:#f7f7f0;--sheet:#fffefa;--ink:#102e30;--sub:#456361;--line:#cbd8d1;
+ --jade:#006d60;--warm:#a23c24;--mint:#b5f0cf;--blue:#58479b;
+ --mono:Consolas,"Liberation Mono","Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1180px,100% - clamp(28px,7vw,140px));margin:auto}
+header,footer,nav,.logo,.row,.switch,.legend,.shortcuts,.date{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between}
+header,footer,nav,.row,.legend,.shortcuts,.date{flex-wrap:wrap;gap:10px 20px}
+header{padding:17px 0;border-bottom:1px solid}
+.logo{gap:12px;font:700 15px var(--mono);text-transform:uppercase;letter-spacing:1.5px}
+nav,footer,.help,.legend{font-size:14px;color:var(--sub)}
+a{color:inherit;text-underline-offset:4px}nav a{text-decoration:none}
+a:hover{color:var(--jade);text-decoration:underline}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,.value{font:400 clamp(45px,5vw,72px)/1.03 var(--serif);letter-spacing:-.047em}
+h1{max-width:20ch;margin:11px 0 16px}
+h2{font-size:clamp(32px,3.1vw,47px);letter-spacing:-.04em}
+h3{font-size:27px;letter-spacing:-.03em}
+em{color:var(--jade)}
+.cap{color:var(--jade);font:bold 12px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.cover{display:grid;grid-template-columns:1.48fr 1fr;gap:5%;align-items:center;padding:30px 0}
+.cover p{font-size:17px;max-width:68ch}
+.verdict{background:var(--ink);color:var(--sheet);border-radius:10px;padding:22px 26px}
+.verdict .cap{color:var(--mint)}
+.verdict p{font-size:14px;color:#d6e7df}
+.verdict strong{display:block;font:normal clamp(36px,4.2vw,61px)/1.2 var(--serif);margin:3px 0 6px;letter-spacing:-.035em}
+section{padding:26px 0;border-top:1px solid var(--line)}
+.controls{display:flex;gap:16px;flex-wrap:wrap;align-items:start;justify-content:space-between;margin:20px 0 10px}
+button,select,input{font:inherit;line-height:1.35;accent-color:var(--jade);cursor:pointer}
+button,select{font-size:14px;font-weight:600;min-height:40px;border:1px solid #91aaa1;color:var(--ink);background:var(--sheet);padding:9px 14px;border-radius:5px;max-width:100%}
+button:hover{background:#d8ece3}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button[aria-pressed=true]:hover{color:var(--mint)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #aa401a;outline-offset:3px}
+.switch,.shortcuts{gap:7px;flex-wrap:wrap}
+.switch .cap{flex:0 0 100%;padding-bottom:2px}
+#rule{margin:5px 0 17px}
+.chart{background:var(--sheet);border:1px solid var(--line);padding:19px 24px;border-radius:10px}
+.frame{display:grid;grid-template-columns:1fr 31%;align-items:stretch;gap:25px}
+#axis{display:flex;align-items:center;flex-direction:column;gap:6px;margin-top:8px}
+#bars{display:block;width:100%;height:204px;cursor:crosshair;touch-action:pan-y}
+.barhead,.barfoot{width:100%;font:600 12px/1.4 var(--mono)}
+.barhead{color:var(--jade)}.barfoot{color:var(--warm)}
+.dates{font:12px/1 var(--mono);color:var(--sub);margin:10px 0 0}
+#when{width:100%;margin:7px 0 0}
+#metric{font-size:42px}
+.bill{border-left:1px solid var(--line);padding-left:22px}
+.bill .help{margin:9px 0}
+.record{padding:12px 0;border-top:1px solid var(--line)}
+.record .value{font-size:28px}
+.record b{font-weight:500}
+.record:last-child{padding-bottom:0}
+.date{gap:7px}
+.date button{padding:6px 12px}
+.date select{font-size:15px}
+#delta{margin:5px 0 7px;font:normal 24px/1.15 var(--serif)}
+.late{color:var(--jade)}.early{color:var(--warm)}
+.shortcutbar{margin-top:16px}
+.explain{margin-top:17px;max-width:92ch}
+.overview{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.overview article{padding-top:4px}
+.overview p{margin:9px 0 0;max-width:70ch}
+#costNote{max-width:92ch;margin:12px 0 18px}
+#receipt{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:20px 23px;margin-top:15px}
+table{border-collapse:collapse;width:100%;font:15px/1.4 var(--mono);text-align:right}
+th,td{border-bottom:1px solid var(--line);padding:8px 7px}
+th{font-family:"Segoe UI",Arial,sans-serif;font-weight:600;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--sub)}
+tfoot td,tfoot th{font-weight:bold;border:0}
+#receipt table{margin-top:12px}
+#receipt td[data-picked]{background:#dbf0e6;font-weight:600}
+#proofTitle{font-size:24px}
+#family{margin:13px 0}
+#receipt .help{margin-top:9px;max-width:99ch}
+#viewBest{font-size:13px}
+#identity{font:600 14px var(--mono);color:var(--sub);margin-left:10px}
+#context h3{margin-bottom:11px}
+footer{padding:23px 0;border-top:1px solid var(--line)}
+@media(max-width:930px){.cover{grid-template-columns:1.45fr 1fr;gap:24px}.verdict{padding:18px}.frame{grid-template-columns:1fr 32%;gap:18px}.bill{padding-left:16px}.chart{padding:17px}.record .row{gap:3px}.overview{gap:16px}.date{gap:5px}}
+@media(max-width:780px){.cover,.frame,.overview{grid-template-columns:1fr}.cover{gap:16px;padding:20px 0}.cover p{font-size:16px}.verdict p{font-size:14px}.verdict strong{font-size:38px}.frame{gap:12px}.bill{padding:14px 0 0;border-top:1px solid var(--line);border-left:0}.record{padding:9px 0}.bill .help{margin:4px 0 8px}#bars{height:172px}.barhead,.barfoot,.dates{font-size:11px}.chart,#receipt{padding:14px}header{gap:11px;padding:14px 0}.overview{gap:21px}section{padding:21px 0}.controls{gap:13px;margin-top:15px}.row{gap:9px}.shortcuts{gap:6px}.date select{flex:1 1 auto}.date{width:100%}#proofTitle{font-size:22px}.shortcuts select{max-width:100%}#identity{margin:0}.overview p{font-size:15px}}
+@media(max-width:600px){h1{font-size:43px}button,select{padding:8px;font-size:13px}#bench button{flex:1 1 44%}th,td{font-size:12px;padding:7px 3px}.cap{font-size:11px}.legend,.help{font-size:13px}#receipt tr{display:grid;grid-template-columns:1fr 1fr 1fr 1fr}#receipt tr :last-child{grid-column:1/-1;display:flex;justify-content:space-between;color:var(--sub);font:13px/1.25 "Segoe UI",Arial,sans-serif;background:#eef2ea}#receipt tbody td:last-child:before,#receipt tfoot td:last-child:before{content:'Regret'}#receipt thead tr :last-child{display:none}#receipt th:first-child,#receipt td:first-child{padding-left:1px}#receipt td{padding:7px 2px}#receipt .shortcuts{gap:8px}}
+@media(max-width:360px){.chart,#receipt{padding:10px}th,td{font-size:11px}.barhead,.barfoot{font-size:10.5px}h1{font-size:39px}.logo{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="28" height="24" viewBox="0 0 28 24" aria-hidden="true"><path d="M1 21V12H9V3H17V12H27" fill="none" stroke="#006d60" stroke-width="3"/></svg> Freeze Budget</div>
+ <nav aria-label="Studies"><a href="ticket.html">Original forecasts</a><a href="docs/LEAD-RESULTS.md">Methods and results</a><a href="verify_cross.py">Verifier</a></nav>
+</header>
+<main>
+ <div class="cover">
+  <div><div class="cap">Bybit · 76 dates · 2 instruments</div>
+  <h1>What changed when the clock moved <em>back?</em></h1>
+  <p>A forecast built with data from 500 ms earlier looked better on every session. Then both forecasters faced the same six alternatives. The winner changed on 151 of 152 sessions.</p></div>
+  <aside class="verdict"><div class="cap">Sessions with less regret for the early forecast</div><strong>152 → 1</strong>
+   <p>First, each forecast faces three alternatives built with its own information. Then both face all six. Only the comparison changes. The issued forecasts and outcomes stay fixed.</p></aside>
+ </div>
+ <section aria-labelledby="compareTitle">
+  <h2 id="compareTitle">Change the comparison</h2>
+  <div class="controls">
+   <div class="switch" id="assets" role="group" aria-label="Instrument"><span class="cap">Instrument</span><button data-asset="BTCUSDT">BTC</button><button data-asset="ETHUSDT">ETH</button></div>
+   <div class="switch" id="bench" role="group" aria-label="Reference forecasts">
+   <span class="cap">Reference forecasts</span>
+   <button data-set="own">Each clock’s own</button><button data-set="union">Same six</button><button data-set="ordinary">Ordinary three</button><button data-set="early">Early three</button>
+   </div>
+  </div>
+  <p class="help" id="rule"></p>
+  <div class="chart">
+   <div class="frame">
+    <div>
+     <div class="row"><h3 id="chartHeading"></h3></div>
+     <div class="help" id="chartSub"></div>
+     <div id="axis">
+      <div class="barhead row"><span>+ Ordinary wins</span><span id="topTick"></span></div>
+      <svg id="bars" role="img" aria-label="Regret difference by date" viewBox="0 0 760 202" preserveAspectRatio="none"></svg>
+      <div class="barfoot row"><span>− Early wins</span><span id="bottomTick"></span></div>
+     </div>
+     <div class="dates row"><span>Oct 1</span><span>Nov 8</span><span>Dec 15</span></div>
+     <input id="when" type="range" min="0" max="75" value="0" step="1" aria-label="Select a date">
+    </div>
+    <div class="bill" aria-live="polite">
+     <div class="date">
+      <button id="previous" aria-label="Previous date">←</button><select id="day" aria-label="Selected date"></select><button id="next" aria-label="Next date">→</button>
+     </div>
+     <p id="delta"></p>
+     <div id="ordinary" class="record"></div><div id="early" class="record"></div>
+     <p class="help" id="uniform"></p>
+    </div>
+   </div>
+   <div class="row shortcutbar">
+    <div class="shortcuts"><button id="biggest">Largest reversal</button><button id="only">The exception · ETH, Nov 8</button></div>
+    <a href="#proofTitle">Check nine stalls ↓</a>
+   </div>
+  </div>
+  <p class="help explain">Each bar shows early regret minus ordinary regret, in half-Brier loss per missed forecast. A positive bar favors the ordinary forecast. Regret is the largest average loss relative to a single alternative on any legal set of nine stalls. The maximum is taken separately for each forecast.</p>
+ </section>
+ <section class="overview" id="context">
+  <article><h3>Whose information counts?</h3>
+   <p>The ordinary clock uses the book at the last healthy publication. The early clock stops one bin sooner, leaving a nominal 500 ms to prepare the same four forecasts. Each clock has its own retrained models and reference forecasts.</p>
+   <p>Carry repeats one forecast. Rate uses the recent direction frequencies. Ahead predicts each missing interval separately. A comparison against all six includes ordinary information that was unavailable to the early forecaster.</p>
+  </article>
+  <article><h3>Mean regret over 76 dates</h3>
+   <table aria-label="Mean regrets over all dates"><thead><tr><th>Reference</th><th>Ordinary</th><th>Early</th><th>Early wins</th></tr></thead><tbody id="means"></tbody></table>
+   <p class="help">The average loss over all possible single starts answers a different question. The early forecast had lower average loss on 67 BTC dates and 13 ETH dates.</p>
+  </article>
+ </section>
+ <section id="proof" aria-labelledby="proofTitle">
+  <h2>Find the worst nine stalls</h2>
+  <p id="costNote">Choose an issued forecast, then a single alternative. Each row is the average over four missed forecasts. The shaded column is the issued forecast being evaluated. Both forecasts use the same nine starts in this table.</p>
+  <div class="shortcuts" id="paths" role="group" aria-label="Forecast to evaluate">
+   <button data-path="0">Ordinary forecast</button><button data-path="1">Early forecast</button>
+   <label for="peer">Alternative</label><select id="peer"></select>
+   <button id="viewBest">Worst alternative</button>
+  </div>
+  <div id="receipt">
+   <div class="row"><h3 id="proofTitle"></h3><span id="identity"></span></div>
+   <p class="help" id="family"></p>
+   <table aria-label="Costs on nine verified starts">
+    <thead><tr><th scope="col">Start</th><th scope="col">Ordinary</th><th scope="col">Early</th><th scope="col">Reference</th><th scope="col">Regret</th></tr></thead>
+    <tbody id="starts"></tbody><tfoot id="total"></tfoot>
+   </table>
+   <p class="help" id="spacing"></p>
+  </div>
+  <p class="help explain">The verifier checks 1,824 optimal schedules using exact integer costs before rounding for display. Start 0 is grid slot 122. The studies use fixed historical forecasts, a common reserve of 49 and the 76 dates from October 1 to December 15, 2026. The six-alternative comparison was added after examining the two clocks.</p>
+ </section>
+</main>
+<footer><a href="docs/LEAD.md">Original timing design</a><a href="docs/LEAD-RESULTS.md">Results and limits</a><a href="results/lead/schedules.json.gz">All 1,824 schedules</a><a href="ticket.html#ceiling">Hindsight limit</a></footer>
+<script type="application/json" id="payload">__CROSS_PAYLOAD__</script>
+<script>
+"use strict";
+const report = JSON.parse(document.getElementById("payload").textContent);
+const $ = id=>document.getElementById(id);
+const names = ["Carry","Rate","Ahead"];
+const clocks = ["Ordinary","Early"];
+const sets = {own:"Own three",union:"Same six",ordinary:"Ordinary three",early:"Early three"};
+const what = {
+  own:"Each forecast faces three alternatives from its own clock. The comparison changes as the inputs move earlier.",
+  union:"Each forecast faces all six alternatives. This isolates a change of forecast against a common benchmark.",
+  ordinary:"Both forecasts face three alternatives with access to the more recent inputs.",
+  early:"Both forecasts face three alternatives that use only the earlier inputs."
+};
+const peerName = i=>clocks[Math.floor(i/3)]+" · "+names[i%3];
+const cost = n=>n.toFixed(5);
+const avg = series=>series.reduce((a,b)=>a+b,0)/series.length;
+const signed = n=>(n>0?"+":n<0?"−":"")+Math.abs(n).toFixed(5);
+const add = (parent,tag,text,cls)=>{
+  const el=document.createElement(tag);
+  if (cls) el.className=cls;
+  if (text!==null) el.textContent=text;
+  parent.appendChild(el);
+  return el;
+};
+const svg=(tag,attrs)=>{
+  const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+  $("bars").appendChild(el);
+  return el;
+};
+function buttons(group,key,selected){
+  for (const node of $(group).querySelectorAll("button"))
+    node.setAttribute("aria-pressed",node.dataset[key]===String(selected));
+}
+let market="ETHUSDT", set="union", index=0, path=1, peer;
+const cases=()=>report[market].cases;
+const active=()=>cases()[index];
+const pick=(item,rule,k)=>item.arms[k][item.chosen[rule][k]][0];
+
+function plot(){
+  const data=cases(), summary=report[market].summary[set];
+  $("bars").replaceChildren();
+  $("topTick").textContent="+0.30";
+  $("bottomTick").textContent="−0.30";
+  for(let i=0;i<5;++i) {
+    const y=1+i*50;
+    svg("line",{x1:0,y1:y,x2:760,y2:y,stroke:i===2?"#456361":"#dbe4df","stroke-dasharray":i===2?"none":"4,4"});
+  }
+  const sel=svg("rect",{width:10,y:0,height:202,fill:"#dce9df"});
+  sel.id="dayStripe";
+  data.forEach((item,i)=>{
+    const delta=item.chosen[set][2], y=101-100*delta/.30;
+    const bar=svg("rect",{x:i*10+1,y:Math.min(y,101),width:8,height:Math.max(.8,Math.abs(y-101)),fill:delta>0?"#007567":"#b95331"});
+    const title=document.createElementNS(bar.namespaceURI,"title");
+    title.textContent=item.date+" · "+signed(delta);bar.appendChild(title);
+  });
+  svg("circle",{id:"dot",cx:5,cy:101,r:4.1,fill:"#102e30",stroke:"#fff","stroke-width":1.4});
+  $("chartHeading").textContent="Early wins on "+summary.early_lower+" of "+data.length+" "+market.slice(0,3)+" dates";
+  $("chartSub").textContent="Early minus ordinary regret · mean "+signed(summary.mean);
+  $("bars").setAttribute("aria-label",$("chartHeading").textContent+". "+$("chartSub").textContent+". Use the date slider to inspect a schedule.");
+  $("rule").textContent=what[set];
+  buttons("bench","set",set);
+  buttons("assets","asset",market);
+  $("means").replaceChildren();
+  for (const [key,title] of Object.entries(sets)){
+    const tr=add($("means"),"tr");
+    if (key===set) tr.style.background="#dbeee3";
+    add(tr,"th",title).scope="row";
+    for(let k=0;k<2;k++)add(tr,"td",cost(avg(data.map(item=>pick(item,key,k)))));
+    add(tr,"td",report[market].summary[key].early_lower);
+  }
+  update();
+}
+function update(){
+  const item=active(),delta=item.chosen[set][2];
+  $("day").value=String(index);
+  $("when").value=index;
+  $("when").setAttribute("aria-valuetext",item.date+" UTC, difference "+signed(delta));
+  $("dayStripe").setAttribute("x",index*10);
+  $("dot").setAttribute("cx",5+index*10);
+  $("dot").setAttribute("cy",101-100*delta/.30);
+  $("delta").textContent=(delta>0?"Ordinary":"Early")+" wins by "+cost(Math.abs(delta));
+  $("delta").className=delta>0?"late":"early";
+  for (const [k,key] of ["ordinary","early"].entries()){
+    $(key).replaceChildren();
+    const head=add($(key),"div",null,"row");
+    add(head,"b",clocks[k]+" regret");
+    add(head,"span",cost(pick(item,set,k)),"value");
+    add($(key),"div","Against "+peerName(item.chosen[set][k]),"help");
+  }
+  $("uniform").textContent="Mean loss difference over all starts, without comparison to an expert, is "+signed(item.loss)+". "+(item.loss<0?"Early":"Ordinary")+" has lower average loss.";
+  renderReceipt(true);
+}
+function renderReceipt(reset){
+  const item=active(),winner=item.chosen[set][path];
+  if (reset) peer=winner;
+  $("peer").value=String(peer);
+  buttons("paths","path",path);
+  const [regret,rows]=item.arms[path][peer];
+  $("proofTitle").textContent=market.slice(0,3)+" · "+item.date+" · "+clocks[path]+" vs "+peerName(peer);
+  $("identity").textContent=cost(regret)+" regret";
+  const ownClock=Math.floor(peer/3);
+  const eligible = set==="union" || (set==="own"?ownClock===path:set===["ordinary","early"][ownClock]);
+  $("family").textContent=(peer===winner?"This alternative gives the largest regret in the selected comparison.":eligible?"An eligible alternative. Another one gives at least as much regret.":"This alternative falls outside the selected comparison.")+
+    " Together, these nine starts maximize regret against this alternative.";
+  $("starts").replaceChildren();$("total").replaceChildren();
+  const vals=[0,0,0];
+  let minGap=Infinity,last=-Infinity;
+  function fields(tr,values) {
+    values.forEach((v,i)=>{
+      const cell=add(tr,"td",cost(v));
+      if(i===path)cell.setAttribute("data-picked","");
+    });
+    add(tr,"td",signed(values[path]-values[2]));
+  }
+  for(const [id,...values] of rows){
+    const tr=add($("starts"),"tr");
+    add(tr,"th",id).scope="row";
+    fields(tr,values);
+    values.forEach((v,i)=>{vals[i]+=v});
+    minGap=Math.min(minGap,id-last);last=id;
+  }
+  const tail=add($("total"),"tr");
+  add(tail,"th","Mean").scope="row";
+  fields(tail,vals.map(v=>v/rows.length));
+  $("spacing").textContent="Minimum gap "+minGap+" slots. A gap of five leaves at least one refresh between stalls. The figures are rounded after optimization. Individual rows can favor the issued forecast.";
+}
+function select(i){
+  index=Math.max(0,Math.min(75,i));
+  update();
+}
+function largest(){
+  const diff=day=>day.chosen.union[2]-day.chosen.own[2];
+  const data=cases();
+  let best=-Infinity,at=0;
+  data.forEach((item,i)=>{
+    if(item.chosen.union[2]>0&&diff(item)>best){best=diff(item);at=i;}
+  });
+  return at;
+}
+for(const [i,item] of cases().entries()) $("day").add(new Option(item.date+" UTC",String(i)));
+for(let i=0;i<6;++i) $("peer").add(new Option(peerName(i),String(i)));
+for(const el of $("assets").querySelectorAll("button"))el.onclick=()=>{market=el.dataset.asset;plot()};
+for(const el of $("bench").querySelectorAll("button"))el.onclick=()=>{set=el.dataset.set;plot()};
+for(const el of $("paths").querySelectorAll("button"))el.onclick=()=>{path=Number(el.dataset.path);renderReceipt(true)};
+$("peer").onchange=e=>{peer=Number(e.target.value);renderReceipt(false)};
+$("viewBest").onclick=()=>renderReceipt(true);
+$("when").oninput=e=>select(Number(e.target.value));
+$("day").onchange=e=>select(Number(e.target.value));
+$("previous").onclick=()=>select((index+75)%76);
+$("next").onclick=()=>select((index+1)%76);
+$("bars").onclick=e=>{
+  const rect=$("bars").getBoundingClientRect();
+  select(Math.floor((e.clientX-rect.left)*76/rect.width));
+};
+$("biggest").onclick=()=>{set="union";index=largest();plot()};
+$("only").onclick=()=>{market="ETHUSDT";set="union";index=cases().findIndex(v=>v.chosen.union[2]<0);plot()};
+index=largest();
+plot();
+</script>
+</body>
+</html>

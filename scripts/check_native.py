@@ -14,18 +14,26 @@ def main():
     # Avoid replacing the optimized binaries in the caller's checkout.
     with tempfile.TemporaryDirectory(prefix="freeze-native-") as temp:
         folder = Path(temp)
-        shutil.copyfile(ROOT / "Makefile", folder / "Makefile")
-        for source in ("src", "tests"):
+        # Verifier and chart tests read the published aggregates. Never use
+        # the caller's .so files, build directory or local input cache.
+        for pattern in ("Makefile", "verify*.py", "*.html", "*.sha256"):
+            for source in ROOT.glob(pattern):
+                shutil.copyfile(source, folder / source.name)
+        for source in ("src", "tests", "scripts", "results", "docs", "examples"):
             shutil.copytree(
                 ROOT / source,
                 folder / source,
                 ignore=shutil.ignore_patterns("__pycache__"),
             )
+        # A caller's checkout on PYTHONPATH could satisfy missing imports
+        # in the staged copy or load a previously built native library.
+        env = os.environ.copy()
+        env.pop("PYTHONPATH", None)
         subprocess.run(
             ["make", f"CXXFLAGS={FLAGS}", "test"],
             cwd=folder,
             env={
-                **os.environ,
+                **env,
                 "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1",
                 "OPENBLAS_NUM_THREADS": "1",
                 "OMP_NUM_THREADS": "1",

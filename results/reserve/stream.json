@@ -1,0 +1,12 @@
+{
+  "dates": ["2025-10-01", "2026-04-01", "2026-09-30"],
+  "repetitions": 20,
+  "calls_per_pass": 215820,
+  "account_bytes": 384,
+  "clock_pair_p50_ns": 20,
+  "p50_ns": 411,
+  "p99_ns": 621,
+  "throughput_ns": 84805658,
+  "calls_per_second": 2544877,
+  "level_sum": 351766080
+}

@@ -1,0 +1,246 @@
+{
+  "0-101": {
+    "sessions": 76,
+    "adjustable": {
+      "max_guarded": {
+        "mean": 0.00021335827850625555,
+        "breaches": 72
+      },
+      "max_tilted": {
+        "mean": 4.2236808185372785e-05,
+        "breaches": 0
+      },
+      "tilted_at_guarded": {
+        "mean": 3.286558304958042e-05,
+        "breaches": 0
+      },
+      "guarded_at_tilted": {
+        "mean": 0.0001145345165712675,
+        "breaches": 68
+      }
+    },
+    "common": {
+      "mean_minimum": -0.00018132569896697664,
+      "mean_maximum": 0.0002223704245105581,
+      "contains_zero": 45,
+      "always_favors_tilted": 27,
+      "always_favors_guarded": 4
+    },
+    "previous_day": {
+      "sessions": 75,
+      "prices": {
+        "prior_guarded": {
+          "mean": 3.358088349961793e-06,
+          "breaches": 11
+        },
+        "prior_tilted": {
+          "mean": 1.693610695432413e-05,
+          "breaches": 0
+        },
+        "max_guarded": {
+          "mean": 0.00021389607325805865,
+          "breaches": 71
+        },
+        "max_tilted": {
+          "mean": 4.2025540425144466e-05,
+          "breaches": 0
+        }
+      }
+    },
+    "fixed": {
+      "guarded": {
+        "mean": 3.0222776336880584e-05,
+        "breaches": 25
+      },
+      "tilted": {
+        "mean": 1.959938733639781e-05,
+        "breaches": 0
+      },
+      "min_common_difference": -1.210992681674963e-05,
+      "max_common_difference": 4.0257584962657114e-05
+    }
+  },
+  "99-101": {
+    "sessions": 76,
+    "adjustable": {
+      "max_guarded": {
+        "mean": 2.54459789573091e-05,
+        "breaches": 60
+      },
+      "max_tilted": {
+        "mean": 1.9128178283626584e-05,
+        "breaches": 0
+      },
+      "tilted_at_guarded": {
+        "mean": 1.9116862174043918e-05,
+        "breaches": 0
+      },
+      "guarded_at_tilted": {
+        "mean": 2.468473006101394e-05,
+        "breaches": 60
+      }
+    },
+    "common": {
+      "mean_minimum": -6.357194080010868e-06,
+      "mean_maximum": 3.399572232426954e-05,
+      "contains_zero": 0,
+      "always_favors_tilted": 68,
+      "always_favors_guarded": 8
+    },
+    "previous_day": {
+      "sessions": 75,
+      "prices": {
+        "prior_guarded": {
+          "mean": 2.2986508196093514e-06,
+          "breaches": 3
+        },
+        "prior_tilted": {
+          "mean": 1.6992664255694746e-05,
+          "breaches": 0
+        },
+        "max_guarded": {
+          "mean": 2.4426436080073313e-05,
+          "breaches": 59
+        },
+        "max_tilted": {
+          "mean": 1.8831683144483145e-05,
+          "breaches": 0
+        }
+      }
+    },
+    "fixed": {
+      "guarded": {
+        "mean": 1.0620508998933698e-05,
+        "breaches": 16
+      },
+      "tilted": {
+        "mean": 1.772690525240543e-05,
+        "breaches": 0
+      },
+      "min_common_difference": 6.870306078051342e-06,
+      "max_common_difference": 2.0768222166207325e-05
+    }
+  },
+  "0-110": {
+    "sessions": 76,
+    "adjustable": {
+      "max_guarded": {
+        "mean": 0.0008194717445514758,
+        "breaches": 76
+      },
+      "max_tilted": {
+        "mean": 9.866840915147099e-05,
+        "breaches": 0
+      },
+      "tilted_at_guarded": {
+        "mean": 8.431619811541784e-05,
+        "breaches": 0
+      },
+      "guarded_at_tilted": {
+        "mean": 0.0005172867933720613,
+        "breaches": 76
+      }
+    },
+    "common": {
+      "mean_minimum": -0.0007364828507368851,
+      "mean_maximum": 0.0007913270339296734,
+      "contains_zero": 76,
+      "always_favors_tilted": 0,
+      "always_favors_guarded": 0
+    },
+    "previous_day": {
+      "sessions": 75,
+      "prices": {
+        "prior_guarded": {
+          "mean": 1.0809104136132722e-05,
+          "breaches": 27
+        },
+        "prior_tilted": {
+          "mean": 1.7289259415612797e-05,
+          "breaches": 0
+        },
+        "max_guarded": {
+          "mean": 0.0008271902227578558,
+          "breaches": 75
+        },
+        "max_tilted": {
+          "mean": 9.866398917865317e-05,
+          "breaches": 0
+        }
+      }
+    },
+    "fixed": {
+      "guarded": {
+        "mean": 0.00017530728082060086,
+        "breaches": 58
+      },
+      "tilted": {
+        "mean": 2.9007223601985006e-05,
+        "breaches": 0
+      },
+      "min_common_difference": -0.00015302324585801183,
+      "max_common_difference": 0.00017989112296587924
+    }
+  },
+  "90-110": {
+    "sessions": 76,
+    "adjustable": {
+      "max_guarded": {
+        "mean": 0.0002232889606053469,
+        "breaches": 74
+      },
+      "max_tilted": {
+        "mean": 3.5737576769356335e-05,
+        "breaches": 0
+      },
+      "tilted_at_guarded": {
+        "mean": 3.5624415673529685e-05,
+        "breaches": 0
+      },
+      "guarded_at_tilted": {
+        "mean": 0.0002156764716423952,
+        "breaches": 74
+      }
+    },
+    "common": {
+      "mean_minimum": -0.0001879453178992741,
+      "mean_maximum": 0.00021558384614353275,
+      "contains_zero": 22,
+      "always_favors_tilted": 53,
+      "always_favors_guarded": 1
+    },
+    "previous_day": {
+      "sessions": 75,
+      "prices": {
+        "prior_guarded": {
+          "mean": 3.280063689518448e-06,
+          "breaches": 19
+        },
+        "prior_tilted": {
+          "mean": 1.7150290362224177e-05,
+          "breaches": 0
+        },
+        "max_guarded": {
+          "mean": 0.00022455791629415956,
+          "breaches": 73
+        },
+        "max_tilted": {
+          "mean": 3.5540479250108276e-05,
+          "breaches": 0
+        }
+      }
+    },
+    "fixed": {
+      "guarded": {
+        "mean": 7.503426102159186e-05,
+        "breaches": 45
+      },
+      "tilted": {
+        "mean": 2.172484645714468e-05,
+        "breaches": 0
+      },
+      "min_common_difference": -5.5670316318651055e-05,
+      "max_common_difference": 8.330884456290973e-05
+    }
+  }
+}

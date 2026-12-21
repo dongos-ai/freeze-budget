@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · Two venues, one decision</title>
+<style>
+:root{
+ --paper:#f7f7f0;--base:#fffefa;--ink:#102e30;--muted:#4c6665;--line:#ced9d1;
+ --green:#006e60;--red:#ab391f;--bright:#b3efce;--orange:#ffb38f;
+ --mono:Consolas,"Liberation Mono","Courier New",monospace;--serif:Georgia,"Times New Roman",serif;
+ --gutter:clamp(15px,4.5vw,78px)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1192px,100% - 2 * var(--gutter));margin:auto}
+header,footer,nav,.row,.brand,.choice,.picker,.tools,.axis,.headline,.unit,.keys{display:flex;align-items:center}
+header,footer,.row,.axis,.headline,.unit{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:19px 0;gap:12px;flex-wrap:wrap}
+.brand{gap:12px;font:700 15px var(--mono);letter-spacing:1.5px;text-transform:uppercase}
+nav{gap:24px;font-size:14px;flex-wrap:wrap}a{color:inherit;text-underline-offset:4px}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}a:hover{color:var(--green)}
+h1,h2,h3,p,figure,dl,dd{margin:0}
+h1,h2,h3,.number{font:400 clamp(42px,5.5vw,77px)/1.03 var(--serif);letter-spacing:-.046em;text-wrap:balance}
+h1 em{color:var(--green);letter-spacing:-.05em}h2{font-size:clamp(30px,3.25vw,45px)}
+h3{font-size:clamp(26px,2.4vw,35px);letter-spacing:-.032em}
+.kicker,.mini{font:600 12px/1.5 var(--mono);letter-spacing:1.15px;text-transform:uppercase}
+.kicker{color:var(--green);margin-bottom:11px}.mini{color:var(--muted);font-size:11px}
+.small,.help{color:var(--muted);font-size:14px}.help{font-size:13px}
+.hero{padding:32px 0 23px}
+.hero p{font-size:clamp(16px,1.4vw,19px);margin-top:16px;max-width:970px;line-height:1.48;text-wrap:pretty}
+.bad{color:var(--red)}.good{color:var(--green)}
+button,select{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer;padding:0}
+button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #256ae1;outline-offset:3px}
+button:hover{background:#e3ebe4}
+select{border:1px solid #a4b5ad;background:var(--base);border-radius:5px;max-width:100%;min-width:0;padding:8px 9px;font-size:15px}
+button{font-size:14px;font-weight:600}
+.tools{gap:16px 26px;flex-wrap:wrap;justify-content:space-between;background:var(--paper);padding:14px 0 16px;border-top:1px solid var(--line)}
+.control{display:flex;align-items:center;gap:10px;min-width:0}
+.choice{background:var(--base);border:1px solid #adbfba;border-radius:7px;padding:3px;gap:1px}
+.choice button{white-space:nowrap;padding:7px 13px;border-radius:4px;flex:1}
+.choice button[aria-pressed=true]{background:var(--ink);color:white}
+section[id]{scroll-margin-top:120px}
+@media(min-width:1080px){.tools{position:sticky;top:0;z-index:5}}
+@media(min-width:740px) and (max-width:1210px){.control{display:grid;gap:5px}.tools{gap:8px}.choice button{padding:6px 9px}}
+.result{background:var(--ink);color:#fafff9;border-radius:10px;overflow:hidden}
+.headline{font:13px/1.5 var(--mono);gap:6px 16px;flex-wrap:wrap;padding:14px 28px;border-bottom:1px solid #3d5959;color:#d1e4dd}
+.halves{display:grid;grid-template-columns:1fr 1fr}
+.halves>div{padding:20px 28px 19px;min-width:0}
+.halves>div+div{border-left:1px solid #3d5959}
+.unit{gap:12px;justify-content:flex-start;line-height:1.24;font-weight:600;font-size:18px}
+.number{font-size:clamp(46px,4.3vw,66px);letter-spacing:-.043em;color:var(--bright)}
+.result .bad{color:var(--orange)}.interval{font:14px/1.45 var(--mono);margin-top:10px}
+.ruler{height:22px;position:relative;margin:10px 0 4px;background:linear-gradient(transparent 10px,#678783 10px 12px,transparent 12px)}
+.whisker,.whisker::after,.mark,.threshold{position:absolute;display:block}
+.whisker{height:12px;top:5px;border-inline:2px solid currentColor}
+.whisker::after{content:'';top:4px;left:0;right:0;border-top:4px solid currentColor}
+.mark{width:13px;height:13px;background:currentColor;border-radius:50%;top:4.5px;transform:translateX(-50%)}
+.threshold{top:0;bottom:0;border-left:2px dashed #fafbf9;transform:translateX(-50%)}
+.axis{color:#c5dcd4;font:12px/1.5 var(--mono);gap:6px}.axis b{font-weight:400;color:#fff;text-align:center}
+.callout{padding:11px 0 27px;font-size:14px;color:var(--muted);display:flex;gap:6px 20px;flex-wrap:wrap;justify-content:space-between}
+.callout b{color:var(--ink)}.callout a{white-space:nowrap}
+.dates{display:grid;grid-template-columns:minmax(0,1fr) 319px;gap:32px;border-top:1px solid var(--ink);padding:27px 0 31px}
+.chart{min-width:0}.chart .row{gap:12px;flex-wrap:wrap}.keys{gap:14px;font-size:13px;flex-wrap:wrap}
+.keys span:before{display:inline-block;content:"";width:9px;height:9px;background:var(--green);margin-right:5px}
+.keys span:nth-child(2):before{background:var(--red)}
+.keys span:last-child:before{background:#cdd3ca}
+#chart{display:block;width:100%;height:235px;cursor:crosshair;touch-action:pan-y;overflow:visible;margin:5px 0 3px}
+#inspect{padding-left:25px;border-left:1px solid #c2d0c9;min-width:0}
+.picker{gap:7px;margin:9px 0 12px}.picker select{flex:1;text-align:center;font:600 15px var(--mono);height:40px}
+.picker button{height:40px;width:40px;border-radius:5px;border:1px solid #a4b5ad;font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:6px 18px}.actions button{color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:4px;padding:4px 0}
+#which{min-height:2.8em;font-size:16px;font-weight:600;line-height:1.4}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;font-family:var(--mono)}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);font-weight:400}
+th:first-child,td:first-child{text-align:left;padding-left:0;font:600 15px "Segoe UI",Arial,sans-serif}
+th:last-child,td:last-child{padding-right:0}
+thead th,thead th:first-child{font:600 13px/1.35 "Segoe UI",Arial,sans-serif;color:var(--muted)}
+.pick{background:#e2eee6}.focus{font-weight:700}
+#inspect table{margin:7px 0 9px;font-size:14px}
+#inspect th,#inspect td{font-size:13px;padding:6px 2px}
+#inspect th:first-child{font-weight:600}
+#inspect .actions{justify-content:space-between;gap:5px}
+.band{padding:32px 0;border-top:1px solid var(--ink)}
+.lede{max-width:885px;margin:12px 0 20px;color:var(--muted)}
+#limits table{margin:15px 0}#limits .actions{margin-top:12px}
+#limits .status{font:600 14px "Segoe UI",Arial,sans-serif}
+#limits tbody tr:nth-child(4) th,#limits tbody tr:nth-child(4) td{border-top:1px solid #8aa49b}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.split article{min-width:0}.split p{margin-top:12px}
+.split select{display:block;width:100%;margin:6px 0 12px;min-height:44px}
+.split label{display:block;margin-top:20px}
+.split table th,.split table td{font-size:14px}
+.split table thead th{font-size:13px}
+.estimate{background:#e4eee5;padding:14px 16px;border-radius:5px;font-size:15px;margin:14px 0 0}
+.estimate.fail{background:#f5e9df}
+footer{padding:18px 0 34px;border-top:1px solid var(--ink);gap:12px;flex-wrap:wrap}
+@media(max-width:940px){
+ .dates{grid-template-columns:minmax(0,1fr) 265px;gap:18px}#inspect{padding-left:16px}
+ .halves>div{padding:18px}.headline{padding:14px 18px}.unit{font-size:16px}
+ .interval{font-size:12px}.split{gap:24px}.split table th,.split table td{padding:10px 3px;font-size:13px}
+ nav{gap:15px}#limits th,#limits td{font-size:13px;padding:10px 4px}
+}
+@media(max-width:815px){
+ .dates,.split{grid-template-columns:1fr}.dates{gap:12px}
+ #inspect{border:0;padding:14px 0 0;border-top:1px solid var(--line)}#inspect .picker{max-width:340px}
+ #inspect .actions{justify-content:flex-start;gap:15px}#which{min-height:0}
+ .control{display:grid;gap:4px}.tools{gap:10px}
+ .choice button{padding:8px 11px}.hero{padding:23px 0}
+ #limits thead{display:none}#limits table,#limits tbody{display:block}
+ #limits tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:11px 7px 8px;gap:7px}
+ #limits tbody tr>*:nth-child(n){border:0;padding:0;text-align:left}
+ #limits tr th{grid-column:1/-1;font-size:16px}
+ #limits tr td:before{display:block;content:attr(data-label);font:12px/1.6 "Segoe UI",Arial,sans-serif;color:var(--muted)}
+ #limits tr td:nth-child(5){grid-column:1/3}
+ #limits tr td:last-child{font-size:13px}
+}
+@media(max-width:739px){
+ .halves{grid-template-columns:1fr}.halves>div+div{border:0;border-top:1px solid #3d5959}
+ .tools{display:grid;grid-template-columns:1fr 1fr}.control:first-child{grid-column:1/-1}
+ .choice button{font-size:13px;padding:8px 5px}.choice{padding:2px}
+ .hero h1{font-size:clamp(37px,9.5vw,57px)}.hero h1 em{display:block}
+ .unit{font-size:16px}.number{font-size:44px}.axis{font-size:12px}
+ .callout{padding-bottom:18px}.band,.dates{padding:22px 0}
+ .halves>div{padding:15px}.headline{padding:12px 15px;font-size:12px}
+ #chart{height:205px}.keys{gap:10px;font-size:12px}
+ header{padding:15px 0;gap:12px 20px}nav{font-size:13px}
+ .brand{font-size:13px}.kicker{font-size:11px}
+}
+@media(max-width:430px){
+ .tools{gap:9px}.choice button{padding:9px 2px;font-size:12px}
+ .mini{font-size:10px;letter-spacing:.7px}.number{font-size:38px}
+ .unit{gap:10px;font-size:14px}.axis,.interval{font-size:11px}.axis{gap:3px}
+ .halves>div,.headline{padding:12px}
+ .actions button{font-size:13px}.split table th,.split table td,.split table thead th{font-size:12px}
+ .split article{overflow-wrap:anywhere}#limits tr td:nth-child(5){font-size:12px}
+ #limits tr{grid-template-columns:1fr 1fr 1fr;gap:10px 3px}
+ #limits tr td:nth-child(5){grid-column:1/-1}#limits tr td:last-child{grid-column:1/-1}
+ #limits tr td:last-child::before{display:inline;margin-right:8px}
+ footer nav{gap:10px}.picker select{font-size:13px}
+}
+@media print{.tools{position:static}.result{print-color-adjust:exact}.dates,.halves,.band{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg> Freeze Budget</div>
+ <nav aria-label="Study"><a href="#dates">Daily results</a><a href="#limits">Decision rules</a><a href="#delivery">Delivery &amp; costs</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div class="kicker">Study 02 &nbsp; / &nbsp; BTCUSDT perpetuals &nbsp; / &nbsp; Binance + Bybit</div>
+  <h1>Less regret. <em>Higher average loss.</em></h1>
+  <p>When a price forecast goes stale, the Envelope fallback reduces regret under the worst possible timing of nine stalls. Under uniformly placed stalls it exceeds the loss limit in both test periods. <b class="bad">Deployment rejected.</b></p>
+ </div>
+ <noscript>Enable JavaScript for the local explorer or <a href="docs/VENUE-REPORT.md">read the report</a>.</noscript>
+ <div class="tools">
+  <div class="control"><span class="mini" id="sample-label">Sample</span>
+   <div class="choice" role="group" id="sample" aria-labelledby="sample-label">
+    <button data-value="joint">Paired</button><button data-value="binance">Binance</button><button data-value="bybit">Bybit</button><button data-value="forward">Later Bybit</button>
+   </div>
+  </div>
+  <div class="control"><span class="mini" id="policy-label">Vs Average</span>
+   <div class="choice" role="group" id="policy" aria-labelledby="policy-label">
+    <button data-value="envelope">Envelope</button><button data-value="guard">Guard</button>
+   </div>
+  </div>
+  <div class="control"><span class="mini" id="budget-label">Stalls</span>
+   <div class="choice" role="group" id="budget" aria-labelledby="budget-label">
+    <button data-value="1">1</button><button data-value="9">9</button><button data-value="45">45</button>
+   </div>
+  </div>
+ </div>
+ <section class="result" aria-label="Selected comparison" aria-live="polite">
+  <div class="headline"><span id="population"></span><span id="schedule"></span></div>
+  <div class="halves">
+   <div id="regret"></div><div id="uniform"></div>
+  </div>
+ </section>
+ <div class="callout"><span id="readout"></span><a href="#limits">See all decision rules ↓</a></div>
+ <section id="dates" class="dates">
+  <div class="chart">
+   <div class="row"><h3 id="wins"></h3><div class="keys"><span id="candidate"></span><span>Average wins</span><span id="missing">Excluded</span></div></div>
+   <svg id="chart" role="slider" tabindex="0" aria-label="UTC date. Use arrow keys to explore daily regret differences." aria-orientation="horizontal" aria-valuemin="1"></svg>
+   <p id="chartHelp" class="help"></p>
+  </div>
+  <aside id="inspect">
+   <div class="mini">Inspect a date &nbsp; / &nbsp; UTC</div>
+   <div class="picker">
+    <button id="prev" aria-label="Previous eligible date">←</button>
+    <select id="date" aria-label="Eligible date"></select>
+    <button id="next" aria-label="Next eligible date">→</button>
+   </div>
+   <p id="which" aria-live="polite"></p>
+   <table aria-label="Selected day's regret per missed decision" id="byday"></table>
+   <div class="actions"><button id="worst">Worst date</button><button id="best">Best date</button><button id="loss">Next loss →</button></div>
+  </aside>
+ </section>
+ <section id="limits" class="band">
+  <div class="kicker">Deployment test &nbsp; / &nbsp; Half-Brier loss per miss</div>
+  <h2>Which risks did the fallback reduce?</h2>
+  <p class="lede">Every two-second stall hides four forecasts. The subscriber blends the last forecast, recent class frequencies and a forecast made in advance. Average minimizes loss at uniform starts. Guard targets nine stalls. Envelope trains for all three budgets with explicit loss limits.</p>
+  <p id="rule" class="small"></p>
+  <table aria-label="Regret, damage and uniform loss across all budgets">
+   <thead><tr><th>Metric &amp; stalls</th><th>Average</th><th>Envelope</th><th>Guard</th><th id="interval-label">95% interval</th><th>Rule</th></tr></thead>
+   <tbody id="ledger"></tbody>
+  </table>
+  <p class="small">Regret compares each policy with the best single fallback on its own worst schedule. Damage separately maximizes the increase over fresh forecasts. Uniform loss averages all 3,597 possible single starts. The 95% intervals use 10,000 calendar resamples in 14-day blocks, retaining missing dates at zero weight.</p>
+  <div class="actions"><button id="reversal">See Guard lose at 45 stalls →</button><button id="restore">Restore primary comparison</button></div>
+ </section>
+ <section id="delivery" class="band split">
+  <article>
+   <div class="kicker">Native benchmark &nbsp; / &nbsp; Actual timing</div>
+   <h3>Did the packet arrive?</h3>
+   <p class="small">A local socket carries five forecasts from ready features to a receiver thread. At a 500 ms cadence with a 20 ms deadline, neither venue missed a single unforced request. One injected two-second pause per run caused four misses each.</p>
+   <label for="mode" class="mini">Service conditions</label>
+   <select id="mode">
+    <option value="wall">Real cadence · no pause</option>
+    <option value="fault">Real cadence · 2 s pause</option>
+    <option value="paced" selected>Accelerated · 250 µs cadence</option>
+    <option value="burst">Overloaded · 25 µs cadence</option>
+    <option value="paused">Accelerated · 1 ms pauses</option>
+    <option value="coalesced">Same pauses · skip expired work</option>
+   </select>
+   <table aria-label="Measured packet service" id="clock"></table>
+   <p class="help" id="timing"></p>
+   <div class="estimate" aria-live="polite" id="replay"></div>
+   <p class="small">Accelerated replay applies the selected July traces by venue and day of month. Late packets expire. After four misses the subscriber uses the last cached rate. Only the packet timing was measured. Actual exchange outages remain unknown.</p>
+  </article>
+  <article>
+   <div class="kicker">Execution timing &nbsp; / &nbsp; Simulated costs</div>
+   <h3>Was waiting worth it?</h3>
+   <p class="small">A buy waits 500 ms if a fall is more likely than a rise. A sell waits on the opposite signal. The test averages the two obligations over 64 shared schedules per date, always at nine stalls. Both quotes must have 0.001 BTC displayed per side.</p>
+   <label class="mini" for="scenario">Latency · fee and extra cost per leg</label>
+   <select id="scenario">
+    <option value="" selected>100 ms · 2 bp + 0.1 bp</option>
+    <option value="_0ms">0 ms · 2 bp + 0.1 bp</option>
+    <option value="_500ms">500 ms · 2 bp + 0.1 bp</option>
+    <option value="_0fee_0tenths">100 ms · no extra costs</option>
+    <option value="_1fee_1tenths">100 ms · 1 bp + 0.1 bp</option>
+    <option value="_5fee_1tenths">100 ms · 5 bp + 0.1 bp</option>
+    <option value="_2fee_5tenths">100 ms · 2 bp + 0.5 bp</option>
+   </select>
+   <table aria-label="Simulated costs and returns in basis points" id="money"></table>
+   <p class="help">Timing cost per affected obligation, lower is better. The separate round trip crosses the spread twice when the probability gap reaches 0.10. Abstentions count as zero return.</p>
+   <div class="estimate" aria-live="polite" id="benefit"></div>
+   <p class="small">Envelope needs a mean benefit above 0.01 bp and a positive lower bound at 100 ms under the main costs. Neither period qualifies. Displayed prices provide hypothetical marks. Fills, market impact and realized profit remain unknown.</p>
+  </article>
+ </section>
+ <section class="band" id="coverage">
+  <div class="kicker">What the sample covers</div>
+  <h3>One half-hour per UTC date</h3>
+  <p class="lede">Each model trains in June 2023 and each blend fits in July. Scores run from 00:01:01 to 00:31:00.500 UTC. Of 244 scheduled dates, Binance lacked one archive and failed coverage on 30 more. The paired analysis averages the two venues within the 213 shared dates. Later Bybit keeps all 365 dates and reuses the frozen weights.</p>
+  <p id="fresh" class="small"></p>
+ </section>
+</main>
+<footer class="small"><span>Freeze Budget &nbsp; / &nbsp; Two-venue study</span>
+ <nav aria-label="Documentation"><a href="reserve.html">Next study →</a><a href="docs/VENUE-REPORT.md">Full report</a><a href="docs/VENUES.md">Protocol</a><a href="docs/FLOW.md">Solver proof</a><a href="index.html">Original study</a></nav>
+</footer>
+<script>
+'use strict';
+const study = __STUDY__;
+const $ = id => document.getElementById(id);
+const fmt = (x, d=6) => x.toFixed(d).replace('-', '−');
+const signed = (x, d=6) => (x>0?'+':'')+fmt(x,d);
+const ci = (s, d=6) => '['+signed(s.lo14,d)+', '+signed(s.hi14,d)+']';
+const title = p => p[0].toUpperCase()+p.slice(1);
+const samples = {joint:'Paired', binance:'Binance', bybit:'Bybit', forward:'Later Bybit'};
+const policies = ['average','envelope','guard'];
+const budgets = [1,9,45];
+const state = {sample:'joint',budget:'9',policy:'envelope'};
+const panel = () => study.panels[state.sample];
+const primary = () => state.policy==='envelope' && ['joint','forward'].includes(state.sample);
+const label = () => samples[state.sample]+' · '+title(state.policy);
+const metric = (key) => {
+  const k = state.policy==='guard' ? 'guard_'+key.replace('regret_','gain_') : key;
+  return panel().effects[k];
+};
+function ruler(id, stat, number, wording, threshold, limit, positive) {
+  const left = Math.min(0, stat.lo14*1.12);
+  const right = Math.max(stat.hi14*1.12, limit*1.22, 0);
+  const pos = v => 100*(v-left)/(right-left);
+  const precision = id==='regret'?5:6;
+  const color = positive ? 'var(--bright)' : 'var(--orange)';
+  $(id).innerHTML =
+   '<div class="unit"><span class="number" style="color:'+color+'">'+number+'</span><span>'+wording+'</span></div>'+
+   '<div class="interval">'+signed(stat.mean,precision)+' &nbsp; 95% '+ci(stat,precision)+'</div>'+
+   '<div class="ruler" aria-hidden="true" style="color:'+color+'">'+
+   '<i class="threshold" style="left:'+pos(limit)+'%"></i>'+
+   '<i class="whisker" style="left:'+pos(stat.lo14)+'%;width:'+(pos(stat.hi14)-pos(stat.lo14))+'%"></i>'+
+   '<i class="mark" style="left:'+pos(stat.mean)+'%"></i></div>'+
+   '<div class="axis"><span>'+(left===0?'0':fmt(left,3))+'</span><b>'+threshold+'</b>'+
+   '<span>'+fmt(right,id==='regret'?3:5)+'</span></div>';
+}
+function results() {
+  const k = +state.budget, name = title(state.policy);
+  const gain = metric('regret_'+k), uniform = metric('uniform');
+  const pct = 100*gain.mean/panel().means.average['regret_'+k];
+  const target = primary() && k===9;
+  $('population').textContent = label()+' vs Average · '+days.length+' dates';
+  $('schedule').textContent = k+(k===1?' stall':' stalls')+' × 2 s · '+(k*4)+' misses / 3,600';
+  ruler('regret',gain,fmt(Math.abs(pct),2)+'%',(pct>0?'less':'more')+' worst-case regret',
+        target?'Lower bound > 0.005':'Zero = equal regret',target ? .005:0,pct>0);
+  ruler('uniform',uniform,fmt(uniform.mean/.0001,2)+'×','the allowed increase<br>in uniform loss',
+        'Upper bound ≤ 0.0001',.0001,uniform.hi14<=.0001);
+  $('readout').innerHTML = '<b>'+(target?(state.sample==='joint'?'Primary comparison.':'Time transfer.'):'Descriptive comparison.')+
+     '</b> Dots show mean differences in half-Brier per miss. Uniform loss uses single starts at every budget.';
+}
+let days, calendar, daily, gains, selected, plot;
+const dayTitle = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',
+  {day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+function prepare() {
+  const late = state.sample==='forward';
+  const set = late?study.forward:study.joint;
+  calendar = set.calendar;
+  days = Object.keys(set.days);
+  const j=budgets.indexOf(+state.budget);
+  daily = days.map(d=>{
+    const values = set.days[d].map(venue=>venue.map(row=>row[j]));
+    const both = late ? values[0] : values[0].map((v,i)=>(v+values[1][i])/2);
+    const active = state.sample==='binance'?values[0]:state.sample==='bybit'?values[1]:both;
+    return {values,active};
+  });
+  const p=policies.indexOf(state.policy);
+  gains = daily.map(r=>r.active[0]-r.active[p]);
+  const name = title(state.policy);
+  $('wins').textContent = name+' wins on '+gains.filter(x=>x>0).length+' of '+days.length+' dates';
+  $('candidate').textContent = name+' wins';
+  $('missing').hidden = late;
+  $('chartHelp').textContent = 'Average minus '+name+' regret per miss. '+(late?'All 365 dates qualify. ':'Gray marks 31 unpaired dates. ')+
+   ' Select a date on the chart or use the arrow keys.';
+  $('date').replaceChildren();
+  days.forEach((d,i)=>$('date').add(new Option(dayTitle(d),i)));
+  selected=gains.indexOf(Math.min(...gains));
+}
+function draw() {
+  const svg = $('chart'), w=svg.clientWidth, h=svg.clientHeight;
+  if (!w || !days) return;
+  const left=45, top=18, bottom=h-33, right=w-3, stride=(right-left)/calendar.length;
+  const extremum=Math.max(...gains.map(Math.abs));
+  const step=[.01,.02,.03,.05,.08,.10].find(s=>extremum<=s*3);
+  const min=step*Math.floor(Math.min(...gains)/step);
+  const max=step*Math.ceil(Math.max(...gains)/step);
+  const y=v=>top+(max-v)*(bottom-top)/(max-min);
+  const x=i=>left+stride*(i+.5);
+  const idx=new Map(days.map((d,i)=>[d,i]));
+  const first=calendar[0].slice(0,7), last=calendar[calendar.length-1].slice(0,7);
+  const months=[...new Set(calendar.map(d=>d.slice(0,7)))];
+  const ink='#102e30', muted='#4c6665';
+  let text='<g font-family="Consolas,monospace" font-size="11.5" fill="'+muted+'">';
+  calendar.forEach((d,i)=>{
+    if(!idx.has(d)) text+='<rect x="'+(left+i*stride)+'" y="'+top+'" width="'+(stride+.3)+'" height="'+(bottom-top)+'" fill="#dfe3db"/>';
+  });
+  for(let t=Math.round(min/step);t<=Math.round(max/step);t++){
+    const z=y(t*step);
+    text+='<path d="M'+left+' '+z+'H'+right+'" stroke="'+(t===0?ink:'#cbd6d0')+'"/>'+
+          '<text x="'+(left-6)+'" y="'+(z+4)+'" text-anchor="end">'+(t===0?'0':signed(t*step,2))+'</text>';
+  }
+  const every=w<440?4:w<680?3:2;
+  let lastX=-Infinity;
+  for (let i=0; i<calendar.length; i++){
+    const d=calendar[i], month=d.slice(0,7);
+    if (d.endsWith('-01')) {
+      const xx=x(i), firstDay=month===first, lastMonth=month===last;
+      const label=new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{month:'short',timeZone:'UTC'})+' ’'+month.slice(2,4);
+      if(firstDay || lastMonth || (months.indexOf(month)%every===0 && xx-lastX>64 && right-xx>92)){
+        text+='<text x="'+(lastMonth?right:firstDay?left:xx)+'" y="'+(h-9)+'" text-anchor="'+(lastMonth?'end':firstDay?'start':'middle')+'">'+label+'</text>';
+        lastX=xx;
+      }
+    }
+    if(idx.has(d)) {
+      const value=gains[idx.get(d)];
+      text+='<path stroke="'+(value>=0?'#08786b':'#b33e21')+'" stroke-width="'+Math.max(.48,stride*.79)+'" d="M'+x(i)+' '+y(0)+'V'+y(value)+'"/>';
+    }
+  }
+  svg.innerHTML=text+'</g><g id="cursor"></g>';
+  plot={left,stride,x,y,top,bottom};
+  mark();
+}
+function mark(){
+  if(!plot || !$('cursor')) return;
+  const i=calendar.indexOf(days[selected]), px=plot.x(i), v=gains[selected], y=plot.y(v);
+  $('cursor').innerHTML='<path d="M'+px+' '+plot.top+'V'+plot.bottom+'" stroke="#102e30" stroke-width="1.4"/>'+
+   '<circle cx="'+px+'" cy="'+y+'" r="5.5" fill="'+(v<0?'#ab391f':'#006e60')+'" stroke="#fff" stroke-width="2"/>';
+}
+function table(id,labels,rows){
+  $(id).innerHTML='<thead><tr>'+labels.map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody>'+
+   rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';
+}
+function choose(i){
+  selected=(i+days.length)%days.length;
+  const d=days[selected], v=gains[selected], name=title(state.policy);
+  $('date').value=String(selected);
+  $('which').className=v<0?'bad':'good';
+  $('which').textContent=name+' had '+fmt(Math.abs(v),5)+(v<0?' more':' less')+' regret per miss than Average.';
+  const late=state.sample==='forward';
+  const venues=late?['Bybit']:['Binance','Bybit'];
+  const head=['Regret',...venues];
+  if(state.sample==='joint') head.push('Mean');
+  table('byday',head,policies.map((p,j)=>{
+    const row=[p===state.policy?'<strong>'+title(p)+'</strong>':title(p)];
+    daily[selected].values.forEach((r,b)=>{
+      const text=fmt(r[j],4);
+      row.push(state.sample===venues[b].toLowerCase()?'<strong>'+text+'</strong>':text);
+    });
+    if(state.sample==='joint') row.push('<strong>'+fmt(daily[selected].active[j],4)+'</strong>');
+    return row;
+  }));
+  const svg=$('chart');
+  svg.setAttribute('aria-valuemax',days.length);
+  svg.setAttribute('aria-valuenow',selected+1);
+  svg.setAttribute('aria-valuetext',dayTitle(d)+', '+$('which').textContent);
+  mark();
+}
+function pick(event){
+  const offset=event.clientX-$('chart').getBoundingClientRect().left;
+  const i=Math.max(0,Math.min(calendar.length-1,Math.floor((offset-plot.left)/plot.stride)));
+  const timeline=calendar[i];
+  let j=days.findIndex(d=>d>=timeline);
+  if(j===-1) j=days.length-1;
+  else if(j>0 && i-calendar.indexOf(days[j-1])<calendar.indexOf(days[j])-i) j--;
+  if(j!==selected) choose(j);
+}
+$('chart').addEventListener('pointerdown',e=>{if(e.button===0) pick(e)});
+$('chart').addEventListener('pointermove',e=>{if(e.buttons===1 && e.pointerType==='mouse') pick(e)});
+$('chart').onkeydown=e=>{
+  const shifts={ArrowLeft:-1,ArrowDown:-1,ArrowUp:1,ArrowRight:1,Home:-selected,End:days.length-1-selected};
+  if(Object.hasOwn(shifts,e.key)){e.preventDefault();choose(selected+shifts[e.key])}
+};
+$('date').onchange=e=>choose(+e.target.value);
+$('prev').onclick=()=>choose(selected-1);
+$('next').onclick=()=>choose(selected+1);
+$('worst').onclick=()=>choose(gains.indexOf(Math.min(...gains)));
+$('best').onclick=()=>choose(gains.indexOf(Math.max(...gains)));
+$('loss').onclick=()=>{
+  for(let step=1;step<=days.length;step++){
+    if(gains[(selected+step)%days.length]<0){choose(selected+step);break}
+  }
+};
+window.addEventListener('resize',draw);
+function ledger() {
+  const name=title(state.policy);
+  $('rule').textContent='The primary test requires Envelope to save more than 0.005 regret at the lower bound for nine stalls in both periods, with positive gains on each venue. It passes. The damage and uniform upper bounds must also stay within 0.0005 and 0.0001, respectively. '+(primary()?'':'This selection is descriptive.');
+  $('interval-label').textContent=name+' change · 95% interval';
+  let html='';
+  for(const category of ['regret','damage','uniform']){
+    for(const k of category==='uniform'?[null]:budgets){
+      const gain=category==='regret';
+      const key=category+(k?'_'+k:'');
+      const what=(gain?'Regret saved':category==='uniform'?'Extra uniform loss':'Extra damage')+(k?' · '+k:'');
+      const stat=metric(key);
+      const limit=gain ? .005:category==='uniform' ? .0001:.0005;
+      const pass=gain?stat.lo14>limit:stat.hi14<=limit;
+      const tested=primary() && (!gain || k===9);
+      html+='<tr class="'+(k===+state.budget?'pick':'')+'"><th scope="row">'+what+'</th>';
+      for(const p of policies){
+        html+='<td data-label="'+title(p)+'" class="'+(p===state.policy?'focus':'')+'">'+fmt(panel().means[p][key],5)+'</td>';
+      }
+      const status=tested?(pass?'Pass':'Fail'):'Descriptive';
+      html+='<td data-label="'+name+' change · 95% interval">'+ci(stat)+'</td>'+
+            '<td data-label="Rule" class="status '+(tested?(pass?'good':'bad'):'')+'">'+status+'</td></tr>';
+    }
+  }
+  $('ledger').innerHTML=html;
+}
+function service() {
+  const m=$('mode').value, wall=m==='wall'||m==='fault', p=state.policy;
+  const inputs=['binance','bybit'].map(v=>study.timing[v+'_'+m]);
+  const t=inputs[0], n=x=>x.toLocaleString('en-US');
+  table('clock',['Inputs','Misses','Longest run','p99, ms'],inputs.map((r,j)=>[
+    j?'Bybit':'Binance',n(r.late),n(r.max_run),fmt(r.total_p99_ns/1e6,3)
+  ]));
+  $('timing').textContent=n(t.slots)+' releases per venue. Deadline '+(wall?t.deadline_ns/1e6+' ms':t.deadline_ns/1e3+' µs')+
+   '. Arrival p99 covers sent packets. '+(m==='coalesced'?'Misses include '+n(t.skipped)+' and '+n(inputs[1].skipped)+' skipped requests.':'Queueing counts against the deadline.');
+  const out=$('replay');
+  if(wall){
+    out.className='estimate';
+    out.textContent='These short runs test the release mechanism. Choose an accelerated run to inspect replay on the held-out dates.';
+    return;
+  }
+  const key=m+'_brier', means=panel().means;
+  const diff=means.average[key]-means[p][key];
+  out.className='estimate'+(diff<0?' fail':'');
+  out.innerHTML='<b>'+label()+'</b><br>'+fmt(Math.abs(diff)*1e6,2)+' millionths '+(diff<0?'more':'less')+
+    ' half-Brier per scheduled slot than Average. Replay uses all 3,600 decisions, with misses determined by this trace.';
+}
+function costs(){
+  const suffix=$('scenario').value, M=panel().means, p=state.policy;
+  const key='cost'+suffix, diff=M.average[key]-M[p][key];
+  table('money',['Policy','Timing cost, bp','Round trip, bp'],policies.map(keyName=>[
+    p===keyName?'<strong>'+title(p)+'</strong>':title(keyName),fmt(M[keyName][key],6),signed(M[keyName]['trip'+suffix],5)
+  ]));
+  $('benefit').className='estimate'+(diff<.01?' fail':'');
+  $('benefit').innerHTML='<b>'+label()+'</b><br>'+signed(diff)+' bp saved per affected obligation, or '+signed(diff/100,8)+
+    ' bp across the schedule at 1% misses.'+(p==='envelope'?' 95% interval per affected obligation '+ci(panel().effects[key])+'.':'');
+}
+function update(){
+  for(const group of Object.keys(state)){
+    for(const button of $(group).querySelectorAll('button')){
+      button.setAttribute('aria-pressed',button.dataset.value===state[group]);
+    }
+  }
+  prepare();
+  results();
+  draw();
+  choose(selected);
+  ledger();
+  service();
+  costs();
+  const b=panel().baseline;
+  $('fresh').textContent=samples[state.sample]+' · Without interruptions, fresh forecasts score '+fmt(b.fresh)+
+    ', trailing class rates '+fmt(b.rate)+' and imbalance logit '+fmt(b.logit)+
+    '. Lower is better. Later Bybit shows why a weakening fresh forecast makes a poor yardstick for damage.';
+}
+for(const group of Object.keys(state)){
+  for(const button of $(group).querySelectorAll('button')){
+    button.onclick=()=>{state[group]=button.dataset.value;update()};
+  }
+}
+$('reversal').onclick=()=>{Object.assign(state,{sample:'forward',policy:'guard',budget:'45'});update();$('dates').scrollIntoView()};
+$('restore').onclick=()=>{Object.assign(state,{sample:'joint',policy:'envelope',budget:'9'});update();window.scrollTo(0,0)};
+$('mode').onchange=service;
+$('scenario').onchange=costs;
+update();
+</script>
+</body>
+</html>

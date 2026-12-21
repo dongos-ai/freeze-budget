@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freeze Budget · Which stalls happen together?</title>
+<style>
+:root{--paper:#f7f7f0;--sheet:#fffefa;--ink:#102e30;--sub:#496463;--line:#cbd8d1;--jade:#006d60;--rust:#a33d24;--mint:#b5f0cf;--mono:Consolas,"Liberation Mono","Courier New",monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{width:min(1140px,100% - clamp(30px,8vw,150px));margin:auto}
+header,footer,nav,.logo,.row,form,.examples,.legend,.occurrences,.chips,.selection{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+header,footer,.row,.selection{justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:18px 0}
+.logo,.tag{font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:1px}
+.logo{font-size:15px;gap:12px;letter-spacing:1.5px}
+.tag{color:var(--sub)}
+nav a{color:inherit;text-decoration:none;font-size:14px}
+a{color:var(--jade);text-underline-offset:4px}
+a:hover{color:var(--jade);text-decoration:underline}
+h1,h2,h3,p,ol,figure{margin:0}
+h1,h2,.metric,.selected{font:400 clamp(43px,5.5vw,75px)/1.05 var(--serif);letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(30px,3.2vw,45px)}
+h3{font-size:17px;line-height:1.3}
+em,.good{color:var(--jade)}.bad{color:var(--rust)}
+.hero{padding:30px 0 23px}
+.hero .tag{color:var(--jade);margin-bottom:10px}
+.lead{font-size:clamp(16px,1.45vw,19px);max-width:960px;margin-top:12px}
+.help,footer,.legend,.examples{font-size:14px;color:var(--sub)}
+.help{max-width:990px;margin-top:10px}
+section,footer{border-top:1px solid var(--ink);padding:26px 0}
+footer{padding:18px 0 34px}
+.minimum{--law:var(--jade)}.chronological{--law:var(--ink)}.maximum{--law:var(--rust)}
+figure{border-top:1px solid var(--ink);padding-bottom:24px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{border-bottom:1px solid var(--line);padding:12px 24px;vertical-align:middle;position:relative}
+th{text-align:left}th:first-child{padding-left:0;width:18%}th:last-child,td:last-child{padding-right:0}
+thead th{font:600 14px/1.3 "Segoe UI",Arial,sans-serif;color:var(--sub)}
+tbody th{font-size:18px;color:var(--law)}
+td b{font:500 clamp(19px,2vw,25px)/1.2 var(--mono)}
+td:last-child b{color:var(--law);font-weight:700}
+td small{font:13px var(--mono);color:var(--sub)}
+td:nth-child(3):before,td:nth-child(4):before{position:absolute;left:-7px;top:18px;font:24px var(--serif);color:var(--sub)}
+td:nth-child(3):before{content:"×"}td:nth-child(4):before{content:"="}
+.rail{height:6px;background:#dfe8e1;margin-top:7px}.rail i{display:block;height:100%;background:var(--law)}
+.mobile{display:none}
+figcaption{margin-top:14px;font-size:16px}
+figcaption .help{margin-top:5px}
+button,input{font:inherit;color:inherit;cursor:pointer;min-width:0}
+button,input[type=number]{font-size:14px;background:var(--sheet);border:1px solid #9bb1a8;border-radius:5px;min-height:38px;padding:6px 11px}
+button{font-weight:600}
+button:disabled{opacity:.44;cursor:default}
+button:not(:disabled):hover{background:#e0eee4}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #276acc;outline-offset:3px;z-index:2}
+.panel{margin-top:20px;padding:17px 18px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sheet)}
+.picker{display:grid;grid-template-columns:auto minmax(125px,1fr) auto;align-items:center;gap:10px 20px}
+form,.chips{gap:5px}form label{margin-right:3px}
+input[type=number]{width:84px;cursor:text;font:16px var(--mono);padding:6px 8px}
+input[type=range]{accent-color:var(--jade);width:100%;margin:0;height:35px}
+#jump{background:var(--ink);color:white}
+.examples{gap:7px 15px}
+.examples button{text-decoration:underline;text-underline-offset:4px;background:none;color:var(--jade);font-weight:500;min-height:32px;border:none;padding:4px 0}
+#notice{color:var(--rust);font-size:14px;font-weight:600}
+#notice:not(:empty){padding-top:8px}
+.selection{border-top:1px solid var(--line);margin-top:12px;padding-top:13px}
+.selected{font-size:30px}
+#facts{font:14px/1.6 var(--mono);color:var(--sub)}
+.occurrences{gap:5px 12px}
+.chips{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.chips button{padding:5px;font:15px var(--mono);min-width:34px}
+button[aria-pressed=true],button[aria-pressed=true]:not(:disabled):hover{background:var(--ink);border-color:var(--ink);color:white}
+.legend{gap:7px 16px;padding:13px 0;font-size:13px}
+.legend i{display:inline-block;vertical-align:middle;background:var(--ink);width:10px;height:10px;margin-right:5px}
+.legend .good i,.dot{background:var(--jade)}
+.legend .bad i,.dot.over{background:var(--rust)}
+.ledger{border-top:1px solid var(--ink)}
+.schedule,.headings{display:grid;grid-template-columns:149px minmax(0,1fr) 136px;align-items:center;gap:12px 19px;border-bottom:1px solid var(--line);padding:16px 0}
+.headings{padding:10px 0;font-size:12px}
+.headings div:last-child,.score{text-align:right}
+.schedule h3{color:var(--law);margin-bottom:3px}
+.schedule small{font:13px/1.4 var(--mono);color:var(--sub);display:block}
+.dots{display:flex;gap:4px;margin:9px 0 6px}
+.dot{height:8px;width:9px}.dot.marked{outline:1px solid var(--ink);outline-offset:1px}
+.origins{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.origins button{border-color:var(--line);min-width:0;border-radius:4px;padding:7px 0 6px;font:600 15px/1.35 var(--mono)}
+.origins button span{display:block;margin-top:4px;font:13px/1.3 var(--mono)}
+.origins button[aria-pressed=true] span{color:var(--mint)}
+.timeline{display:block;width:100%;height:23px;margin-top:6px}
+.metric{font-size:33px;letter-spacing:-.04em}
+.score strong{display:block;font:600 13px/1.5 var(--mono);margin:4px 0 1px}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:18px 36px;margin-top:20px}
+.proof p{margin-top:6px;max-width:68ch}
+#why{padding-bottom:32px}
+@media(max-width:1020px){
+ .picker{grid-template-columns:auto 1fr}.examples{grid-column:1/-1}
+ .schedule,.headings{grid-template-columns:131px minmax(0,1fr) 117px;gap:12px}
+ .origins button span{font-size:11px}.origins button{font-size:14px}
+ td,th{padding-inline:17px}
+}
+@media(max-width:900px){
+ .schedule{grid-template-columns:minmax(0,1fr) auto;padding:14px 0}
+ .headings{display:none}
+ .distribution{grid-row:2;grid-column:1/-1}
+ .schedule small{display:inline-block}.dots{display:inline-flex;margin:7px 8px 0 0}
+ .schedule h3{font-size:18px}
+ .origins button span{font-size:13px}
+ .schedule .score:before{content:"Mean";font:13px var(--mono);color:var(--sub);margin-right:7px}
+ .metric{font-size:30px}.score strong{margin:0}
+ .proof{grid-template-columns:1fr}
+ .selection{gap:12px}
+}
+@media(max-width:765px){
+ table,tbody,td,th{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+ tbody th:first-child{width:auto;grid-column:1/-1}
+ td,th{padding:0;border:0}td b{font-size:18px}td small{font-size:11px}
+ td:nth-child(3):before,td:nth-child(4):before{display:none}
+ .mobile{display:block;color:var(--sub);font-size:12px;margin-bottom:4px}
+ .rail{height:4px}
+ .origins button span{font-size:11px}
+}
+@media(max-width:620px){
+ header{padding:14px 0}.logo{font-size:13px}nav{gap:8px 13px}nav a,footer{font-size:13px}
+ .hero,section{padding:21px 0}.tag{font-size:11px}h1{font-size:clamp(38px,9.2vw,51px)}
+ .panel{padding:12px}.picker{grid-template-columns:1fr;gap:5px}
+ .examples{gap:4px 13px}.examples button{font-size:13px}
+ .origins{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .origins button{font-size:15px}.origins button span{font-size:13px}
+ .occurrences,.chips{width:100%}.chips button{min-width:0}
+ form{flex-wrap:nowrap}input[type=number]{width:67px;padding:4px 5px}
+ form button{padding-inline:8px}
+ .help,#facts{font-size:13px}
+ .selected{font-size:27px}
+ .schedule h3{font-size:16px}
+ .schedule small,.score strong,.schedule .score:before{font-size:12px}
+ .metric{font-size:27px}.dots{gap:3px}.dot{width:8px}
+}
+@media(max-width:540px){
+ tbody tr{display:block}
+ td{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 7px;margin-top:8px}
+ td b{font-size:17px}.mobile{margin-bottom:0;font-size:13px}
+ .rail{grid-column:1/-1;margin-top:3px}
+}
+@media print{
+ *{print-color-adjust:exact}a{text-decoration:none}.picker,.occurrences,nav{display:none}
+ .panel{padding:0;border:none}.selection{border:none}
+ table,.schedule,.proof{break-inside:avoid}
+}
+#calendar .limits{margin:17px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#calendar .limits>div{border-top:2px solid var(--law);padding-top:10px;color:var(--law)}
+#calendar .metric{display:block;font:clamp(19px,2.5vw,39px)/1.4 var(--serif);letter-spacing:-.02em}
+#calendar .k{font-weight:600;font-size:14px}
+#calendar .rangeplot{position:relative;height:195px;margin-top:22px;display:flex;gap:0;align-items:stretch;border-bottom:1px solid var(--line)}
+.rangeplot button{flex:1;min-width:0;background:none;position:relative;outline-offset:0;border-radius:0;padding:0;border:0}
+.rangeplot button:focus-visible,.rangeplot button:hover,.rangeplot button[aria-pressed=true]{background:#d1e3d8}
+.rangeplot button i{position:absolute;left:50%;width:2px;transform:translateX(-50%);background:#bdc7c3}
+.rangeplot button i:before,.rangeplot button i:after,.rangeplot button b{position:absolute;content:'';width:5px;height:5px;border-radius:50%;left:50%;transform:translate(-50%,50%)}
+.rangeplot button i:before{bottom:0;background:var(--jade)}
+.rangeplot button i:after{bottom:100%;background:var(--rust)}
+.rangeplot button b{background:var(--ink)}
+.rangeplot button[aria-pressed=true] b{outline:3px solid var(--ink);outline-offset:2px}
+#dayIndex{width:100%;cursor:pointer;margin:12px 0;accent-color:var(--jade)}
+#calendar .examples{margin-top:16px}
+#calDate{font-size:19px;font-weight:650}
+@media(max-width:650px){
+ #calendar .limits{gap:10px}
+ #calendar .limits .k{font-size:12px;line-height:1.25;display:block;min-height:30px}
+ #calendar .limits .metric{font-size:clamp(15px,4.45vw,20px)}
+ #calendar .rangeplot{height:156px}
+ .rangeplot button i:before,.rangeplot button i:after,.rangeplot button b{height:3px;width:3px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="37" height="30" viewBox="0 0 37 30" fill="none" aria-hidden="true"><path d="M1 24H9V7H16M21 7H28V17H36" stroke="#007268" stroke-width="4"/><path d="M19 0V30" stroke="#102e30" stroke-dasharray="2 2"/></svg>Freeze Budget</div>
+ <nav aria-label="Research navigation"><a href="tilt.html">Placement study</a><a href="#inspect">Follow a start</a><a href="#calendar">All 76 days</a><a href="docs/DEPENDENCE-RESULTS.md">Full results</a></nav>
+</header>
+<main>
+ <div class="hero">
+  <div class="tag">8 November 2026 &nbsp; / &nbsp; Bybit BTCUSDT &nbsp; / &nbsp; Tilted at 1.10×</div>
+  <h1>Which stalls happen <em>together?</em></h1>
+  <p class="lead">Keep every stall’s chance of inclusion fixed. The mean excess loss stays at <strong>@@MEAN@@</strong>, just under the limit of 100. Changing which nine stalls occur together moves the expected overrun anywhere from <strong>@@LOW@@</strong> to <strong>@@HIGH@@</strong>.</p>
+  <p class="help">All scores are millionths of half-Brier per missed decision, relative to Average. Overrun counts only the part of a schedule’s mean above 100. A mean of 120 contributes 20. A mean of 80 contributes zero.</p>
+ </div>
+ <figure aria-label="Probability, severity and expected overrun under three ways to group stalls">
+  <table>
+   <thead><tr><th scope="col">Construction</th><th scope="col">Breach probability</th><th scope="col">Mean overrun on a breach</th><th scope="col">Expected overrun</th></tr></thead>
+   <tbody>@@COMPARISON@@</tbody>
+  </table>
+  <figcaption><strong>Time order breaches most often among these three.</strong> The maximum construction groups high losses together. It breaches less often than time order, but each breach costs more on average. Only expected overrun was optimized.
+   <p class="help">Each construction draws uniformly from 3,270 schedules, counting repeats. Bars start at zero and scale to the largest value in each column. Probability times mean severity gives expected overrun.</p>
+  </figcaption>
+ </figure>
+ <section id="inspect">
+  <div class="row"><h2>Follow one stall</h2><div class="tag">9 appearances per construction</div></div>
+  <p class="lead">Pick a retained start to see its eight companions. Each two-second stall hides four forecasts. Select any companion to follow it across all three constructions.</p>
+  <noscript>Enable JavaScript to inspect the schedules in this offline file.</noscript>
+  <div class="panel">
+   <div class="picker">
+    <form id="pick" novalidate>
+     <label for="start" class="tag">Start ID</label>
+     <input type="number" min="0" max="3596" step="1" inputmode="numeric" id="start" aria-describedby="notice">
+     <button id="jump" type="submit">Go</button>
+     <button type="button" id="prev" aria-label="Previous retained start">←</button>
+     <button type="button" id="next" aria-label="Next retained start">→</button>
+    </form>
+    <input type="range" id="position" min="0" max="3269" step="1" aria-label="Retained start in time order">
+    <div class="examples"><button id="first">First start</button><button id="highest">Highest loss</button><button id="lowest">Lowest retained</button></div>
+   </div>
+   <div id="notice" role="status"></div>
+   <div class="selection">
+    <div aria-live="polite" aria-atomic="true"><div class="selected" id="selected"></div><div id="facts"></div></div>
+    <div class="occurrences">
+     <span class="tag">Appearance</span><div class="chips" id="buttons" role="group" aria-label="Select one of nine appearances"></div>
+    </div>
+   </div>
+  </div>
+  <p class="help">Appearances follow the ticket order in each construction. Ticket numbers start at 1. Identical schedules can occupy several tickets. The nine marks show which appearances breach the limit.</p>
+  <div class="legend"><span><i></i>Selected start</span><span class="good"><i></i>At or below 100</span><span class="bad"><i></i>Above 100</span><span>Each tile shows start ID and excess loss</span></div>
+  <div class="ledger">
+   <div class="headings tag"><div>Construction</div><div>9 starts in time order</div><div>Schedule mean</div></div>
+   <div id="schedules"></div>
+  </div>
+  <p class="help" id="readout" aria-live="polite" aria-atomic="true"></p>
+  <p class="help">The strip below each schedule covers 30 minutes beginning at 00:01:01 UTC. Starts are numbered from zero every half-second. The required five-slot gap leaves at least one live forecast between stalls.</p>
+ </section>
+ <section id="why">
+  <h2>Why both endpoints are attainable</h2>
+  <p class="lead">Keep the 3,270 highest-loss starts from 3,597 possibilities. Each retained start appears with probability 9/3,270 in every construction. The other 327 never appear.</p>
+  <div class="proof">
+   <article><h3 class="good">Minimum &nbsp; · &nbsp; @@LOW@@</h3>
+    <p>The @@HEAVY@@ largest losses need eight companions each. Even giving them the @@PARTNERS@@ lowest retained losses leaves an unavoidable overrun. The minimum construction reaches this floor and keeps every remaining schedule within the limit.</p>
+   </article>
+   <article><h3 class="bad">Maximum &nbsp; · &nbsp; @@HIGH@@</h3>
+    <p>Group the @@POSITIVE@@ above-limit starts separately from the others. No low loss offsets a high one. Each start’s positive contribution counts in full, attaining the upper bound.</p>
+   </article>
+  </div>
+  <p class="help">Mixing the two constructions gives every expected overrun in between. The <a href="scripts/joint_certificate.py">integer certificate</a> checks spacing, inclusion counts and equality at both bounds for this one historical tape. Real outages may follow different patterns.</p>
+ </section>
+ <section id="calendar">
+  <h2>What could change on all 76 dates?</h2>
+  <p class="lead">Choose a different grouping for each day. Keep that day’s start probabilities fixed. The lowest possible average overrun is <strong class="good">@@ALL_MIN@@</strong> millionths. Chronological sampling gives <strong>@@ALL_TIME@@</strong>. The highest possible average is <strong class="bad">@@ALL_MAX@@</strong>.</p>
+  <p class="help">Each vertical line is one date. Green marks the minimum, dark the chronological construction and orange the maximum. Select a date or move the slider to compare the three values on that date.</p>
+  <div class="rangeplot" id="daily" role="group" aria-label="Daily overrun intervals"></div>
+  <div class="row help"><span>1 Oct 2026</span><span>15 Dec 2026</span></div>
+  <input type="range" min="0" max="75" value="38" aria-label="Forward date" id="dayIndex">
+  <div aria-live="polite" aria-atomic="true">
+   <div id="calDate"></div>
+   <div class="limits">
+    <div class="minimum"><span class="k">Minimum</span><span class="metric" id="loPrice"></span></div>
+    <div class="chronological"><span class="k">Time order</span><span class="metric" id="timePrice"></span></div>
+    <div class="maximum"><span class="k">Maximum</span><span class="metric" id="hiPrice"></span></div>
+   </div>
+   <div id="calInfo"></div>
+  </div>
+  <div class="examples"><button id="marker">November 8</button><button id="forced">Spacing matters</button><button id="dual">Hardest certificate</button><button id="widest">Widest range</button></div>
+  <p class="help">Values are millionths of half-Brier loss per missed forecast. The <a href="docs/LOWER-RESULTS.md">proof and schedules</a> establish both endpoints using the exact stored losses and the decimal threshold. Displayed values are rounded. The detailed ticket viewer above always shows November 8.</p>
+ </section>
+</main>
+<footer><span>Freeze Budget · Historical stress test</span><nav aria-label="Methods and results"><a href="tilt.html#example">Original schedule</a><a href="docs/DEPENDENCE.md">Design</a><a href="docs/DEPENDENCE-RESULTS.md">Results and proof</a></nav></footer>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const keep=data.retained, values=data.values, laws=Object.entries(data.laws);
+const fmt=(x,d=2)=>x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const utc=i=>{
+ const s=61+i/2;
+ return '00:'+String(Math.floor(s/60)).padStart(2,'0')+':'+(s%60).toFixed(1).padStart(4,'0')+' UTC';
+};
+let rank=0, copy=0;
+const buttons=Array.from({length:9},(_,i)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.textContent=i+1;
+ b.setAttribute('aria-label','Appearance '+(i+1));
+ b.onclick=()=>{copy=i;draw()};
+ b.onkeydown=e=>{
+  const step={ArrowLeft:(i+8)%9,ArrowRight:(i+1)%9,Home:0,End:8}[e.key];
+  if(step!==undefined){e.preventDefault();buttons[step].click();buttons[step].focus()}
+ };
+ $('buttons').appendChild(b);
+ return b;
+});
+for(const [key,law] of laws){
+ // Invert ticket membership once. Each occurrence keeps its own ticket.
+ law.hits=Array.from({length:values.length},()=>[]);
+ law.tickets.forEach((r,t)=>law.rows[r].forEach(i=>law.hits[i].push(t)));
+ const article=document.createElement('article');
+ article.className='schedule '+key;
+ article.innerHTML='<div><h3>'+law.label+'</h3><small class="ticket"></small><div><span class="dots" aria-hidden="true"></span><small class="freq"></small></div></div>'+
+ '<div class="distribution"><div class="origins"></div><svg class="timeline" aria-hidden="true" viewBox="0 0 3600 24" preserveAspectRatio="none"></svg></div>'+
+ '<div class="score"><span class="metric"></span><strong></strong><small class="gap"></small></div>';
+ law.el=article;
+ law.cells=Array.from({length:9},()=>{
+  const b=document.createElement('button');
+  b.onclick=()=>follow(Number(b.dataset.id));
+  article.querySelector('.origins').appendChild(b);
+  return b;
+ });
+ $('schedules').appendChild(article);
+}
+function timeline(ids,anchor){
+ let paths='<path d="M0 12H3600" stroke="#aec3ba" stroke-width="1"/>';
+ for(const i of ids){
+  const mark=i===anchor, x=12+i*(3576/3596);
+  const color=mark?'#102e30':values[i]>100?'#a33d24':'#006d60';
+  paths+='<path d="M'+x+' '+(mark?1:6)+'V'+(mark?23:18)+'" stroke="'+color+'" stroke-width="'+(mark?5:2)+'" vector-effect="non-scaling-stroke"/>';
+ }
+ return paths;
+}
+function draw(){
+ const id=keep[rank];
+ $('start').value=id;
+ $('position').value=rank;
+ $('position').setAttribute('aria-valuetext','Start '+id+' at '+utc(id));
+ $('prev').disabled=rank===0;$('next').disabled=rank===keep.length-1;
+ $('notice').textContent='';
+ $('start').removeAttribute('aria-invalid');
+ $('selected').textContent='Start '+id+' · '+fmt(values[id],3);
+ $('facts').textContent=utc(id)+' · '+fmt(rank+1,0)+' of '+fmt(keep.length,0);
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===copy));
+ const summary=[];
+ for(const [,law] of laws){
+  const q=s=>law.el.querySelector(s);
+  const hits=law.hits[id], ticket=hits[copy], r=law.tickets[ticket], ids=law.rows[r], mean=law.means[r];
+  const breaches=hits.map(t=>law.means[law.tickets[t]]>100);
+  q('.ticket').textContent='Ticket '+fmt(ticket+1,0);
+  q('.dots').innerHTML=breaches.map((b,j)=>'<i class="dot'+(b?' over':'')+(j===copy?' marked':'')+'"></i>').join('');
+  q('.freq').textContent=breaches.filter(Boolean).length+'/9 above 100';
+  q('.timeline').innerHTML=timeline(ids,id);
+  q('.metric').textContent=fmt(mean);
+  q('.score strong').textContent='Overrun '+fmt(Math.max(0,mean-100));
+  q('.score strong').className=mean>100?'bad':'good';
+  q('.gap').textContent='Min gap '+Math.min(...ids.slice(1).map((x,j)=>x-ids[j]))+' slots';
+  ids.forEach((i,j)=>{
+   const b=law.cells[j];
+   b.dataset.id=i;
+   b.setAttribute('aria-pressed',i===id);
+   b.title='Start '+i+' · '+utc(i)+' · '+fmt(values[i],6)+' millionths';
+   b.setAttribute('aria-label',b.title+(i===id?' · Selected':' · Follow this start'));
+   b.innerHTML=i+'<span class="'+(values[i]>100?'bad':'good')+'">'+fmt(values[i],2)+'</span>';
+  });
+  summary.push(law.label+' '+fmt(mean));
+ }
+ $('readout').textContent='Appearance '+(copy+1)+' of start '+id+' · '+summary.join('  /  ')+' millionths. Each schedule mean averages all nine starts.';
+}
+function follow(id){
+ const next=keep.indexOf(id);
+ if(next===-1){
+  $('start').setAttribute('aria-invalid','true');
+  $('notice').textContent=Number.isInteger(id)&&id>=0&&id<values.length?
+   'Start '+id+' is outside the retained set. Use the arrows to step through retained starts.':
+   'Enter a whole start ID from 0 through 3,596.';
+  return;
+ }
+ rank=next;
+ draw();
+}
+$('pick').onsubmit=e=>{e.preventDefault();follow($('start').valueAsNumber)};
+$('position').oninput=e=>{rank=e.target.valueAsNumber;draw()};
+$('prev').onclick=()=>{if(rank>0){rank--;draw()}};
+$('next').onclick=()=>{if(rank<keep.length-1){rank++;draw()}};
+$('first').onclick=()=>{rank=0;copy=0;draw()};
+$('highest').onclick=()=>follow(data.largest);
+$('lowest').onclick=()=>follow(data.smallest);
+draw();
+const cap=Math.max(...data.days.map(r=>r[3]))*1.05;
+function chooseDay(i){
+ const [day,lo,mid,hi]=data.days[i];
+ $('dayIndex').value=i;
+ $('dayIndex').setAttribute('aria-valuetext',day);
+ $('calDate').textContent=new Date(day+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+ $('loPrice').textContent=fmt(lo,5);
+ $('timePrice').textContent=fmt(mid,5);
+ $('hiPrice').textContent=fmt(hi,5);
+ $('calInfo').textContent=day==='2026-10-29'?'The last proof needed prices on individual starts. Exchanging two companions raised the minimum by only 0.00000314 millionths.':
+   day==='2026-10-19'||day==='2026-11-06'?'The cheapest eight companions of the worst start conflict. Enforcing the spacing rule raises the minimum.':
+   lo===0?'A valid lottery stays within the limit on every ticket. The same start probabilities still allow positive overrun.':
+   'The bound on how many companions each costly start can have is attainable on this date.';
+ for(const [j,b] of Array.from($('daily').children).entries()){
+  b.setAttribute('aria-pressed',String(i===j));b.tabIndex=i===j?0:-1;
+ }
+}
+data.days.forEach(([day,l,m,u],i)=>{
+ const b=document.createElement('button');
+ b.title=day+' · '+fmt(l,3)+' to '+fmt(u,3);
+ b.setAttribute('aria-label',b.title);
+ b.innerHTML='<i style="height:'+(100*(u-l)/cap)+'%;bottom:'+(100*l/cap)+'%"></i><b style="bottom:'+(100*m/cap)+'%"></b>';
+ b.onclick=()=>chooseDay(i);
+ b.onkeydown=e=>{
+  const target={Home:0,End:75,ArrowLeft:Math.max(0,i-1),ArrowRight:Math.min(75,i+1)}[e.key];
+  if(target!==undefined){e.preventDefault();chooseDay(target);$('daily').children[target].focus()}
+ };
+ $('daily').appendChild(b);
+});
+$('dayIndex').oninput=e=>chooseDay(e.target.valueAsNumber);
+$('marker').onclick=()=>chooseDay(38);
+$('forced').onclick=()=>chooseDay(18);
+$('dual').onclick=()=>chooseDay(28);
+$('widest').onclick=()=>chooseDay(data.days.reduce((best,r,i,rows)=>r[3]-r[1]>rows[best][3]-rows[best][1]?i:best,0));
+chooseDay(38);
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 366" role="img" aria-labelledby="title desc">
+<title id="title">Trading frequency for severity on November 8</title>
+<desc id="desc">For the same 3,270 tickets per lottery, one construction has 99 breaches. The other has 18 but its mean overrun when breached is more than six times higher.</desc>
+<rect width="1000" height="366" fill="#fff"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#152f31">
+<text x="12" y="30" fill="#152f31" font-size="24" font-weight="700" text-anchor="start">How often?</text>
+<text x="12" y="58" fill="#3e5d60" font-size="18" font-weight="400" text-anchor="start">One dot per breach in 3,270 tickets</text>
+<text x="470" y="30" fill="#152f31" font-size="24" font-weight="700" text-anchor="start">How much when it happens?</text>
+<text x="470" y="58" fill="#3e5d60" font-size="18" font-weight="400" text-anchor="start">Mean overrun when breached, in millionths</text>
+<path d="M470 95V289" fill="none" stroke="#b8ccc4"/>
+<text x="470" y="316" fill="#3e5d60" font-size="17" font-weight="400" text-anchor="middle">0</text>
+<path d="M590 95V289" fill="none" stroke="#b8ccc4"/>
+<text x="590" y="316" fill="#3e5d60" font-size="17" font-weight="400" text-anchor="middle">1,000</text>
+<path d="M710 95V289" fill="none" stroke="#b8ccc4"/>
+<text x="710" y="316" fill="#3e5d60" font-size="17" font-weight="400" text-anchor="middle">2,000</text>
+<path d="M830 95V289" fill="none" stroke="#b8ccc4"/>
+<text x="830" y="316" fill="#3e5d60" font-size="17" font-weight="400" text-anchor="middle">3,000</text>
+<text x="12" y="99" fill="#00695e" font-size="20" font-weight="700" text-anchor="start">Smallest mean overrun</text>
+<text x="410" y="99" fill="#00695e" font-size="21" font-weight="700" text-anchor="end">99</text>
+<circle cx="18" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="30" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="42" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="54" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="66" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="78" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="90" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="102" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="114" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="126" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="138" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="150" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="162" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="174" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="186" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="198" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="210" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="222" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="234" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="246" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="258" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="270" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="282" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="294" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="306" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="318" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="330" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="342" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="354" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="366" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="378" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="390" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="402" cy="119" r="4.6" fill="#00695e"/>
+<circle cx="18" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="30" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="42" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="54" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="66" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="78" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="90" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="102" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="114" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="126" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="138" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="150" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="162" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="174" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="186" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="198" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="210" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="222" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="234" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="246" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="258" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="270" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="282" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="294" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="306" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="318" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="330" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="342" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="354" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="366" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="378" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="390" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="402" cy="134" r="4.6" fill="#00695e"/>
+<circle cx="18" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="30" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="42" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="54" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="66" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="78" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="90" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="102" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="114" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="126" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="138" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="150" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="162" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="174" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="186" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="198" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="210" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="222" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="234" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="246" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="258" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="270" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="282" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="294" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="306" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="318" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="330" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="342" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="354" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="366" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="378" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="390" cy="149" r="4.6" fill="#00695e"/>
+<circle cx="402" cy="149" r="4.6" fill="#00695e"/>
+<rect x="470" y="109" width="64.4163" height="36" fill="#00695e"/>
+<text x="546" y="134" fill="#00695e" font-size="21" font-weight="700" text-anchor="start">536.80</text>
+<text x="12" y="207" fill="#a33920" font-size="20" font-weight="700" text-anchor="start">Fewest breaches</text>
+<text x="410" y="207" fill="#a33920" font-size="21" font-weight="700" text-anchor="end">18</text>
+<circle cx="18" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="30" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="42" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="54" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="66" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="78" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="90" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="102" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="114" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="126" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="138" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="150" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="162" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="174" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="186" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="198" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="210" cy="227" r="4.6" fill="#a33920"/>
+<circle cx="222" cy="227" r="4.6" fill="#a33920"/>
+<rect x="470" y="217" width="423.3412" height="36" fill="#a33920"/>
+<text x="905" y="242" fill="#a33920" font-size="21" font-weight="700" text-anchor="start">3,527.84</text>
+<text x="12" y="351" fill="#152f31" font-size="17" font-weight="700" text-anchor="start">8 November 2026</text>
+<text x="985" y="351" fill="#3e5d60" font-size="17" font-weight="400" text-anchor="end">Same start probabilities   ·   Tilted at 1.10×   ·   Nine stalls</text>
+</g></svg>
